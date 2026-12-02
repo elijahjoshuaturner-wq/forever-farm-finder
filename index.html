@@ -178,7 +178,8 @@ function render() {
       <td class="hide-sm num">${reported}</td>
       <td class="items">${items}</td>
       <td class="hide-sm"><span class="tag ${esc(f.confidence)}">${esc(f.confidence)}</span>
-        <div class="zone">${r.priced}/${r.count} items priced</div></td>
+        <div class="zone">${r.priced}/${r.count} items priced</div>
+        ${f.drop_source ? `<div class="zone">Forever drop data</div>` : ""}</td>
     </tr>`;
   }).join("");
 }
