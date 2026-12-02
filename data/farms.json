@@ -1259,46 +1259,6 @@
    "items": []
   },
   {
-   "name": "Dire Maul North tribute run",
-   "approved": true,
-   "zone": "Feralas (Dire Maul)",
-   "level_min": 58,
-   "level_max": 60,
-   "type": "Dungeon",
-   "classes": [
-    "Hunter"
-   ],
-   "professions": [],
-   "faction": "Both",
-   "per_hour": null,
-   "reported_low": 55,
-   "reported_high": 90,
-   "confidence": "Medium",
-   "sources": "Conquest Capped; WarcraftMaps",
-   "notes": "Forever caps dungeon entries at 5 per hour.",
-   "items": []
-  },
-  {
-   "name": "Blackrock Depths pickpocketing",
-   "approved": true,
-   "zone": "Blackrock Mountain",
-   "level_min": 60,
-   "level_max": 60,
-   "type": "Dungeon",
-   "classes": [
-    "Rogue"
-   ],
-   "professions": [],
-   "faction": "Both",
-   "per_hour": null,
-   "reported_low": 45,
-   "reported_high": 65,
-   "confidence": "Medium",
-   "sources": "Conquest Capped",
-   "notes": "5 dungeon entries per hour cap applies.",
-   "items": []
-  },
-  {
    "name": "Dire Maul East (class routes)",
    "approved": false,
    "zone": "Feralas (Dire Maul)",
@@ -1340,24 +1300,6 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "",
-   "items": []
-  },
-  {
-   "name": "Maraudon princess run",
-   "approved": false,
-   "zone": "Desolace (Maraudon)",
-   "level_min": 56,
-   "level_max": 60,
-   "type": "Dungeon",
-   "classes": [],
-   "professions": [],
-   "faction": "Both",
-   "per_hour": null,
-   "reported_low": null,
-   "reported_high": null,
-   "confidence": "Low",
-   "sources": "WarcraftMaps",
-   "notes": "Class not stated by source.",
    "items": []
   },
   {
@@ -1786,6 +1728,259 @@
    "sources": "WarcraftMaps",
    "notes": "",
    "items": []
+  },
+  {
+   "name": "Dire Maul North tribute run",
+   "approved": true,
+   "zone": "Feralas (Dire Maul)",
+   "level_min": 60,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Hunter"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 55,
+   "reported_high": 90,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Sneak through, kill only King Gordok, open the Gordok Tribute chest. About 20-25g per run. Resetting the King or a guard costs loot.",
+   "items": [],
+   "minutes_per_run": 12.5,
+   "runs_per_hour": 4.8
+  },
+  {
+   "name": "Blackrock Depths pickpocketing",
+   "approved": true,
+   "zone": "Blackrock Mountain",
+   "level_min": 1,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Rogue"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 45,
+   "reported_high": 65,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Stealth lap using Pick Pocket: coins, potions, gems, junkboxes. 45-55g/hr; two easy boss kills add about 10g/hr. Almost no gear needed.",
+   "items": [],
+   "minutes_per_run": null,
+   "runs_per_hour": null
+  },
+  {
+   "name": "Blackrock Depths five-boss route (Feral)",
+   "approved": true,
+   "zone": "Blackrock Mountain",
+   "level_min": 60,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Druid"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 35,
+   "reported_high": 40,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Feral spec. Prowl past packs, tank in Bear Form, self-heal through five bosses.",
+   "items": [],
+   "minutes_per_run": 15,
+   "runs_per_hour": 4.0,
+   "prof_bonus": {
+    "name": "Enchanting",
+    "low": 50,
+    "high": 60
+   }
+  },
+  {
+   "name": "Scarlet Monastery room pulls (Protection)",
+   "approved": true,
+   "zone": "Tirisfal Glades (Scarlet Monastery)",
+   "level_min": 60,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Paladin"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 45,
+   "reported_high": 70,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Protection spec. Pull whole rooms in Armory and Cathedral; reflect damage and passive healing do the work. Weak against high-level elites.",
+   "items": [],
+   "minutes_per_run": null,
+   "runs_per_hour": null
+  },
+  {
+   "name": "Krol'dok Stronghold full clear",
+   "approved": true,
+   "zone": "Riverglades (Krol'dok Stronghold)",
+   "level_min": 60,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Warrior"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 45,
+   "reported_high": 55,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "New Forever dungeon (level 40-45), gray to you at 60. Trash drops bind-on-equip plate that sells fast. Depends on gear.",
+   "items": [],
+   "minutes_per_run": 60,
+   "runs_per_hour": 1.0
+  },
+  {
+   "name": "Dire Maul North Gordok Mastiff pulls",
+   "approved": true,
+   "zone": "Feralas (Dire Maul)",
+   "level_min": 60,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Mage"
+   ],
+   "professions": [
+    {
+     "name": "Skinning",
+     "skill": 1
+    }
+   ],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 35,
+   "reported_high": 50,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Frost spec. AoE pulls with Arcane Explosion and Blizzard. Numbers include Skinning the Mastiffs.",
+   "items": [],
+   "minutes_per_run": null,
+   "runs_per_hour": null
+  },
+  {
+   "name": "Maraudon last bosses (Scepter route)",
+   "approved": true,
+   "zone": "Desolace (Maraudon)",
+   "level_min": 60,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Warlock",
+    "Priest"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 45,
+   "reported_high": 45,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Warlock or Shadow Priest. Kill Princess Theradras, Rotgrip and Tinkerer Gizlock using the Scepter of Celebras shortcut. Mostly blues sold to vendors. Warlock uses the Voidwalker to tank.",
+   "items": [],
+   "minutes_per_run": 10,
+   "runs_per_hour": 5
+  },
+  {
+   "name": "Zul'Farrak AoE pulls",
+   "approved": true,
+   "zone": "Tanaris (Zul'Farrak)",
+   "level_min": 40,
+   "level_max": 60,
+   "type": "Dungeon",
+   "classes": [
+    "Mage"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 40,
+   "reported_high": 50,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Frost spec. Medium pulls with AoE; use bombs if you lack crowd control. Best while leveling (gives XP too); expect deaths while learning pulls.",
+   "items": [],
+   "minutes_per_run": null,
+   "runs_per_hour": null
+  },
+  {
+   "name": "Scarlet Monastery Graveyard rares (Rogue)",
+   "approved": true,
+   "zone": "Tirisfal Glades (Scarlet Monastery)",
+   "level_min": 30,
+   "level_max": 40,
+   "type": "Dungeon",
+   "classes": [
+    "Rogue"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 10,
+   "reported_high": 10,
+   "confidence": "Low",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Farm Fallen Champion, Azshir the Sleepless and Ironspine; reset if none is up. Blues sell for a few gold each; up to about 10g/hr. Silk Cloth and patterns.",
+   "items": [],
+   "minutes_per_run": null,
+   "runs_per_hour": null
+  },
+  {
+   "name": "Scarlet Monastery Graveyard (Warlock)",
+   "approved": true,
+   "zone": "Tirisfal Glades (Scarlet Monastery)",
+   "level_min": 30,
+   "level_max": 40,
+   "type": "Dungeon",
+   "classes": [
+    "Warlock"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": 8,
+   "reported_high": 8,
+   "confidence": "Low",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "DoTs and Voidwalker; Eye of Kilrogg to check rare spawns. About 8g/hr plus rare drops.",
+   "items": [],
+   "minutes_per_run": null,
+   "runs_per_hour": null
+  },
+  {
+   "name": "Ruins of Lordaeron loop (Protection)",
+   "approved": false,
+   "zone": "Tirisfal Glades (Ruins of Lordaeron)",
+   "level_min": 30,
+   "level_max": 40,
+   "type": "Dungeon",
+   "classes": [
+    "Warrior"
+   ],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": null,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "sources": "Conquest Capped (Forever solo farming guide)",
+   "notes": "Protection spec. New Forever dungeon (level 15-20). Spiders, banshees, wraiths, then gargoyles; reset. Guide reports 11-20 per 10-minute run (unit unclear) with 6-8 from vendor items plus 1-2 bind-on-equip blues.",
+   "items": [],
+   "minutes_per_run": 10,
+   "runs_per_hour": 5
   }
  ]
 }
