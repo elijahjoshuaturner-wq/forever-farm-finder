@@ -92,6 +92,7 @@ def main():
             "out": out_id,
             "qty": round(((r["creates_min"] or 1) + (r["creates_max"] or r["creates_min"] or 1)) / 2, 2),
             "mats": r["reagents"],
+            "source": r.get("source") or [],
         })
 
     out_items = {}
