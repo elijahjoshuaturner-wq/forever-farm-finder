@@ -31,6 +31,7 @@ HISTORY_HOURS = 72   # how many hourly sales readings to keep per item
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT_FILE = os.path.join(ROOT, "data", "prices.json")
 FARMS_FILE = os.path.join(ROOT, "data", "farms.json")
+RECIPES_FILE = os.path.join(ROOT, "data", "recipes.json")
 STATE_FILE = os.path.join(ROOT, "state", "sales_state.json")
 
 API_HOST = f"https://{REGION}.api.blizzard.com"
@@ -81,12 +82,20 @@ def summarize(listings):
 
 
 def tracked_item_ids():
+    """Items whose sell speed we track: farm loot, plus every crafted item and crafting material."""
+    ids = set()
     try:
         with open(FARMS_FILE) as f:
             farms = json.load(f)["farms"]
+        ids |= {str(it["id"]) for farm in farms for it in farm.get("items", []) if it.get("id")}
     except (OSError, ValueError, KeyError):
-        return set()
-    return {str(it["id"]) for farm in farms for it in farm.get("items", []) if it.get("id")}
+        pass
+    try:
+        with open(RECIPES_FILE) as f:
+            ids |= set(json.load(f)["items"].keys())
+    except (OSError, ValueError, KeyError):
+        pass
+    return ids
 
 
 def load_state():
