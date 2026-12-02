@@ -1,0 +1,41 @@
+name: Build recipes
+
+on:
+  workflow_dispatch:        # run by hand from the Actions tab
+  push:
+    paths:
+      - data/recipes_raw.json
+      - scripts/build_recipes.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices      # don't run at the same time as the price job
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Build recipes.json
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: python scripts/build_recipes.py
+
+      - name: Save to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/recipes.json
+          git diff --staged --quiet || (git commit -m "Build recipes" && git pull --rebase && git push)
