@@ -93,7 +93,9 @@
   <footer>Live estimates use each item's typical low price (10th percentile of listings) minus the 5% auction house cut.
     Once enough sales history exists, each item is also capped at half of what the auction house buys per hour, so you aren't counted for loot that won't sell.
     If you pick a crafting profession, loot is valued at whatever's worth more: selling it raw or crafting it (after buying any other materials), within what the crafted item can sell. Cooldown crafts like Mooncloth and transmutes aren't counted.
-    "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.</footer>
+    "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.
+    Dungeon farms use gold/hour that players reported for Forever (most of that gold is coin, vendor items and boss drops, so it moves less with auction prices); Forever allows 5 new dungeon instances per hour.
+    Farms are ranked by the live estimate when there is one, otherwise by the middle of the reported range.</footer>
   </section>
 
   <section id="tab-crafting" hidden>
@@ -257,6 +259,18 @@ function priceFarm(farm, ch) {
   return { total: priced ? total : null, priced, capped, crafted, count: farm.items.length, lines };
 }
 
+// Reported gold/hour range, using a profession bonus range when the character has that profession
+function reportedRange(f, ch) {
+  const b = f.prof_bonus;
+  if (b && ch.profs[b.name] != null) return { low: b.low, high: b.high, bonus: b.name };
+  return { low: f.reported_low, high: f.reported_high, bonus: null };
+}
+function sortValue(x, ch) {
+  if (x.r.total != null) return x.r.total;
+  const rr = reportedRange(x.f, ch);
+  return rr.low == null ? -1 : ((rr.low + rr.high) / 2) * 10000;
+}
+
 function render() {
   saveInputs();
   const ch = character();
@@ -270,27 +284,26 @@ function render() {
     .filter(f => !anyApproved || showAll || f.approved)
     .filter(f => canDo(f, ch))
     .map(f => ({ f, r: priceFarm(f, ch) }))
-    .sort((a, b) => {
-      const av = a.r.total, bv = b.r.total;
-      if (av != null && bv != null) return bv - av;
-      if (av != null) return -1; if (bv != null) return 1;
-      const am = ((a.f.reported_low || 0) + (a.f.reported_high || 0)) / 2;
-      const bm = ((b.f.reported_low || 0) + (b.f.reported_high || 0)) / 2;
-      return bm - am;
-    });
+    // Rank by the best number we have: the live estimate if there is one, otherwise the middle of the reported range
+    .sort((a, b) => sortValue(b, ch) - sortValue(a, ch));
 
   if (!list.length) { $("rows").innerHTML = `<tr><td colspan="7" class="empty">No farms match this character yet.</td></tr>`; return; }
 
   $("rows").innerHTML = list.map(({ f, r }, i) => {
-    const reported = f.reported_low == null ? "—"
-      : f.reported_low === f.reported_high ? `~${f.reported_low}g` : `${f.reported_low}–${f.reported_high}g`;
+    const rr = reportedRange(f, ch);
+    const reported = rr.low == null ? "—"
+      : (rr.low === rr.high ? `~${rr.low}g` : `${rr.low}–${rr.high}g`) + (rr.bonus ? `<div class="zone">with ${esc(rr.bonus)}</div>` : "");
+    const runInfo = f.type === "Dungeon"
+      ? [f.minutes_per_run ? `~${f.minutes_per_run} min/run` : null, f.runs_per_hour ? `${f.runs_per_hour} runs/hr` : null].filter(Boolean).join(" · ")
+      : "";
     const items = r.lines.slice(0, 4).map(l =>
       `<div>${esc(l.name)}${l.perHour != null ? ` <span class="zone">×${l.perHour.toFixed(1)}/hr</span>` : ""}${l.unit != null ? ` <span class="zone">@ ${money(l.unit)}</span>` : ""}${l.slow ? ` <span class="slow" title="The auction house only buys about ${l.soldHr}/hr of this">slow seller</span>` : ""}${l.craft ? `<div class="craft">→ craft into ${esc(l.craft.to)} (${money(l.craft.unitValue)} each)</div>` : ""}</div>`
     ).join("") || `<span class="zone">No item list yet</span>`;
     const req = [f.classes.join(", "), f.professions.map(p => p.skill > 1 ? `${p.name} ${p.skill}` : p.name).join(" + ")].filter(Boolean).join(" · ");
     return `<tr class="${f.approved || !anyApproved ? "" : "unapproved"}">
       <td class="rank">${i + 1}</td>
-      <td><div class="farm">${esc(f.name)}</div><div class="zone">${esc(f.zone)}${req ? " · " + esc(req) : ""}</div>
+      <td><div class="farm">${esc(f.name)}${f.type === "Dungeon" ? ' <span class="tag">Dungeon</span>' : ""}</div><div class="zone">${esc(f.zone)}${req ? " · " + esc(req) : ""}</div>
+        ${runInfo ? `<div class="zone">${runInfo}</div>` : ""}
         ${f.notes ? `<div class="notes">${esc(f.notes)}</div>` : ""}</td>
       <td class="hide-sm num">${f.level_min === f.level_max ? f.level_min : f.level_min + "–" + f.level_max}</td>
       <td class="gold">${r.total != null ? money(r.total) : "—"}</td>
