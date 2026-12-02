@@ -42,15 +42,29 @@
   .slow { color: var(--low); font-size: 12px; }
   .empty { padding: 24px; text-align: center; color: var(--muted); }
   footer { color: var(--muted); font-size: 12px; margin-top: 16px; }
+  .tabs { display: flex; gap: 4px; margin-top: 18px; border-bottom: 1px solid var(--line); }
+  .tabs button { background: none; border: 1px solid transparent; border-bottom: none; color: var(--muted); font: inherit; font-weight: 600;
+    padding: 8px 16px; border-radius: 8px 8px 0 0; cursor: pointer; }
+  .tabs button.active { color: var(--gold); background: var(--panel); border-color: var(--line); margin-bottom: -1px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .c-orange { background: #ff8a3d; } .c-yellow { background: #f2d14b; } .c-green { background: #5fbf5c; } .c-gray { background: #8a8a8a; }
+  .loss { color: var(--low); font-weight: 700; white-space: nowrap; }
+  .src { font-size: 11px; color: var(--muted); }
   @media (max-width: 760px) { .hide-sm { display: none; } th, td { padding: 8px; } }
 </style>
 </head>
 <body>
 <header>
   <h1>Forever Farm Finder</h1>
-  <div class="sub">Gold farms for your character, priced from the US Normal Alliance auction house every hour.</div>
+  <div class="sub">Gold farms and crafting profits for your character, priced from the US Normal Alliance auction house every hour.</div>
+  <nav class="tabs">
+    <button id="tabBtn-farms" class="active" data-tab="farms">Farms</button>
+    <button id="tabBtn-crafting" data-tab="crafting">Crafting</button>
+  </nav>
 </header>
 <main>
+  <div class="status" id="status">Loading…</div>
+  <section id="tab-farms">
   <div class="controls">
     <div><label for="cls">Class</label>
       <select id="cls"></select></div>
@@ -68,7 +82,6 @@
   </div>
 
   <div id="notice"></div>
-  <div class="status" id="status">Loading…</div>
   <table>
     <thead><tr>
       <th class="rank">#</th><th>Farm</th><th class="hide-sm">Level</th>
@@ -79,6 +92,35 @@
   <footer>Live estimates use each item's typical low price (10th percentile of listings) minus the 5% auction house cut.
     Once enough sales history exists, each item is also capped at half of what the auction house buys per hour, so you aren't counted for loot that won't sell.
     "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.</footer>
+  </section>
+
+  <section id="tab-crafting" hidden>
+  <div class="controls">
+    <div><label for="cProf">Profession</label>
+      <select id="cProf"></select></div>
+    <div><label for="cSkill">Skill</label>
+      <input id="cSkill" type="number" min="0" max="300" value="300"></div>
+    <div><label for="cSort">Sort by</label>
+      <select id="cSort">
+        <option value="profit">Profit per craft</option>
+        <option value="hourly">Profit you can sell per hour</option>
+      </select></div>
+    <div><label class="check"><input id="cTrainer" type="checkbox"> Trainer recipes only</label></div>
+    <div><label class="check"><input id="cLosses" type="checkbox"> Show money-losing recipes</label></div>
+  </div>
+  <div class="status" id="cStatus"></div>
+  <table>
+    <thead><tr>
+      <th class="rank">#</th><th>Recipe</th><th>Materials</th><th class="hide-sm">Cost</th>
+      <th class="hide-sm">Sells for</th><th>Profit / craft</th><th class="hide-sm">Sales / hr</th>
+    </tr></thead>
+    <tbody id="cRows"><tr><td colspan="7" class="empty">Loading recipes…</td></tr></tbody>
+  </table>
+  <footer>Materials cost the cheaper of the auction house's typical low price or the vendor price.
+    Crafted items are valued at their typical low auction house price minus the 5% cut. Recipes whose item isn't listed on the auction house are hidden.
+    Sales / hr is how many the auction house bought per hour on average (shown after 6 hours of history); "Profit you can sell per hour" assumes you can sell half of that.
+    Colored dot: chance to gain skill (orange = always, yellow = usually, green = sometimes, gray = never). Recipe data: Wowhead's WoW Forever database.</footer>
+  </section>
 </main>
 
 <script>
@@ -216,7 +258,111 @@ async function load() {
   }
   FIELDS.forEach(f => $(f).addEventListener("input", render));
   render();
+  CFIELDS.forEach(f => $(f).addEventListener("input", renderCrafting));
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  window.addEventListener("hashchange", () => showTab(location.hash.slice(1) || "farms", false));
+  showTab(location.hash.slice(1) || "farms", false);
 }
+
+// ---------------- Crafting tab ----------------
+const CPROFS = [["alchemy","Alchemy"],["blacksmithing","Blacksmithing"],["cooking","Cooking"],["enchanting","Enchanting"],
+  ["engineering","Engineering"],["first-aid","First Aid"],["leatherworking","Leatherworking"],["mining","Mining (smelting)"],["tailoring","Tailoring"]];
+$("cProf").innerHTML = CPROFS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+const CFIELDS = ["cProf","cSkill","cSort","cTrainer","cLosses"];
+const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 2: "Recipe drop", 4: "Quest", 7: "Discovery" };
+let RECIPES = null, recipesLoading = null;
+
+function showTab(tab, push = true) {
+  if (tab !== "crafting") tab = "farms";
+  $("tab-farms").hidden = tab !== "farms";
+  $("tab-crafting").hidden = tab !== "crafting";
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  if (push && location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
+  if (tab === "crafting") loadRecipes();
+}
+
+async function loadRecipes() {
+  if (RECIPES || recipesLoading) return recipesLoading;
+  try {
+    const s = JSON.parse(localStorage.getItem("fff-craft") || "{}");
+    CFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
+  } catch (e) {}
+  recipesLoading = fetch("data/recipes.json", { cache: "no-store" }).then(r => r.json())
+    .then(j => { RECIPES = j; renderCrafting(); })
+    .catch(() => { $("cRows").innerHTML = `<tr><td colspan="7" class="empty">Couldn't load the recipe list.</td></tr>`; });
+  return recipesLoading;
+}
+
+function skillColor(colors, skill) {
+  if (!colors || colors.length < 4 || colors.some(c => !c)) return null;
+  if (skill < colors[1]) return "orange";
+  if (skill < colors[2]) return "yellow";
+  if (skill < colors[3]) return "green";
+  return "gray";
+}
+
+function unitCost(id) {
+  const item = RECIPES.items[String(id)] || {};
+  const p = PRICES && PRICES.items[String(id)];
+  const ah = p && p.p10 ? p.p10 : null;
+  const vendor = item.vendor_buy || null;
+  if (ah != null && vendor != null) return ah <= vendor ? { cost: ah, src: "AH" } : { cost: vendor, src: "vendor" };
+  if (ah != null) return { cost: ah, src: "AH" };
+  if (vendor != null) return { cost: vendor, src: "vendor" };
+  return { cost: null, src: null };
+}
+
+function renderCrafting() {
+  if (!RECIPES) return;
+  try { localStorage.setItem("fff-craft", JSON.stringify(Object.fromEntries(CFIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
+  const prof = $("cProf").value, skill = Number($("cSkill").value) || 0;
+  const trainerOnly = $("cTrainer").checked, showLosses = $("cLosses").checked, sort = $("cSort").value;
+  let known = 0, missingMat = 0, notListed = 0;
+
+  const rows = [];
+  for (const r of RECIPES.recipes) {
+    if (r.prof !== prof || r.skill > skill) continue;
+    const src = r.source || [];
+    if (trainerOnly && !src.some(s => s === 6 || s === 10)) continue;
+    known++;
+    const mats = r.mats.map(([id, n]) => ({ id, n, name: (RECIPES.items[String(id)] || {}).name || `Item ${id}`, ...unitCost(id) }));
+    if (mats.some(m => m.cost == null)) { missingMat++; continue; }
+    const p = PRICES && PRICES.items[String(r.out)];
+    if (!p || !p.p10) { notListed++; continue; }
+    const cost = mats.reduce((s, m) => s + m.cost * m.n, 0);
+    const value = p.p10 * r.qty * (1 - AH_CUT);
+    const profit = value - cost;
+    const salesReady = p.hours >= MIN_SALES_HOURS;
+    const soldHr = salesReady ? p.sold_hr : null;
+    const hourly = soldHr != null ? profit * Math.min(soldHr * MARKET_SHARE, 60) / r.qty : null;
+    rows.push({ r, mats, cost, value, profit, soldHr, hourly, listed: p.qty });
+  }
+  const shown = rows.filter(x => showLosses || x.profit > 0)
+    .sort((a, b) => sort === "hourly" ? ((b.hourly ?? b.profit / 10) - (a.hourly ?? a.profit / 10)) : b.profit - a.profit);
+
+  $("cStatus").textContent = `${known} recipes at skill ${skill} · ${rows.length} priced · ${shown.length} shown` +
+    (notListed ? ` · ${notListed} hidden (crafted item not on the AH)` : "") +
+    (missingMat ? ` · ${missingMat} hidden (a material has no price)` : "");
+
+  if (!shown.length) { $("cRows").innerHTML = `<tr><td colspan="7" class="empty">No profitable recipes at this skill right now.</td></tr>`; return; }
+  $("cRows").innerHTML = shown.slice(0, 150).map((x, i) => {
+    const color = skillColor(x.r.colors, skill);
+    const srcLabel = (x.r.source || []).map(s => SOURCE[s]).filter(Boolean)[0] || "";
+    const out = RECIPES.items[String(x.r.out)] || {};
+    const mats = x.mats.map(m => `<div>${m.n}× ${esc(m.name)} <span class="zone">@ ${money(m.cost)}</span>${m.src === "vendor" ? ' <span class="src">vendor</span>' : ""}</div>`).join("");
+    return `<tr>
+      <td class="rank">${i + 1}</td>
+      <td><div class="farm">${color ? `<span class="dot c-${color}" title="Skill-up chance: ${color}"></span>` : ""}${esc(out.name || x.r.name)}${x.r.qty !== 1 ? ` <span class="zone">×${x.r.qty}</span>` : ""}</div>
+        <div class="zone">Learned at ${x.r.skill}${srcLabel ? " · " + srcLabel : ""}</div></td>
+      <td class="items">${mats}</td>
+      <td class="hide-sm num">${money(x.cost)}</td>
+      <td class="hide-sm num">${money(x.value)}<div class="zone">${x.listed} listed</div></td>
+      <td class="${x.profit >= 0 ? "gold" : "loss"}">${x.profit < 0 ? "−" : ""}${money(Math.abs(x.profit))}</td>
+      <td class="hide-sm num">${x.soldHr != null ? x.soldHr : '<span class="zone">collecting</span>'}</td>
+    </tr>`;
+  }).join("");
+}
+
 load();
 </script>
 </body>
