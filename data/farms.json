@@ -3,7 +3,7 @@
  "farms": [
   {
    "name": "Legashi Satyr",
-   "approved": false,
+   "approved": true,
    "zone": "Azshara",
    "level_min": 51,
    "level_max": 52,
@@ -71,7 +71,7 @@
   },
   {
    "name": "Jadefire Trickster",
-   "approved": false,
+   "approved": true,
    "zone": "Felwood",
    "level_min": 52,
    "level_max": 54,
@@ -105,7 +105,7 @@
   },
   {
    "name": "Jadefire Satyr",
-   "approved": false,
+   "approved": true,
    "zone": "Felwood",
    "level_min": 49,
    "level_max": 51,
@@ -139,7 +139,7 @@
   },
   {
    "name": "Tar Lurker",
-   "approved": false,
+   "approved": true,
    "zone": "Un'Goro Crater",
    "level_min": 52,
    "level_max": 54,
@@ -173,7 +173,7 @@
   },
   {
    "name": "Warpwood Moss Flayer",
-   "approved": false,
+   "approved": true,
    "zone": "Felwood",
    "level_min": 52,
    "level_max": 53,
@@ -207,7 +207,7 @@
   },
   {
    "name": "Jaedenar Darkweaver",
-   "approved": false,
+   "approved": true,
    "zone": "Felwood",
    "level_min": 51,
    "level_max": 55,
@@ -241,7 +241,7 @@
   },
   {
    "name": "Twilight cultists (Twilight Post / camps)",
-   "approved": false,
+   "approved": true,
    "zone": "Silithus",
    "level_min": 58,
    "level_max": 60,
@@ -275,7 +275,7 @@
   },
   {
    "name": "Dust Stormer / Cyclone Warrior",
-   "approved": false,
+   "approved": true,
    "zone": "Silithus",
    "level_min": 55,
    "level_max": 59,
@@ -304,7 +304,7 @@
   },
   {
    "name": "The Vice (ogres)",
-   "approved": false,
+   "approved": true,
    "zone": "Deadwind Pass",
    "level_min": 55,
    "level_max": 58,
@@ -352,7 +352,7 @@
   },
   {
    "name": "Winterfall Den Watcher",
-   "approved": false,
+   "approved": true,
    "zone": "Winterspring",
    "level_min": 53,
    "level_max": 56,
@@ -420,7 +420,7 @@
   },
   {
    "name": "Mossflayer Shadowhunter",
-   "approved": false,
+   "approved": true,
    "zone": "Eastern Plaguelands",
    "level_min": 57,
    "level_max": 59,
@@ -454,7 +454,7 @@
   },
   {
    "name": "Shadowmage",
-   "approved": false,
+   "approved": true,
    "zone": "Eastern Plaguelands",
    "level_min": 59,
    "level_max": 60,
@@ -576,7 +576,7 @@
   },
   {
    "name": "Redstone Crystalhide / Basilisk",
-   "approved": false,
+   "approved": true,
    "zone": "Blasted Lands",
    "level_min": 51,
    "level_max": 52,
@@ -673,7 +673,7 @@
   },
   {
    "name": "Stonard Grunt",
-   "approved": false,
+   "approved": true,
    "zone": "Swamp of Sorrows",
    "level_min": 56,
    "level_max": 56,
@@ -697,7 +697,7 @@
   },
   {
    "name": "Scorching Elemental",
-   "approved": false,
+   "approved": true,
    "zone": "Un'Goro Crater",
    "level_min": 53,
    "level_max": 54,
@@ -731,7 +731,7 @@
   },
   {
    "name": "Dreamfoil / Black Lotus herb loop",
-   "approved": false,
+   "approved": true,
    "zone": "Burning Steppes",
    "level_min": 48,
    "level_max": 60,
@@ -771,7 +771,7 @@
   },
   {
    "name": "Black Lotus / Plaguebloom herb loop",
-   "approved": false,
+   "approved": true,
    "zone": "Eastern Plaguelands",
    "level_min": 53,
    "level_max": 60,
@@ -897,7 +897,7 @@
   },
   {
    "name": "Thorium loop",
-   "approved": false,
+   "approved": true,
    "zone": "Winterspring",
    "level_min": 55,
    "level_max": 60,
@@ -1034,7 +1034,7 @@
   },
   {
    "name": "Terror Wing Path (dragonkin)",
-   "approved": false,
+   "approved": true,
    "zone": "Burning Steppes",
    "level_min": 60,
    "level_max": 60,
@@ -1063,7 +1063,7 @@
   },
   {
    "name": "Stonelash Flayer",
-   "approved": false,
+   "approved": true,
    "zone": "Silithus",
    "level_min": 57,
    "level_max": 58,
@@ -1086,7 +1086,7 @@
   },
   {
    "name": "Devilsaur patrol loop",
-   "approved": false,
+   "approved": true,
    "zone": "Un'Goro Crater",
    "level_min": 54,
    "level_max": 60,
@@ -1115,7 +1115,7 @@
   },
   {
    "name": "Surf Gliders (south shore)",
-   "approved": false,
+   "approved": true,
    "zone": "Tanaris",
    "level_min": 47,
    "level_max": 50,
@@ -1142,7 +1142,7 @@
   },
   {
    "name": "Dire Maul North tribute run",
-   "approved": false,
+   "approved": true,
    "zone": "Feralas (Dire Maul)",
    "level_min": 58,
    "level_max": 60,
@@ -1162,7 +1162,7 @@
   },
   {
    "name": "Blackrock Depths pickpocketing",
-   "approved": false,
+   "approved": true,
    "zone": "Blackrock Mountain",
    "level_min": 60,
    "level_max": 60,
@@ -1284,7 +1284,7 @@
   },
   {
    "name": "Burning Exiles",
-   "approved": false,
+   "approved": true,
    "zone": "Arathi Highlands",
    "level_min": 38,
    "level_max": 39,
@@ -1318,7 +1318,7 @@
   },
   {
    "name": "Thundering Exiles",
-   "approved": false,
+   "approved": true,
    "zone": "Arathi Highlands",
    "level_min": 38,
    "level_max": 39,
@@ -1347,7 +1347,7 @@
   },
   {
    "name": "Cresting Exiles",
-   "approved": false,
+   "approved": true,
    "zone": "Arathi Highlands",
    "level_min": 38,
    "level_max": 39,
@@ -1381,7 +1381,7 @@
   },
   {
    "name": "Owlbeasts",
-   "approved": false,
+   "approved": true,
    "zone": "The Hinterlands",
    "level_min": 42,
    "level_max": 47,
@@ -1415,7 +1415,7 @@
   },
   {
    "name": "Rocs / Fire Rocs",
-   "approved": false,
+   "approved": true,
    "zone": "Tanaris",
    "level_min": 41,
    "level_max": 45,
@@ -1449,7 +1449,7 @@
   },
   {
    "name": "Rock Elementals",
-   "approved": false,
+   "approved": true,
    "zone": "Badlands",
    "level_min": 37,
    "level_max": 40,
