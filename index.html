@@ -211,7 +211,10 @@ function bestCraft(itemId, ch) {
     if (!ok || !usesQty) continue;
     const unitValue = (out.p10 * r.qty * (1 - AH_CUT) - otherCost) / usesQty;
     const outReady = out.hours >= MIN_SALES_HOURS;
-    const inputCap = outReady ? out.sold_hr * MARKET_SHARE * usesQty / r.qty : Infinity;
+    // Crafted items you could sell per hour: half of measured sales, or (until sales data exists)
+    // 5% of what's listed right now, at least 1 — a thin market can't take many crafts.
+    const outPerHour = outReady ? out.sold_hr * MARKET_SHARE : Math.max(1, (out.qty || 0) * 0.05);
+    const inputCap = outPerHour * usesQty / r.qty;
     if (!best || unitValue > best.unitValue) {
       const outName = (RECIPES.items[String(r.out)] || {}).name || r.name;
       best = { unitValue, inputCap, outName, prof: profName };
