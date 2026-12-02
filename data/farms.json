@@ -19,21 +19,32 @@
    "notes": "Drops marked player-verified on MetaBot.",
    "items": [
     {
-     "name": "Felcloth",
-     "id": 14256,
-     "drop": null
-    },
-    {
      "name": "Runecloth",
      "id": 14047,
-     "drop": null
+     "drop": 0.4005
     },
     {
-     "name": "Traveler's Backpack",
-     "id": 4500,
-     "drop": null
+     "name": "Demonic Rune",
+     "id": 12662,
+     "drop": 0.105
+    },
+    {
+     "name": "Roasted Quail",
+     "id": 8952,
+     "drop": 0.044
+    },
+    {
+     "name": "Felcloth",
+     "id": 14256,
+     "drop": 0.086
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.027
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (6,205 recorded kills)"
   },
   {
    "name": "Glutinous Ooze",
@@ -87,21 +98,42 @@
    "notes": "Drops marked player-verified.",
    "items": [
     {
+     "name": "Runecloth",
+     "id": 14047,
+     "drop": 0.324
+    },
+    {
+     "name": "Demonic Rune",
+     "id": 12662,
+     "drop": 0.168
+    },
+    {
      "name": "Felcloth",
      "id": 14256,
-     "drop": null
+     "drop": 0.082
+    },
+    {
+     "name": "Roasted Quail",
+     "id": 8952,
+     "drop": 0.04
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.026
+    },
+    {
+     "name": "Major Healing Potion",
+     "id": 13446,
+     "drop": 0.014
     },
     {
      "name": "Pattern: Wicked Leather Headband",
-     "id": null,
-     "drop": null
-    },
-    {
-     "name": "Runecloth",
-     "id": 14047,
-     "drop": null
+     "id": 15744,
+     "drop": 0.012
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (4,103 recorded kills)"
   },
   {
    "name": "Jadefire Satyr",
@@ -121,21 +153,27 @@
    "notes": "",
    "items": [
     {
-     "name": "Felcloth",
-     "id": 14256,
-     "drop": null
-    },
-    {
      "name": "Mageweave Cloth",
      "id": 4338,
-     "drop": null
+     "drop": 0.698
     },
     {
      "name": "Demonic Rune",
      "id": 12662,
-     "drop": null
+     "drop": 0.085
+    },
+    {
+     "name": "Cured Ham Steak",
+     "id": 4599,
+     "drop": 0.044
+    },
+    {
+     "name": "Moonberry Juice",
+     "id": 1645,
+     "drop": 0.023
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (1,442 recorded kills)"
   },
   {
    "name": "Tar Lurker",
@@ -155,21 +193,32 @@
    "notes": "Drops marked player-verified.",
    "items": [
     {
+     "name": "Heart of the Wild",
+     "id": 10286,
+     "drop": 0.199
+    },
+    {
+     "name": "Dried King Bolete",
+     "id": 8948,
+     "drop": 0.05
+    },
+    {
      "name": "Living Essence",
      "id": 12803,
-     "drop": null
+     "drop": 0.047
     },
     {
-     "name": "Superior Mana Potion",
-     "id": 13443,
-     "drop": null
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.022
     },
     {
-     "name": "Traveler's Backpack",
-     "id": 4500,
-     "drop": null
+     "name": "Major Healing Potion",
+     "id": 13446,
+     "drop": 0.016
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (7,434 recorded kills)"
   },
   {
    "name": "Warpwood Moss Flayer",
@@ -189,21 +238,32 @@
    "notes": "Drops marked player-verified.",
    "items": [
     {
+     "name": "Heart of the Wild",
+     "id": 10286,
+     "drop": 0.199
+    },
+    {
+     "name": "Dried King Bolete",
+     "id": 8948,
+     "drop": 0.052
+    },
+    {
      "name": "Living Essence",
      "id": 12803,
-     "drop": null
+     "drop": 0.027
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.02
     },
     {
      "name": "Major Healing Potion",
      "id": 13446,
-     "drop": null
-    },
-    {
-     "name": "Traveler's Backpack",
-     "id": 4500,
-     "drop": null
+     "drop": 0.013
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (6,843 recorded kills)"
   },
   {
    "name": "Jaedenar Darkweaver",
@@ -223,21 +283,22 @@
    "notes": "",
    "items": [
     {
-     "name": "Mageweave Cloth",
-     "id": 4338,
-     "drop": null
-    },
-    {
      "name": "Runecloth",
      "id": 14047,
-     "drop": null
+     "drop": 0.3735
     },
     {
-     "name": "Traveler's Backpack",
-     "id": 4500,
-     "drop": null
+     "name": "Roasted Quail",
+     "id": 8952,
+     "drop": 0.038
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.026
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (3,171 recorded kills)"
   },
   {
    "name": "Twilight cultists (Twilight Post / camps)",
@@ -259,19 +320,25 @@
     {
      "name": "Runecloth",
      "id": 14047,
-     "drop": 0.68
+     "drop": 0.73
     },
     {
-     "name": "Encrypted Twilight Text",
-     "id": 20404,
-     "drop": 0.25
+     "name": "Roasted Quail",
+     "id": 8952,
+     "drop": 0.05
     },
     {
-     "name": "Twilight Cultist Robe",
-     "id": null,
-     "drop": 0.08
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.03
+    },
+    {
+     "name": "Major Mana Potion",
+     "id": 13444,
+     "drop": 0.002
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (3,415 recorded kills)"
   },
   {
    "name": "Dust Stormer / Cyclone Warrior",
@@ -291,16 +358,22 @@
    "notes": "",
    "items": [
     {
-     "name": "Essence of Air",
-     "id": 7082,
-     "drop": null
-    },
-    {
      "name": "Elemental Air",
      "id": 7069,
-     "drop": null
+     "drop": 0.391
+    },
+    {
+     "name": "Breath of Wind",
+     "id": 7081,
+     "drop": 0.354
+    },
+    {
+     "name": "Essence of Air",
+     "id": 7082,
+     "drop": 0.232
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (466 recorded kills)"
   },
   {
    "name": "The Vice (ogres)",
@@ -368,21 +441,42 @@
    "notes": "Drops marked player-verified.",
    "items": [
     {
-     "name": "Winterfall E'ko",
-     "id": null,
-     "drop": null
+     "name": "Runecloth",
+     "id": 14047,
+     "drop": 0.354
     },
     {
      "name": "Winterfall Firewater",
-     "id": null,
-     "drop": null
+     "id": 12820,
+     "drop": 0.1
+    },
+    {
+     "name": "Deep Fried Plantains",
+     "id": 8953,
+     "drop": 0.051
     },
     {
      "name": "Pattern: Frostsaber Leggings",
-     "id": null,
-     "drop": null
+     "id": 15747,
+     "drop": 0.031
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.022
+    },
+    {
+     "name": "Pattern: Blue Suede Hat",
+     "id": 252890,
+     "drop": 0.013
+    },
+    {
+     "name": "Major Healing Potion",
+     "id": 13446,
+     "drop": 0.012
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (7,636 recorded kills)"
   },
   {
    "name": "Dark Caster",
@@ -436,21 +530,32 @@
    "notes": "Drops marked player-verified.",
    "items": [
     {
-     "name": "Powerful Mojo",
-     "id": 12804,
-     "drop": null
-    },
-    {
      "name": "Runecloth",
      "id": 14047,
-     "drop": null
+     "drop": 0.688
     },
     {
-     "name": "Major Mana Potion",
-     "id": 13444,
-     "drop": null
+     "name": "Powerful Mojo",
+     "id": 12804,
+     "drop": 0.059
+    },
+    {
+     "name": "Roasted Quail",
+     "id": 8952,
+     "drop": 0.047
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.023
+    },
+    {
+     "name": "Schematic: Flawless Arcanite Rifle",
+     "id": 16056,
+     "drop": 0.01
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (964 recorded kills)"
   },
   {
    "name": "Shadowmage",
@@ -462,12 +567,12 @@
    "classes": [],
    "professions": [],
    "faction": "Both",
-   "per_hour": null,
+   "per_hour": 100,
    "reported_low": 21,
    "reported_high": 21,
    "confidence": "Medium",
    "sources": "WoW Gold Farms",
-   "notes": "",
+   "notes": "Kills/hr estimated at 100.",
    "items": [
     {
      "name": "Runecloth",
@@ -475,16 +580,27 @@
      "drop": 0.69
     },
     {
-     "name": "Major Mana Potion",
-     "id": 13444,
+     "name": "Alterac Swiss",
+     "id": 8932,
+     "drop": 0.034
+    },
+    {
+     "name": "Major Healing Potion",
+     "id": 13446,
      "drop": 0.02
     },
     {
      "name": "Recipe: Greater Shadow Protection Potion",
-     "id": null,
-     "drop": 0.01
+     "id": 13499,
+     "drop": 0.015
+    },
+    {
+     "name": "Major Mana Potion",
+     "id": 13444,
+     "drop": 0.011
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (203 recorded kills)"
   },
   {
    "name": "Fungal Vale",
@@ -592,21 +708,12 @@
    "notes": "Low kill rate per hour.",
    "items": [
     {
-     "name": "Basilisk Brain",
-     "id": null,
-     "drop": null
-    },
-    {
-     "name": "Prismatic Basilisk Scale",
-     "id": null,
-     "drop": null
-    },
-    {
-     "name": "Basilisk Heart",
-     "id": null,
-     "drop": null
+     "name": "Wicked Claw",
+     "id": 8146,
+     "drop": 0.064
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (2,086 recorded kills)"
   },
   {
    "name": "Felguard Sentry",
@@ -713,21 +820,32 @@
    "notes": "",
    "items": [
     {
-     "name": "Heart of Fire",
-     "id": 7077,
-     "drop": null
-    },
-    {
-     "name": "Essence of Fire",
-     "id": 7078,
-     "drop": null
+     "name": "Coal",
+     "id": 3857,
+     "drop": 0.162
     },
     {
      "name": "Elemental Fire",
      "id": 7068,
-     "drop": null
+     "drop": 0.12
+    },
+    {
+     "name": "Heart of Fire",
+     "id": 7077,
+     "drop": 0.117
+    },
+    {
+     "name": "Essence of Fire",
+     "id": 7078,
+     "drop": 0.054
+    },
+    {
+     "name": "Pattern: Tooled Leather Crown",
+     "id": 252882,
+     "drop": 0.014
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (4,555 recorded kills)"
   },
   {
    "name": "Dreamfoil / Black Lotus herb loop",
@@ -1301,20 +1419,21 @@
    "items": [
     {
      "name": "Burning Charm",
-     "id": null,
-     "drop": 0.34
+     "id": 4479,
+     "drop": 0.464
     },
     {
      "name": "Coal",
      "id": 3857,
-     "drop": 0.12
+     "drop": 0.168
     },
     {
      "name": "Elemental Fire",
      "id": 7068,
-     "drop": 0.11
+     "drop": 0.142
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (3,826 recorded kills)"
   },
   {
    "name": "Thundering Exiles",
@@ -1335,15 +1454,16 @@
    "items": [
     {
      "name": "Thundering Charm",
-     "id": null,
-     "drop": 0.39
+     "id": 4480,
+     "drop": 0.745
     },
     {
      "name": "Elemental Air",
      "id": 7069,
-     "drop": 0.13
+     "drop": 0.258
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (2,361 recorded kills)"
   },
   {
    "name": "Cresting Exiles",
@@ -1364,20 +1484,21 @@
    "items": [
     {
      "name": "Enchanted Water",
-     "id": null,
-     "drop": 0.36
+     "id": 4791,
+     "drop": 1.728
     },
     {
      "name": "Cresting Charm",
-     "id": null,
-     "drop": 0.32
+     "id": 4481,
+     "drop": 0.48
     },
     {
      "name": "Elemental Water",
      "id": 7070,
-     "drop": 0.1
+     "drop": 0.166
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (3,113 recorded kills)"
   },
   {
    "name": "Owlbeasts",
@@ -1399,19 +1520,30 @@
     {
      "name": "Giant Egg",
      "id": 12207,
-     "drop": 0.5
-    },
-    {
-     "name": "Vibrant Plume",
-     "id": 5117,
-     "drop": 0.08
+     "drop": 0.339
     },
     {
      "name": "Cured Ham Steak",
-     "id": null,
-     "drop": 0.07
+     "id": 4599,
+     "drop": 0.047
+    },
+    {
+     "name": "Wicked Claw",
+     "id": 8146,
+     "drop": 0.036
+    },
+    {
+     "name": "Moonberry Juice",
+     "id": 1645,
+     "drop": 0.025
+    },
+    {
+     "name": "Superior Healing Potion",
+     "id": 3928,
+     "drop": 0.013
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (24,020 recorded kills)"
   },
   {
    "name": "Rocs / Fire Rocs",
@@ -1432,20 +1564,21 @@
    "items": [
     {
      "name": "Buzzard Wing",
-     "id": null,
-     "drop": 0.38
+     "id": 3404,
+     "drop": 0.4
     },
     {
      "name": "Giant Egg",
      "id": 12207,
-     "drop": 0.33
+     "drop": 0.34
     },
     {
-     "name": "Vibrant Plume",
-     "id": 5117,
-     "drop": 0.05
+     "name": "Wicked Claw",
+     "id": 8146,
+     "drop": 0.029
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (9,497 recorded kills)"
   },
   {
    "name": "Rock Elementals",
@@ -1465,21 +1598,22 @@
    "notes": "",
    "items": [
     {
-     "name": "Lifeless Stone",
-     "id": null,
-     "drop": 0.48
+     "name": "Solid Stone",
+     "id": 7912,
+     "drop": 0.39
     },
     {
-     "name": "Jagged Piece of Stone",
-     "id": null,
-     "drop": 0.35
+     "name": "Deeprock Salt",
+     "id": 8150,
+     "drop": 0.202
     },
     {
      "name": "Elemental Earth",
      "id": 7067,
      "drop": 0.1
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (14,194 recorded kills)"
   },
   {
    "name": "Redstone Basilisk",
