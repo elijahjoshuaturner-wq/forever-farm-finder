@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever Farm Finder</title>
+<style>
+  :root {
+    --bg: #14110d; --panel: #1e1a14; --line: #3a3226; --text: #ece4d4; --muted: #a99c84;
+    --gold: #e2b54a; --good: #7cc47a; --mid: #e2c25a; --low: #d9775f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 28px 24px 8px; max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 26px; color: var(--gold); letter-spacing: .5px; }
+  .sub { color: var(--muted); margin-top: 4px; font-size: 14px; }
+  main { max-width: 1200px; margin: 0 auto; padding: 8px 24px 48px; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+  label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 4px; }
+  select, input[type=number] { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 8px; font-size: 15px; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); text-transform: none; letter-spacing: 0; margin-top: 22px; }
+  .status { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .warn { background: #3a2a14; border: 1px solid #6b4e1e; color: #f0d59a; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); background: #191510; }
+  tr:last-child td { border-bottom: none; }
+  .rank { color: var(--muted); width: 32px; }
+  .farm { font-weight: 600; }
+  .zone, .notes { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .gold { color: var(--gold); font-weight: 700; white-space: nowrap; }
+  .num { white-space: nowrap; }
+  .items { font-size: 13px; }
+  .items div { white-space: nowrap; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); }
+  .High { color: var(--good); border-color: #3e6a3d; }
+  .Medium { color: var(--mid); border-color: #6b5c2a; }
+  .Low { color: var(--low); border-color: #6b3a2e; }
+  .unapproved { opacity: .6; }
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
+  footer { color: var(--muted); font-size: 12px; margin-top: 16px; }
+  @media (max-width: 760px) { .hide-sm { display: none; } th, td { padding: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Forever Farm Finder</h1>
+  <div class="sub">Gold farms for your character, priced from the US Normal Alliance auction house every hour.</div>
+</header>
+<main>
+  <div class="controls">
+    <div><label for="cls">Class</label>
+      <select id="cls"></select></div>
+    <div><label for="lvl">Level</label>
+      <input id="lvl" type="number" min="1" max="60" value="60"></div>
+    <div><label for="p1">Profession 1</label>
+      <select id="p1"></select></div>
+    <div><label for="s1">Skill</label>
+      <input id="s1" type="number" min="0" max="300" value="300"></div>
+    <div><label for="p2">Profession 2</label>
+      <select id="p2"></select></div>
+    <div><label for="s2">Skill</label>
+      <input id="s2" type="number" min="0" max="300" value="300"></div>
+    <div><label class="check"><input id="showAll" type="checkbox"> Show farms not approved yet</label></div>
+  </div>
+
+  <div id="notice"></div>
+  <div class="status" id="status">Loading…</div>
+  <table>
+    <thead><tr>
+      <th class="rank">#</th><th>Farm</th><th class="hide-sm">Level</th>
+      <th>Live est. / hr</th><th class="hide-sm">Reported / hr</th><th>What you get</th><th class="hide-sm">Data</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <footer>Live estimates use each item's typical low price (10th percentile of listings) minus the 5% auction house cut.
+    "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.</footer>
+</main>
+
+<script>
+const CLASSES = ["Druid","Hunter","Mage","Paladin","Priest","Rogue","Shaman","Warlock","Warrior"];
+const PROFS = ["None","Herbalism","Mining","Skinning","Fishing","Other"];
+const AH_CUT = 0.05;
+const $ = id => document.getElementById(id);
+
+function fill(sel, options) { sel.innerHTML = options.map(o => `<option>${o}</option>`).join(""); }
+fill($("cls"), CLASSES); fill($("p1"), PROFS); fill($("p2"), PROFS);
+
+const FIELDS = ["cls","lvl","p1","s1","p2","s2","showAll"];
+function saveInputs() {
+  try { localStorage.setItem("fff", JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
+}
+function loadInputs() {
+  try {
+    const s = JSON.parse(localStorage.getItem("fff") || "{}");
+    FIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
+  } catch (e) {}
+}
+
+function money(copper) {
+  if (copper == null || isNaN(copper)) return "—";
+  const g = Math.floor(copper / 10000), s = Math.floor((copper % 10000) / 100);
+  return g > 0 ? `${g}g ${s}s` : `${s}s ${Math.round(copper % 100)}c`;
+}
+function esc(t) { return String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+let FARMS = [], PRICES = null;
+
+function character() {
+  const profs = {};
+  [["p1","s1"],["p2","s2"]].forEach(([p, s]) => {
+    const name = $(p).value;
+    if (name !== "None" && name !== "Other") profs[name] = Math.max(profs[name] || 0, Number($(s).value) || 0);
+  });
+  return { cls: $("cls").value, level: Number($("lvl").value) || 1, profs };
+}
+
+function canDo(farm, ch) {
+  if (ch.level < farm.level_min) return false;
+  if (farm.classes.length && !farm.classes.includes(ch.cls)) return false;
+  if (farm.faction === "Horde only") return false;
+  return farm.professions.every(p => (ch.profs[p.name] || 0) >= p.skill);
+}
+
+function priceFarm(farm, ch) {
+  const lines = [];
+  let total = 0, priced = 0;
+  for (const it of farm.items) {
+    const herb = ch.profs.Herbalism || 0;
+    if (it.min_skill && herb < it.min_skill) continue;
+    const p = PRICES && it.id ? PRICES.items[String(it.id)] : null;
+    const perHour = it.drop != null && farm.per_hour ? it.drop * farm.per_hour : null;
+    const value = p && perHour != null ? perHour * p.p10 * (1 - AH_CUT) : null;
+    if (value != null) { total += value; priced++; }
+    lines.push({ name: it.name, perHour, unit: p ? p.p10 : null, value });
+  }
+  return { total: priced ? total : null, priced, count: farm.items.length, lines };
+}
+
+function render() {
+  saveInputs();
+  const ch = character();
+  const showAll = $("showAll").checked;
+  const anyApproved = FARMS.some(f => f.approved);
+  $("notice").innerHTML = !anyApproved
+    ? `<div class="warn">No farms are approved yet, so every farm is shown. Mark the ones you trust as approved in data/farms.json.</div>` : "";
+
+  const list = FARMS
+    .filter(f => !anyApproved || showAll || f.approved)
+    .filter(f => canDo(f, ch))
+    .map(f => ({ f, r: priceFarm(f, ch) }))
+    .sort((a, b) => {
+      const av = a.r.total, bv = b.r.total;
+      if (av != null && bv != null) return bv - av;
+      if (av != null) return -1; if (bv != null) return 1;
+      const am = ((a.f.reported_low || 0) + (a.f.reported_high || 0)) / 2;
+      const bm = ((b.f.reported_low || 0) + (b.f.reported_high || 0)) / 2;
+      return bm - am;
+    });
+
+  if (!list.length) { $("rows").innerHTML = `<tr><td colspan="7" class="empty">No farms match this character yet.</td></tr>`; return; }
+
+  $("rows").innerHTML = list.map(({ f, r }, i) => {
+    const reported = f.reported_low == null ? "—"
+      : f.reported_low === f.reported_high ? `~${f.reported_low}g` : `${f.reported_low}–${f.reported_high}g`;
+    const items = r.lines.slice(0, 4).map(l =>
+      `<div>${esc(l.name)}${l.perHour != null ? ` <span class="zone">×${l.perHour.toFixed(1)}/hr</span>` : ""}${l.unit != null ? ` <span class="zone">@ ${money(l.unit)}</span>` : ""}</div>`
+    ).join("") || `<span class="zone">No item list yet</span>`;
+    const req = [f.classes.join(", "), f.professions.map(p => p.skill > 1 ? `${p.name} ${p.skill}` : p.name).join(" + ")].filter(Boolean).join(" · ");
+    return `<tr class="${f.approved || !anyApproved ? "" : "unapproved"}">
+      <td class="rank">${i + 1}</td>
+      <td><div class="farm">${esc(f.name)}</div><div class="zone">${esc(f.zone)}${req ? " · " + esc(req) : ""}</div>
+        ${f.notes ? `<div class="notes">${esc(f.notes)}</div>` : ""}</td>
+      <td class="hide-sm num">${f.level_min === f.level_max ? f.level_min : f.level_min + "–" + f.level_max}</td>
+      <td class="gold">${r.total != null ? money(r.total) : "—"}</td>
+      <td class="hide-sm num">${reported}</td>
+      <td class="items">${items}</td>
+      <td class="hide-sm"><span class="tag ${esc(f.confidence)}">${esc(f.confidence)}</span>
+        <div class="zone">${r.priced}/${r.count} items priced</div></td>
+    </tr>`;
+  }).join("");
+}
+
+async function load() {
+  loadInputs();
+  try {
+    FARMS = (await (await fetch("data/farms.json", { cache: "no-store" })).json()).farms;
+  } catch (e) { $("status").textContent = "Couldn't load the farm list."; return; }
+  try {
+    PRICES = await (await fetch("data/prices.json", { cache: "no-store" })).json();
+    const mins = Math.round((Date.now() - new Date(PRICES.updated)) / 60000);
+    const age = mins < 60 ? `${mins} min ago` : `${Math.round(mins / 60)} hr ago`;
+    $("status").textContent = `Prices updated ${age} · ${Object.keys(PRICES.items).length} items tracked`;
+  } catch (e) {
+    $("status").textContent = "No price data yet. The hourly price job hasn't run.";
+  }
+  FIELDS.forEach(f => $(f).addEventListener("input", render));
+  render();
+}
+load();
+</script>
+</body>
+</html>
