@@ -178,7 +178,8 @@ def main():
         state = {"modified": modified, "updated": now_iso, "snapshot": snapshot, "history": history}
         save_state(state)
     else:
-        print("Blizzard hasn't published a new snapshot since last run; sales not updated.")
+        print("Blizzard hasn't published a new snapshot since last run; nothing to update.")
+        return
 
     # ---- Output ----
     items = {item_id: summarize(lst) for item_id, lst in listings_by_item.items()}
