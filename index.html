@@ -50,6 +50,7 @@
   .c-orange { background: #ff8a3d; } .c-yellow { background: #f2d14b; } .c-green { background: #5fbf5c; } .c-gray { background: #8a8a8a; }
   .loss { color: var(--low); font-weight: 700; white-space: nowrap; }
   .src { font-size: 11px; color: var(--muted); }
+  .craft { color: #7fb8e0; font-size: 12px; }
   @media (max-width: 760px) { .hide-sm { display: none; } th, td { padding: 8px; } }
 </style>
 </head>
@@ -91,6 +92,7 @@
   </table>
   <footer>Live estimates use each item's typical low price (10th percentile of listings) minus the 5% auction house cut.
     Once enough sales history exists, each item is also capped at half of what the auction house buys per hour, so you aren't counted for loot that won't sell.
+    If you pick a crafting profession, loot is valued at whatever's worth more: selling it raw or crafting it (after buying any other materials), within what the crafted item can sell. Cooldown crafts like Mooncloth and transmutes aren't counted.
     "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.</footer>
   </section>
 
@@ -125,7 +127,13 @@
 
 <script>
 const CLASSES = ["Druid","Hunter","Mage","Paladin","Priest","Rogue","Shaman","Warlock","Warrior"];
-const PROFS = ["None","Herbalism","Mining","Skinning","Fishing","Other"];
+const PROFS = ["None","Herbalism","Mining","Skinning","Fishing","Alchemy","Blacksmithing","Cooking","Enchanting","Engineering","First Aid","Leatherworking","Tailoring"];
+// Professions that can turn farmed items into something else (Mining = smelting)
+const CRAFT_SLUG = { Alchemy: "alchemy", Blacksmithing: "blacksmithing", Cooking: "cooking", Enchanting: "enchanting",
+  Engineering: "engineering", "First Aid": "first-aid", Leatherworking: "leatherworking", Tailoring: "tailoring", Mining: "mining" };
+// Crafts on a long cooldown can't be repeated every hour, so they're never used to value farm loot
+const COOLDOWN_ITEMS = new Set([14342, 12360, 15409]);   // Mooncloth, Arcanite Bar, Refined Deeprock Salt
+const isCooldown = r => COOLDOWN_ITEMS.has(r.out) || /^Transmute/i.test(r.name);
 const AH_CUT = 0.05;
 const $ = id => document.getElementById(id);
 
@@ -156,7 +164,7 @@ function character() {
   const profs = {};
   [["p1","s1"],["p2","s2"]].forEach(([p, s]) => {
     const name = $(p).value;
-    if (name !== "None" && name !== "Other") profs[name] = Math.max(profs[name] || 0, Number($(s).value) || 0);
+    if (name !== "None") profs[name] = Math.max(profs[name] || 0, Number($(s).value) || 0);
   });
   return { cls: $("cls").value, level: Number($("lvl").value) || 1, profs };
 }
@@ -172,9 +180,49 @@ function canDo(farm, ch) {
 const MARKET_SHARE = 0.5;
 const MIN_SALES_HOURS = 6;   // hours of sales history needed before the cap kicks in
 
+// Index: material item id -> recipes that use it (built once recipes.json is loaded)
+let RECIPES_BY_MAT = null;
+function indexRecipes() {
+  RECIPES_BY_MAT = {};
+  for (const r of RECIPES.recipes) {
+    if (isCooldown(r)) continue;
+    for (const [id] of r.mats) (RECIPES_BY_MAT[id] = RECIPES_BY_MAT[id] || []).push(r);
+  }
+}
+
+// Best value of ONE unit of a farmed item if this character crafts it into something.
+// unitValue = (what the crafted item sells for - cost of the other materials) / how many of this item the recipe uses.
+// inputCap = how many of this item per hour you could turn into crafts that would still sell.
+function bestCraft(itemId, ch) {
+  if (!RECIPES_BY_MAT || !PRICES) return null;
+  let best = null;
+  for (const r of RECIPES_BY_MAT[itemId] || []) {
+    const profName = Object.keys(CRAFT_SLUG).find(n => CRAFT_SLUG[n] === r.prof);
+    if (!profName || ch.profs[profName] == null || ch.profs[profName] < r.skill) continue;
+    const out = PRICES.items[String(r.out)];
+    if (!out || !out.p10) continue;
+    let otherCost = 0, usesQty = 0, ok = true;
+    for (const [id, n] of r.mats) {
+      if (id === itemId) { usesQty += n; continue; }
+      const c = unitCost(id);
+      if (c.cost == null) { ok = false; break; }
+      otherCost += c.cost * n;
+    }
+    if (!ok || !usesQty) continue;
+    const unitValue = (out.p10 * r.qty * (1 - AH_CUT) - otherCost) / usesQty;
+    const outReady = out.hours >= MIN_SALES_HOURS;
+    const inputCap = outReady ? out.sold_hr * MARKET_SHARE * usesQty / r.qty : Infinity;
+    if (!best || unitValue > best.unitValue) {
+      const outName = (RECIPES.items[String(r.out)] || {}).name || r.name;
+      best = { unitValue, inputCap, outName, prof: profName };
+    }
+  }
+  return best;
+}
+
 function priceFarm(farm, ch) {
   const lines = [];
-  let total = 0, priced = 0, capped = 0;
+  let total = 0, priced = 0, capped = 0, crafted = 0;
   for (const it of farm.items) {
     const herb = ch.profs.Herbalism || 0;
     if (it.min_skill && herb < it.min_skill) continue;
@@ -183,19 +231,33 @@ function priceFarm(farm, ch) {
     const perHour = it.drop != null && farm.per_hour ? it.drop * farm.per_hour : null;
     const salesReady = p && p.hours >= MIN_SALES_HOURS;
     const sellCap = salesReady ? p.sold_hr * MARKET_SHARE : null;
-    const sellable = perHour != null && sellCap != null ? Math.min(perHour, sellCap) : perHour;
-    const slow = perHour != null && sellCap != null && sellCap < perHour;
-    const value = unit && sellable != null ? sellable * unit * (1 - AH_CUT) : null;
+
+    // Crafting option: only used when it beats selling the item raw
+    const craft = it.id ? bestCraft(it.id, ch) : null;
+    const rawNet = unit ? unit * (1 - AH_CUT) : 0;
+    const useCraft = craft && perHour != null && craft.unitValue > rawNet;
+
+    let value = null, slow = false, craftUnits = 0;
+    if (perHour != null && (unit || useCraft)) {
+      craftUnits = useCraft ? Math.min(perHour, craft.inputCap) : 0;
+      const left = perHour - craftUnits;
+      const rawUnits = sellCap != null ? Math.min(left, sellCap) : left;
+      slow = rawUnits < left - 1e-9 || (useCraft && craft.inputCap < perHour && !unit);
+      value = craftUnits * (useCraft ? craft.unitValue : 0) + rawUnits * rawNet;
+    }
     if (value != null) { total += value; priced++; }
     if (slow) capped++;
-    lines.push({ name: it.name, perHour, unit, value, slow, soldHr: salesReady ? p.sold_hr : null });
+    if (useCraft && craftUnits > 0) crafted++;
+    lines.push({ name: it.name, perHour, unit, value, slow, soldHr: salesReady ? p.sold_hr : null,
+      craft: useCraft && craftUnits > 0 ? { to: craft.outName, unitValue: craft.unitValue, prof: craft.prof } : null });
   }
-  return { total: priced ? total : null, priced, capped, count: farm.items.length, lines };
+  return { total: priced ? total : null, priced, capped, crafted, count: farm.items.length, lines };
 }
 
 function render() {
   saveInputs();
   const ch = character();
+  if (!RECIPES && Object.keys(ch.profs).some(n => CRAFT_SLUG[n])) loadRecipes();
   const showAll = $("showAll").checked;
   const anyApproved = FARMS.some(f => f.approved);
   $("notice").innerHTML = !anyApproved
@@ -220,7 +282,7 @@ function render() {
     const reported = f.reported_low == null ? "—"
       : f.reported_low === f.reported_high ? `~${f.reported_low}g` : `${f.reported_low}–${f.reported_high}g`;
     const items = r.lines.slice(0, 4).map(l =>
-      `<div>${esc(l.name)}${l.perHour != null ? ` <span class="zone">×${l.perHour.toFixed(1)}/hr</span>` : ""}${l.unit != null ? ` <span class="zone">@ ${money(l.unit)}</span>` : ""}${l.slow ? ` <span class="slow" title="The auction house only buys about ${l.soldHr}/hr of this">slow seller</span>` : ""}</div>`
+      `<div>${esc(l.name)}${l.perHour != null ? ` <span class="zone">×${l.perHour.toFixed(1)}/hr</span>` : ""}${l.unit != null ? ` <span class="zone">@ ${money(l.unit)}</span>` : ""}${l.slow ? ` <span class="slow" title="The auction house only buys about ${l.soldHr}/hr of this">slow seller</span>` : ""}${l.craft ? `<div class="craft">→ craft into ${esc(l.craft.to)} (${money(l.craft.unitValue)} each)</div>` : ""}</div>`
     ).join("") || `<span class="zone">No item list yet</span>`;
     const req = [f.classes.join(", "), f.professions.map(p => p.skill > 1 ? `${p.name} ${p.skill}` : p.name).join(" + ")].filter(Boolean).join(" · ");
     return `<tr class="${f.approved || !anyApproved ? "" : "unapproved"}">
@@ -234,7 +296,8 @@ function render() {
       <td class="hide-sm"><span class="tag ${esc(f.confidence)}">${esc(f.confidence)}</span>
         <div class="zone">${r.priced}/${r.count} items priced</div>
         ${f.drop_source ? `<div class="zone">Forever drop data</div>` : ""}
-        ${r.capped ? `<div class="slow">Capped by sell speed</div>` : ""}</td>
+        ${r.capped ? `<div class="slow">Capped by sell speed</div>` : ""}
+        ${r.crafted ? `<div class="craft">Uses your crafting</div>` : ""}</td>
     </tr>`;
   }).join("");
 }
@@ -288,7 +351,7 @@ async function loadRecipes() {
     CFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
   } catch (e) {}
   recipesLoading = fetch("data/recipes.json", { cache: "no-store" }).then(r => r.json())
-    .then(j => { RECIPES = j; renderCrafting(); })
+    .then(j => { RECIPES = j; indexRecipes(); renderCrafting(); render(); })
     .catch(() => { $("cRows").innerHTML = `<tr><td colspan="7" class="empty">Couldn't load the recipe list.</td></tr>`; });
   return recipesLoading;
 }
@@ -353,7 +416,7 @@ function renderCrafting() {
     return `<tr>
       <td class="rank">${i + 1}</td>
       <td><div class="farm">${color ? `<span class="dot c-${color}" title="Skill-up chance: ${color}"></span>` : ""}${esc(out.name || x.r.name)}${x.r.qty !== 1 ? ` <span class="zone">×${x.r.qty}</span>` : ""}</div>
-        <div class="zone">Learned at ${x.r.skill}${srcLabel ? " · " + srcLabel : ""}</div></td>
+        <div class="zone">Learned at ${x.r.skill}${srcLabel ? " · " + srcLabel : ""}${isCooldown(x.r) ? ' · <span class="slow">Cooldown</span>' : ""}</div></td>
       <td class="items">${mats}</td>
       <td class="hide-sm num">${money(x.cost)}</td>
       <td class="hide-sm num">${money(x.value)}<div class="zone">${x.listed} listed</div></td>
