@@ -39,6 +39,7 @@
   .Medium { color: var(--mid); border-color: #6b5c2a; }
   .Low { color: var(--low); border-color: #6b3a2e; }
   .unapproved { opacity: .6; }
+  .slow { color: var(--low); font-size: 12px; }
   .empty { padding: 24px; text-align: center; color: var(--muted); }
   footer { color: var(--muted); font-size: 12px; margin-top: 16px; }
   @media (max-width: 760px) { .hide-sm { display: none; } th, td { padding: 8px; } }
@@ -76,6 +77,7 @@
     <tbody id="rows"></tbody>
   </table>
   <footer>Live estimates use each item's typical low price (10th percentile of listings) minus the 5% auction house cut.
+    Once enough sales history exists, each item is also capped at half of what the auction house buys per hour, so you aren't counted for loot that won't sell.
     "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.</footer>
 </main>
 
@@ -124,19 +126,29 @@ function canDo(farm, ch) {
   return farm.professions.every(p => (ch.profs[p.name] || 0) >= p.skill);
 }
 
+// Sell-speed cap: you can sell at most this share of what the whole auction house buys per hour
+const MARKET_SHARE = 0.5;
+const MIN_SALES_HOURS = 6;   // hours of sales history needed before the cap kicks in
+
 function priceFarm(farm, ch) {
   const lines = [];
-  let total = 0, priced = 0;
+  let total = 0, priced = 0, capped = 0;
   for (const it of farm.items) {
     const herb = ch.profs.Herbalism || 0;
     if (it.min_skill && herb < it.min_skill) continue;
     const p = PRICES && it.id ? PRICES.items[String(it.id)] : null;
+    const unit = p && p.p10 ? p.p10 : null;
     const perHour = it.drop != null && farm.per_hour ? it.drop * farm.per_hour : null;
-    const value = p && perHour != null ? perHour * p.p10 * (1 - AH_CUT) : null;
+    const salesReady = p && p.hours >= MIN_SALES_HOURS;
+    const sellCap = salesReady ? p.sold_hr * MARKET_SHARE : null;
+    const sellable = perHour != null && sellCap != null ? Math.min(perHour, sellCap) : perHour;
+    const slow = perHour != null && sellCap != null && sellCap < perHour;
+    const value = unit && sellable != null ? sellable * unit * (1 - AH_CUT) : null;
     if (value != null) { total += value; priced++; }
-    lines.push({ name: it.name, perHour, unit: p ? p.p10 : null, value });
+    if (slow) capped++;
+    lines.push({ name: it.name, perHour, unit, value, slow, soldHr: salesReady ? p.sold_hr : null });
   }
-  return { total: priced ? total : null, priced, count: farm.items.length, lines };
+  return { total: priced ? total : null, priced, capped, count: farm.items.length, lines };
 }
 
 function render() {
@@ -166,7 +178,7 @@ function render() {
     const reported = f.reported_low == null ? "—"
       : f.reported_low === f.reported_high ? `~${f.reported_low}g` : `${f.reported_low}–${f.reported_high}g`;
     const items = r.lines.slice(0, 4).map(l =>
-      `<div>${esc(l.name)}${l.perHour != null ? ` <span class="zone">×${l.perHour.toFixed(1)}/hr</span>` : ""}${l.unit != null ? ` <span class="zone">@ ${money(l.unit)}</span>` : ""}</div>`
+      `<div>${esc(l.name)}${l.perHour != null ? ` <span class="zone">×${l.perHour.toFixed(1)}/hr</span>` : ""}${l.unit != null ? ` <span class="zone">@ ${money(l.unit)}</span>` : ""}${l.slow ? ` <span class="slow" title="The auction house only buys about ${l.soldHr}/hr of this">slow seller</span>` : ""}</div>`
     ).join("") || `<span class="zone">No item list yet</span>`;
     const req = [f.classes.join(", "), f.professions.map(p => p.skill > 1 ? `${p.name} ${p.skill}` : p.name).join(" + ")].filter(Boolean).join(" · ");
     return `<tr class="${f.approved || !anyApproved ? "" : "unapproved"}">
@@ -179,7 +191,8 @@ function render() {
       <td class="items">${items}</td>
       <td class="hide-sm"><span class="tag ${esc(f.confidence)}">${esc(f.confidence)}</span>
         <div class="zone">${r.priced}/${r.count} items priced</div>
-        ${f.drop_source ? `<div class="zone">Forever drop data</div>` : ""}</td>
+        ${f.drop_source ? `<div class="zone">Forever drop data</div>` : ""}
+        ${r.capped ? `<div class="slow">Capped by sell speed</div>` : ""}</td>
     </tr>`;
   }).join("");
 }
@@ -193,7 +206,11 @@ async function load() {
     PRICES = await (await fetch("data/prices.json", { cache: "no-store" })).json();
     const mins = Math.round((Date.now() - new Date(PRICES.updated)) / 60000);
     const age = mins < 60 ? `${mins} min ago` : `${Math.round(mins / 60)} hr ago`;
-    $("status").textContent = `Prices updated ${age} · ${Object.keys(PRICES.items).length} items tracked`;
+    const salesHours = Math.max(0, ...Object.values(PRICES.items).map(x => x.hours || 0));
+    const salesNote = salesHours >= MIN_SALES_HOURS
+      ? `sell-speed caps on (${salesHours} hrs of sales data)`
+      : `collecting sales data: ${salesHours}/${MIN_SALES_HOURS} hrs before sell-speed caps start`;
+    $("status").textContent = `Prices updated ${age} · ${Object.keys(PRICES.items).length} items tracked · ${salesNote}`;
   } catch (e) {
     $("status").textContent = "No price data yet. The hourly price job hasn't run.";
   }
