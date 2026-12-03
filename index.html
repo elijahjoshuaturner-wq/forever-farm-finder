@@ -104,6 +104,12 @@
       <select id="p2"></select></div>
     <div><label for="s2">Skill</label>
       <input id="s2" type="number" min="0" max="300" value="300"></div>
+    <div><label for="comp">Competition at farm spots</label>
+      <select id="comp">
+        <option value="quiet">Quiet (off-peak, nobody else there)</option>
+        <option value="normal" selected>Normal</option>
+        <option value="busy">Busy (prime time)</option>
+      </select></div>
     <div><label class="check"><input id="showAll" type="checkbox"> Show farms not approved yet</label></div>
   </div>
 
@@ -121,7 +127,8 @@
     "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.
     Dungeon farms use gold/hour that players reported for Forever (most of that gold is coin, vendor items and boss drops, so it moves less with auction prices); Forever allows 5 new dungeon instances per hour.
     Farms are ranked by the live estimate when there is one, otherwise by the middle of the reported range.
-    The kills/hr (or nodes/hr) box under each estimate is a starting guess; change it to your own pace and the estimate updates (it's saved in your browser).
+    The kills/hr (or nodes/hr) box under each estimate is a starting guess, cut for the competition setting: popular spots and gathering routes lose 40% on Normal and 65% when Busy, ordinary camps 15% and 35%, dungeons nothing.
+    Type your own pace in the box to override it (it's saved in your browser).
     Coin and gray items you sell to vendors aren't counted, so most mob farms pay a little more than shown.</footer>
   </section>
 
@@ -365,7 +372,7 @@ const $ = id => document.getElementById(id);
 function fill(sel, options) { sel.innerHTML = options.map(o => `<option>${o}</option>`).join(""); }
 fill($("cls"), CLASSES); fill($("p1"), PROFS); fill($("p2"), PROFS);
 
-const FIELDS = ["cls","lvl","p1","s1","p2","s2","showAll"];
+const FIELDS = ["cls","lvl","p1","s1","p2","s2","comp","showAll"];
 function saveInputs() {
   try { localStorage.setItem("fff", JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
 }
@@ -452,7 +459,11 @@ function bestCraft(itemId, ch) {
 // Your own kills (or nodes) per hour for a farm, saved in this browser; falls back to the farm's default
 let PACE = {};
 try { PACE = JSON.parse(localStorage.getItem("fff-pace") || "{}"); } catch (e) {}
-const farmPace = farm => Number(PACE[farm.name]) > 0 ? Number(PACE[farm.name]) : farm.per_hour;
+// Other players on the same spot cut how many kills or nodes you get. Contested: 0 = instanced, 1 = normal camp, 2 = popular spot or gathering route
+const COMPETITION = { quiet: [1, 1, 1], normal: [1, 0.85, 0.6], busy: [1, 0.65, 0.35] };
+const compFactor = farm => (COMPETITION[($("comp") || {}).value] || COMPETITION.normal)[farm.contested ?? 1];
+const farmPace = farm => Number(PACE[farm.name]) > 0 ? Number(PACE[farm.name])
+  : farm.per_hour ? Math.max(1, Math.round(farm.per_hour * compFactor(farm))) : farm.per_hour;
 const paceUnit = farm => farm.type === "Herbalism" || farm.type === "Mining" ? "nodes/hr" : "kills/hr";
 
 function priceFarm(farm, ch) {
@@ -536,6 +547,7 @@ function render() {
       <td class="rank">${i + 1}</td>
       <td><div class="farm">${esc(f.name)}${f.type === "Dungeon" ? ' <span class="tag">Dungeon</span>' : ""}</div><div class="zone">${esc(f.zone)}${req ? " · " + esc(req) : ""}</div>
         ${runInfo ? `<div class="zone">${runInfo}</div>` : ""}
+        ${f.contested === 2 ? `<div class="slow">Popular spot: other players cut your kills or nodes per hour</div>` : ""}
         ${f.notes ? `<div class="notes">${esc(f.notes)}</div>` : ""}</td>
       <td class="hide-sm num">${f.level_min === f.level_max ? f.level_min : f.level_min + "–" + f.level_max}</td>
       <td class="gold">${r.total != null ? money(r.total) : "—"}
