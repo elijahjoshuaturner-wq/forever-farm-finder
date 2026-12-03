@@ -1,0 +1,19 @@
+name: Test Discord alert
+
+# Run this by hand (Actions tab -> Test Discord alert -> Run workflow) to check the webhook works.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a test message
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then echo "DISCORD_WEBHOOK secret is missing"; exit 1; fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" \
+            -d '{"content":"**Forever Farm Finder** is connected. Deal alerts will show up in this channel."}' "$DISCORD_WEBHOOK")
+          echo "Discord answered $code"
+          [ "$code" -lt 300 ]
