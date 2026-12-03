@@ -161,6 +161,8 @@
     Trainer skill caps still apply: Journeyman (to 150) needs level 10, Expert (to 225) level 20, Artisan (to 300) level 35.
     Leveling uses a lot of materials at once, so prices can rise as you buy.</footer>
 
+  </section>
+
   <section id="tab-flips" hidden>
   <div class="controls">
     <div><label for="fSearch">Search</label>
@@ -192,6 +194,8 @@
     "Seen on" can include monsters that also drop the item, not just vendors. Some vendors are Horde-only, need reputation, or only restock a few at a time; click the item to open it on Wowhead and check where to buy it.
     Vendor list from Wowhead's WoW Forever database.</footer>
 
+  </section>
+
   <section id="tab-deals" hidden>
   <div class="controls">
     <div><label for="dSearch">Search</label>
@@ -218,6 +222,8 @@
     It needs at least 12 hours of history before an item appears here, so this list grows over the first week.
     Cheap prices can mean a good buy to use or resell, or that the price is falling, so check sells / hr.
     Discord alerts use the same idea: they fire when something hits 40% or more under usual.</footer>
+
+  </section>
 
   <section id="tab-profs" hidden>
   <div class="controls">
@@ -930,7 +936,7 @@ function renderProfs() {
     const a = MAIN_PROFS[i], b = MAIN_PROFS[j];
     const ch = { cls, level, profs: { ...base, [a]: cap, [b]: cap } };
     const farm = bestFarmFor(ch);
-    const crafts = [a, b].map(p => (craftMemo[p] ??= bestCraftIncome(p, cap))).filter(Boolean);
+    const crafts = [a, b].map(p => (p in craftMemo ? craftMemo[p] : (craftMemo[p] = bestCraftIncome(p, cap)))).filter(Boolean);
     const craft = crafts.sort((x, y) => y.hourly - x.hourly)[0] || null;
     const craftTotal = crafts.reduce((t, c) => t + c.hourly, 0);
     const la = levelCost(a, cap), lb = levelCost(b, cap);
