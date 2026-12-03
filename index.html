@@ -62,6 +62,9 @@
   .mini { font-size: 13px; margin-top: 6px; }
   .mini div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--line); padding: 2px 0; }
   .only-sm { display: none; }
+  .pace { margin-top: 6px; white-space: nowrap; }
+  .pace input { width: 58px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 3px 5px; font-size: 13px; }
+  .pace a { color: var(--muted); }
   .alt { font-size: 13px; margin-top: 4px; color: var(--text); }
   .alt .zone { font-size: 12px; }
   .pct { display: inline-block; min-width: 34px; color: var(--muted); font-size: 12px; }
@@ -117,7 +120,9 @@
     If you pick a crafting profession, loot is valued at whatever's worth more: selling it raw or crafting it (after buying any other materials), within what the crafted item can sell. Cooldown crafts like Mooncloth and transmutes aren't counted.
     "Reported" is what guide sites listed in late Nov 2026, on other servers. Farms with no live estimate are missing drop rates.
     Dungeon farms use gold/hour that players reported for Forever (most of that gold is coin, vendor items and boss drops, so it moves less with auction prices); Forever allows 5 new dungeon instances per hour.
-    Farms are ranked by the live estimate when there is one, otherwise by the middle of the reported range.</footer>
+    Farms are ranked by the live estimate when there is one, otherwise by the middle of the reported range.
+    The kills/hr (or nodes/hr) box under each estimate is a starting guess; change it to your own pace and the estimate updates (it's saved in your browser).
+    Coin and gray items you sell to vendors aren't counted, so most mob farms pay a little more than shown.</footer>
   </section>
 
   <section id="tab-crafting" hidden>
@@ -444,6 +449,12 @@ function bestCraft(itemId, ch) {
   return best;
 }
 
+// Your own kills (or nodes) per hour for a farm, saved in this browser; falls back to the farm's default
+let PACE = {};
+try { PACE = JSON.parse(localStorage.getItem("fff-pace") || "{}"); } catch (e) {}
+const farmPace = farm => Number(PACE[farm.name]) > 0 ? Number(PACE[farm.name]) : farm.per_hour;
+const paceUnit = farm => farm.type === "Herbalism" || farm.type === "Mining" ? "nodes/hr" : "kills/hr";
+
 function priceFarm(farm, ch) {
   const lines = [];
   let total = 0, priced = 0, capped = 0, crafted = 0;
@@ -453,7 +464,8 @@ function priceFarm(farm, ch) {
     if (it.skin && (ch.profs.Skinning || 0) < it.skin) continue;   // skins only count if you can skin these mobs
     const p = PRICES && it.id ? PRICES.items[String(it.id)] : null;
     const unit = p && p.p10 ? p.p10 : null;
-    const perHour = it.drop != null && farm.per_hour ? it.drop * farm.per_hour : null;
+    const pace = farmPace(farm);
+    const perHour = it.drop != null && pace ? it.drop * pace : null;
     const salesReady = p && p.hours >= MIN_SALES_HOURS;
     const sellCap = salesReady ? p.sold_hr * MARKET_SHARE : null;
 
@@ -526,7 +538,8 @@ function render() {
         ${runInfo ? `<div class="zone">${runInfo}</div>` : ""}
         ${f.notes ? `<div class="notes">${esc(f.notes)}</div>` : ""}</td>
       <td class="hide-sm num">${f.level_min === f.level_max ? f.level_min : f.level_min + "–" + f.level_max}</td>
-      <td class="gold">${r.total != null ? money(r.total) : "—"}</td>
+      <td class="gold">${r.total != null ? money(r.total) : "—"}
+        ${f.per_hour && f.items.some(x => x.drop != null) ? `<div class="pace"><input type="number" min="1" max="999" step="1" value="${farmPace(f)}" data-pace="${esc(f.name)}" aria-label="Your ${paceUnit(f)} for ${esc(f.name)}"> <span class="zone">${paceUnit(f)}${PACE[f.name] ? ' <a href="#" data-pace-reset="' + esc(f.name) + '">reset</a>' : ""}</span></div>` : ""}</td>
       <td class="hide-sm num">${reported}</td>
       <td class="items">${items}</td>
       <td class="hide-sm"><span class="tag ${esc(f.confidence)}">${esc(f.confidence)}</span>
@@ -556,6 +569,21 @@ async function load() {
     $("status").textContent = "No price data yet. The hourly price job hasn't run.";
   }
   FIELDS.forEach(f => $(f).addEventListener("input", render));
+  $("rows").addEventListener("change", e => {
+    const name = e.target.dataset && e.target.dataset.pace;
+    if (!name) return;
+    const v = Number(e.target.value);
+    if (v > 0) PACE[name] = v; else delete PACE[name];
+    try { localStorage.setItem("fff-pace", JSON.stringify(PACE)); } catch (err) {}
+    render();
+  });
+  $("rows").addEventListener("click", e => {
+    const name = e.target.dataset && e.target.dataset.paceReset;
+    if (!name) return;
+    e.preventDefault(); delete PACE[name];
+    try { localStorage.setItem("fff-pace", JSON.stringify(PACE)); } catch (err) {}
+    render();
+  });
   render();
   CFIELDS.forEach(f => $(f).addEventListener("input", renderCrafting));
   document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
