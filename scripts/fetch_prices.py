@@ -341,7 +341,7 @@ def send_alerts(state, items, now_iso):
     ratio = cfg.get("deal_max_ratio", 0.6)
     min_usual = cfg.get("deal_min_usual_gold", 2) * 10000
     for item_id, e in items.items():
-        if item_id not in names or not e.get("usual") or not e.get("p10") or (e.get("usual_days") or 0) < 2:
+        if item_id not in names or not e.get("usual") or not e.get("p10") or (e.get("usual_days") or 0) < 2 or e.get("qty", 0) < 3:
             continue
         if e["usual"] >= min_usual and e["p10"] <= e["usual"] * ratio and fresh(f"deal:{item_id}"):
             pct = round(100 * (1 - e["p10"] / e["usual"]))
