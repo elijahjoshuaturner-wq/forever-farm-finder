@@ -61,6 +61,7 @@
   <nav class="tabs">
     <button id="tabBtn-farms" class="active" data-tab="farms">Farms</button>
     <button id="tabBtn-crafting" data-tab="crafting">Crafting</button>
+    <button id="tabBtn-leveling" data-tab="leveling">Leveling</button>
   </nav>
 </header>
 <main>
@@ -125,6 +126,37 @@
     Sales / hr is how many the auction house bought per hour on average (shown after 6 hours of history); "Profit you can sell per hour" assumes you can sell half of that.
     Colored dot: chance to gain skill (orange = always, yellow = usually, green = sometimes, gray = never). Recipe data: Wowhead's WoW Forever database.</footer>
   </section>
+
+  <section id="tab-leveling" hidden>
+  <div class="controls">
+    <div><label for="lProf">Profession</label>
+      <select id="lProf"></select></div>
+    <div><label for="lFrom">Current skill</label>
+      <input id="lFrom" type="number" min="1" max="299" value="1"></div>
+    <div><label for="lTo">Target skill</label>
+      <input id="lTo" type="number" min="2" max="300" value="300"></div>
+    <div><label class="check"><input id="lBuy" type="checkbox"> Include recipes you'd buy or find</label></div>
+    <div><label class="check"><input id="lResale" type="checkbox"> Subtract money from selling what you craft</label></div>
+  </div>
+  <div id="lSummary"></div>
+  <table>
+    <thead><tr>
+      <th class="rank">#</th><th>Skill</th><th>Craft</th><th>How many</th><th class="hide-sm">Materials</th><th>Cost</th>
+    </tr></thead>
+    <tbody id="lRows"><tr><td colspan="6" class="empty">Loading recipes…</td></tr></tbody>
+  </table>
+  <h3 style="color:var(--gold);font-size:16px;margin:22px 0 8px">Shopping list</h3>
+  <table>
+    <thead><tr><th>Material</th><th>Amount</th><th>Where</th><th>Cost</th></tr></thead>
+    <tbody id="lShop"></tbody>
+  </table>
+  <footer>For each skill point, the planner picks the recipe with the lowest expected cost per point: what the materials cost
+    (auction house typical low price or vendor price, whichever is cheaper) divided by the chance that craft gives a skill-up.
+    Skill-up chance: 100% while a recipe is orange, then (gray skill − your skill) ÷ (gray skill − yellow skill). "How many" is the expected number of crafts, so real runs vary.
+    Materials you can make yourself in this profession are costed at what it takes to make them if that's cheaper.
+    Trainer skill caps still apply: Journeyman (to 150) needs level 10, Expert (to 225) level 20, Artisan (to 300) level 35.
+    Leveling uses a lot of materials at once, so prices can rise as you buy.</footer>
+  </section>
 </main>
 
 <script>
@@ -183,10 +215,11 @@ const MARKET_SHARE = 0.5;
 const MIN_SALES_HOURS = 6;   // hours of sales history needed before the cap kicks in
 
 // Index: material item id -> recipes that use it (built once recipes.json is loaded)
-let RECIPES_BY_MAT = null;
+let RECIPES_BY_MAT = null, RECIPES_BY_OUT = {};
 function indexRecipes() {
-  RECIPES_BY_MAT = {};
+  RECIPES_BY_MAT = {}; RECIPES_BY_OUT = {};
   for (const r of RECIPES.recipes) {
+    (RECIPES_BY_OUT[r.out] = RECIPES_BY_OUT[r.out] || []).push(r);
     if (isCooldown(r)) continue;
     for (const [id] of r.mats) (RECIPES_BY_MAT[id] = RECIPES_BY_MAT[id] || []).push(r);
   }
@@ -352,12 +385,11 @@ const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 
 let RECIPES = null, recipesLoading = null;
 
 function showTab(tab, push = true) {
-  if (tab !== "crafting") tab = "farms";
-  $("tab-farms").hidden = tab !== "farms";
-  $("tab-crafting").hidden = tab !== "crafting";
+  if (!["farms", "crafting", "leveling"].includes(tab)) tab = "farms";
+  for (const t of ["farms", "crafting", "leveling"]) $("tab-" + t).hidden = tab !== t;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   if (push && location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
-  if (tab === "crafting") loadRecipes();
+  if (tab === "crafting" || tab === "leveling") loadRecipes();
 }
 
 async function loadRecipes() {
@@ -367,7 +399,7 @@ async function loadRecipes() {
     CFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
   } catch (e) {}
   recipesLoading = fetch("data/recipes.json", { cache: "no-store" }).then(r => r.json())
-    .then(j => { RECIPES = j; indexRecipes(); renderCrafting(); render(); })
+    .then(j => { RECIPES = j; indexRecipes(); renderCrafting(); render(); renderLeveling(); })
     .catch(() => { $("cRows").innerHTML = `<tr><td colspan="7" class="empty">Couldn't load the recipe list.</td></tr>`; });
   return recipesLoading;
 }
@@ -440,6 +472,147 @@ function renderCrafting() {
       <td class="hide-sm num">${x.soldHr != null ? x.soldHr : '<span class="zone">collecting</span>'}</td>
     </tr>`;
   }).join("");
+}
+
+// ---------------- Leveling tab ----------------
+$("lProf").innerHTML = CPROFS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+const LFIELDS = ["lProf", "lFrom", "lTo", "lBuy", "lResale"];
+try {
+  const s = JSON.parse(localStorage.getItem("fff-level") || "{}");
+  LFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
+} catch (e) {}
+LFIELDS.forEach(f => $(f).addEventListener("input", renderLeveling));
+
+// Chance one craft gives a skill point: always while orange, then (gray - skill) / (gray - yellow)
+function skillUpChance(colors, skill) {
+  if (!colors || colors.length < 4 || colors.some(c => !c)) return null;
+  const [, yellow, , gray] = colors;
+  if (skill < yellow) return 1;
+  if (skill >= gray) return 0;
+  return (gray - skill) / (gray - yellow);
+}
+
+// Cheapest way to get one of an item: buy it (AH or vendor), or craft it in this profession if that's cheaper
+let SOURCE_MEMO = {};
+function cheapestSource(itemId, prof, maxSkill, depth = 2) {
+  const key = itemId + "|" + prof + "|" + maxSkill + "|" + depth;
+  if (key in SOURCE_MEMO) return SOURCE_MEMO[key];
+  SOURCE_MEMO[key] = null;   // guards against recipe loops
+  const buy = unitCost(itemId);
+  let best = buy.cost != null ? { cost: buy.cost, how: buy.src } : null;
+  if (depth > 0) {
+    for (const r of RECIPES_BY_OUT[itemId] || []) {
+      if (r.prof !== prof || r.skill > maxSkill || isCooldown(r)) continue;
+      let c = 0, ok = true;
+      for (const [id, n] of r.mats) {
+        const s = cheapestSource(id, prof, maxSkill, depth - 1);
+        if (!s) { ok = false; break; }
+        c += s.cost * n;
+      }
+      if (ok && (!best || c / r.qty < best.cost)) best = { cost: c / r.qty, how: "craft", recipe: r };
+    }
+  }
+  return (SOURCE_MEMO[key] = best);
+}
+
+// Add the base materials for `qty` of an item to the shopping list (crafting intermediates yourself where cheaper)
+function addToShop(shop, itemId, qty, prof, maxSkill) {
+  const s = cheapestSource(itemId, prof, maxSkill);
+  if (s && s.how === "craft") {
+    for (const [id, n] of s.recipe.mats) addToShop(shop, id, qty * n / s.recipe.qty, prof, maxSkill);
+    return;
+  }
+  const key = String(itemId);
+  const e = shop[key] || (shop[key] = { id: itemId, qty: 0, cost: s ? s.cost : null, how: s ? s.how : "?" });
+  e.qty += qty;
+}
+
+function renderLeveling() {
+  if (!RECIPES) return;
+  try { localStorage.setItem("fff-level", JSON.stringify(Object.fromEntries(LFIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
+  const prof = $("lProf").value;
+  const from = Math.max(1, Number($("lFrom").value) || 1), to = Math.min(300, Number($("lTo").value) || 300);
+  const allowBuy = $("lBuy").checked, resale = $("lResale").checked;
+  SOURCE_MEMO = {};
+  if (to <= from) { $("lRows").innerHTML = `<tr><td colspan="6" class="empty">Target skill must be higher than current skill.</td></tr>`; $("lShop").innerHTML = ""; $("lSummary").innerHTML = ""; return; }
+
+  // Cost of one craft for every usable recipe, worked out once
+  const options = [];
+  for (const r of RECIPES.recipes) {
+    if (r.prof !== prof || isCooldown(r) || !r.colors) continue;
+    const src = r.source || [];
+    const trainer = src.some(s => s === 6 || s === 10);
+    if (!trainer && !allowBuy) continue;
+    let cost = 0, ok = true;
+    for (const [id, n] of r.mats) {
+      const s = cheapestSource(id, prof, r.skill);
+      if (!s) { ok = false; break; }
+      cost += s.cost * n;
+    }
+    if (!ok) continue;
+    const out = PRICES && PRICES.items[String(r.out)];
+    const back = resale && out && out.p10 ? out.p10 * r.qty * (1 - AH_CUT) : 0;
+    options.push({ r, cost, net: cost - back, trainer });
+  }
+
+  // Walk skill points one at a time and take the cheapest expected cost per point
+  const steps = [];
+  let gaps = 0;
+  for (let s = from; s < to; s++) {
+    let best = null;
+    for (const o of options) {
+      if (o.r.skill > s) continue;
+      const ch = skillUpChance(o.r.colors, s);
+      if (!ch) continue;
+      const per = o.net / ch;
+      if (!best || per < best.per) best = { o, ch, per };
+    }
+    if (!best) { gaps++; const last = steps[steps.length - 1]; if (last && last.gap) last.to = s + 1; else steps.push({ gap: true, from: s, to: s + 1 }); continue; }
+    const last = steps[steps.length - 1];
+    if (last && !last.gap && last.o === best.o) { last.to = s + 1; last.crafts += 1 / best.ch; }
+    else steps.push({ o: best.o, from: s, to: s + 1, crafts: 1 / best.ch });
+  }
+
+  const shop = {};
+  let totalCost = 0, totalNet = 0, totalCrafts = 0;
+  for (const st of steps) {
+    if (st.gap) continue;
+    st.n = Math.ceil(st.crafts);
+    st.cost = st.o.cost * st.n;
+    totalCost += st.cost; totalNet += st.o.net * st.n; totalCrafts += st.n;
+    for (const [id, n] of st.o.r.mats) addToShop(shop, id, n * st.n, prof, st.o.r.skill);
+  }
+
+  const name = (CPROFS.find(p => p[0] === prof) || [, prof])[1];
+  $("lSummary").innerHTML = `<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      <div><label>${esc(name)} ${from} → ${to}</label><div class="gold" style="font-size:22px">${money(resale ? totalNet : totalCost)}</div>
+        <div class="zone">${resale ? `${money(totalCost)} in materials, minus sales` : "in materials"}</div></div>
+      <div><label>Crafts</label><div style="font-size:22px;font-weight:700">${totalCrafts}</div><div class="zone">expected, across ${steps.filter(s => !s.gap).length} steps</div></div>
+      ${gaps ? `<div><label>Gaps</label><div class="slow" style="font-size:15px">${gaps} skill points with no priced recipe</div><div class="zone">try "Include recipes you'd buy or find"</div></div>` : ""}
+    </div>`;
+
+  $("lRows").innerHTML = steps.map((st, i) => {
+    if (st.gap) return `<tr><td class="rank">${i + 1}</td><td class="num">${st.from}–${st.to}</td><td colspan="4" class="slow">No recipe with known prices here. Some materials may not be on the auction house right now.</td></tr>`;
+    const r = st.o.r, out = RECIPES.items[String(r.out)] || {};
+    const srcLabel = (r.source || []).map(s => SOURCE[s]).filter(Boolean)[0] || "";
+    const mats = r.mats.map(([id, n]) => `${n}× ${esc((RECIPES.items[String(id)] || {}).name || "Item " + id)}`).join(", ");
+    return `<tr>
+      <td class="rank">${i + 1}</td>
+      <td class="num">${st.from} → ${st.to}</td>
+      <td><div class="farm">${esc(out.name || r.name)}</div><div class="zone">Learned at ${r.skill}${srcLabel ? " · " + srcLabel : ""}</div></td>
+      <td class="num">${st.n}</td>
+      <td class="hide-sm items">${mats}</td>
+      <td class="num">${money(st.cost)}${resale && st.o.net < st.o.cost ? `<div class="zone">${money(Math.max(0, st.o.net * st.n))} after sales</div>` : ""}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="6" class="empty">No recipes found.</td></tr>`;
+
+  const shopRows = Object.values(shop).sort((a, b) => (b.cost || 0) * b.qty - (a.cost || 0) * a.qty);
+  $("lShop").innerHTML = shopRows.map(e => `<tr>
+      <td>${esc((RECIPES.items[e.id] || {}).name || "Item " + e.id)}</td>
+      <td class="num">${Math.ceil(e.qty)}</td>
+      <td class="zone">${e.how === "vendor" ? "Vendor" : e.how === "AH" ? "Auction house" : "?"}</td>
+      <td class="num">${e.cost != null ? money(e.cost * Math.ceil(e.qty)) : "—"}</td>
+    </tr>`).join("");
 }
 
 load();
