@@ -1,10 +1,188 @@
 {
-  "about": "From Wowhead's WoW Forever 'Sold by' data. stock = how many the vendor carries at a time (-1 = unlimited); alliance = an Alliance player can buy from at least one vendor; dmf = only sold at the Darkmoon Faire. Items not listed here haven't been checked yet and are treated as unlimited.",
-  "checked": 40,
-  "items": {
-    "785": {"stock": 4, "alliance": true, "dmf": false, "vendors": ["Antonio Perelli", "Bernard Gump"]},
-    "1477": {"stock": 3, "alliance": true, "dmf": false, "vendors": ["Super-Seller 680", "Professor Thaddeus Paleo"]},
-    "1712": {"stock": 2, "alliance": true, "dmf": false, "vendors": ["Adair Gilroy", "Deneb Walker"]},
-    "12810": {"stock": 1, "alliance": true, "dmf": true, "vendors": ["Lhara"]}
+ "about": "From Wowhead's WoW Forever 'Sold by' data. stock = how many the vendor carries at a time (-1 = unlimited); alliance = an Alliance player can buy from at least one vendor; dmf = only sold at the Darkmoon Faire. Items not listed were checked and are sold without limits by vendors Alliance players can use.",
+ "checked": 366,
+ "items": {
+  "785": {
+   "stock": 4,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Antonio Perelli",
+    "Bernard Gump"
+   ]
+  },
+  "955": {
+   "stock": 3,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Dawn Brightstar",
+    "Adair Gilroy"
+   ]
+  },
+  "1181": {
+   "stock": 3,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Dawn Brightstar",
+    "Adair Gilroy"
+   ]
+  },
+  "1477": {
+   "stock": 3,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Super-Seller 680",
+    "Professor Thaddeus Paleo"
+   ]
+  },
+  "1712": {
+   "stock": 2,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Adair Gilroy",
+    "Deneb Walker"
+   ]
+  },
+  "4766": {
+   "stock": 2,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Morhan Coppertongue",
+    "Lizzarik"
+   ]
+  },
+  "4799": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Morg Gnarltree",
+    "Grazlix"
+   ]
+  },
+  "4800": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Morg Gnarltree",
+    "Grazlix"
+   ]
+  },
+  "4817": {
+   "stock": 2,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Antonio Perelli",
+    "Brak Durnad"
+   ]
+  },
+  "4818": {
+   "stock": 2,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Antonio Perelli",
+    "Brak Durnad"
+   ]
+  },
+  "4835": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Wenna Silkbeard",
+    "Dark Iron Entrepreneur"
+   ]
+  },
+  "4838": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Kzixx",
+    "Zixil"
+   ]
+  },
+  "8489": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Lil Timmy",
+    "Xaphod Bizznox"
+   ]
+  },
+  "11101": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Dalria"
+   ]
+  },
+  "11304": {
+   "stock": 2,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Avette Fellwood",
+    "Naela Trance"
+   ]
+  },
+  "12810": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": true,
+   "vendors": [
+    "Lhara"
+   ]
+  },
+  "13444": {
+   "stock": 4,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Lieutenant General Andorov"
+   ]
+  },
+  "13463": {
+   "stock": 2,
+   "alliance": true,
+   "dmf": true,
+   "vendors": [
+    "Lhara"
+   ]
+  },
+  "13464": {
+   "stock": 2,
+   "alliance": true,
+   "dmf": true,
+   "vendors": [
+    "Lhara"
+   ]
+  },
+  "13477": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Ulthir"
+   ]
+  },
+  "13478": {
+   "stock": 1,
+   "alliance": true,
+   "dmf": false,
+   "vendors": [
+    "Soolie Berryfizz"
+   ]
   }
+ }
 }
