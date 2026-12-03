@@ -390,14 +390,35 @@
    "reported_high": 31,
    "confidence": "Medium",
    "sources": "WarcraftMaps; MMO Trading Hub",
-   "notes": "Value leans on a rare formula drop, plus raw coin.",
+   "notes": "Deadwind Brutes, Maulers, Warlocks and Ogre Mages. Runecloth is the steady value; the Superior Strength bracer formula is a rare bonus.",
    "items": [
     {
+     "name": "Runecloth",
+     "id": 14047,
+     "drop": 0.369
+    },
+    {
+     "name": "Roasted Quail",
+     "id": 8952,
+     "drop": 0.057
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.021
+    },
+    {
+     "name": "Major Healing Potion",
+     "id": 13446,
+     "drop": 0.005
+    },
+    {
      "name": "Formula: Enchant Bracer - Superior Strength",
-     "id": null,
-     "drop": null
+     "id": 16246,
+     "drop": 0.002
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (4,024 recorded kills across the four ogre types)"
   },
   {
    "name": "Frostwhisper Gorge",
@@ -630,13 +651,30 @@
    "classes": [],
    "professions": [],
    "faction": "Both",
-   "per_hour": null,
+   "per_hour": 90,
    "reported_low": 25,
    "reported_high": 60,
    "confidence": "Low",
    "sources": "Conquest Capped (WoW Forever farms at 60)",
    "notes": "Spots: Infectis Scar (51, 50), Pestilent Scar (71, 34), Lake Mereldar (62, 80). Essence of Water.",
-   "items": []
+   "items": [
+    {
+     "name": "Essence of Water",
+     "id": 7080,
+     "drop": 0.101
+    },
+    {
+     "name": "Elemental Water",
+     "id": 7070,
+     "drop": 0.188
+    },
+    {
+     "name": "Globe of Water",
+     "id": 7079,
+     "drop": 0.185
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (1,468 recorded kills: Blighted Surges, Plague Ravagers, Blighted Horrors and Plague Monstrosities)"
   },
   {
    "name": "Monstrous Plaguebat",
@@ -855,12 +893,12 @@
    "classes": [],
    "professions": [],
    "faction": "Alliance only",
-   "per_hour": null,
+   "per_hour": 80,
    "reported_low": 19,
    "reported_high": 19,
    "confidence": "Medium",
    "sources": "ForeverGold; Destructoid",
-   "notes": "Horde town, so Alliance only.",
+   "notes": "Horde guards in Stonard; Alliance players can kill them. Wowhead has no Forever kills recorded yet, so the Runecloth rate is from older data.",
    "items": [
     {
      "name": "Runecloth",
@@ -934,25 +972,36 @@
    "reported_high": 77,
    "confidence": "High",
    "sources": "MMO Trading Hub; WarcraftMaps",
-   "notes": "Black Lotus needs Herbalism 300 and is rare.",
+   "notes": "Black Lotus isn't counted in the estimate because only one spawns at a time; any you find (Herbalism 300) is extra. Stranglevine and Scarce Herb Seeds are new Forever bonus drops.",
    "items": [
+    {
+     "name": "Dreamfoil",
+     "id": 13463,
+     "drop": 1.214
+    },
+    {
+     "name": "Golden Sansam",
+     "id": 13464,
+     "drop": 0.766
+    },
+    {
+     "name": "Stranglevine",
+     "id": 249274,
+     "drop": 0.11
+    },
+    {
+     "name": "Scarce Herb Seeds",
+     "id": 268418,
+     "drop": 0.011
+    },
     {
      "name": "Black Lotus",
      "id": 13468,
      "drop": null,
      "min_skill": 300
-    },
-    {
-     "name": "Dreamfoil",
-     "id": 13463,
-     "drop": null
-    },
-    {
-     "name": "Golden Sansam",
-     "id": 13464,
-     "drop": null
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database: herb yields per node, and the Dreamfoil/Golden Sansam mix from each herb's spawn points in Burning Steppes"
   },
   {
    "name": "Black Lotus / Plaguebloom herb loop",
@@ -974,30 +1023,41 @@
    "reported_high": 67,
    "confidence": "Medium",
    "sources": "MMO Trading Hub; WarcraftMaps; MetaBot",
-   "notes": "Black Lotus needs Herbalism 300.",
+   "notes": "Black Lotus isn't counted in the estimate because only one spawns at a time; any you find (Herbalism 300) is extra.",
    "items": [
+    {
+     "name": "Plaguebloom",
+     "id": 13466,
+     "drop": 1.193
+    },
+    {
+     "name": "Dreamfoil",
+     "id": 13463,
+     "drop": 0.556
+    },
+    {
+     "name": "Golden Sansam",
+     "id": 13464,
+     "drop": 0.231
+    },
+    {
+     "name": "Stranglevine",
+     "id": 249274,
+     "drop": 0.11
+    },
+    {
+     "name": "Scarce Herb Seeds",
+     "id": 268418,
+     "drop": 0.011
+    },
     {
      "name": "Black Lotus",
      "id": 13468,
      "drop": null,
      "min_skill": 300
-    },
-    {
-     "name": "Dreamfoil",
-     "id": 13463,
-     "drop": null
-    },
-    {
-     "name": "Plaguebloom",
-     "id": 13466,
-     "drop": null
-    },
-    {
-     "name": "Golden Sansam",
-     "id": 13464,
-     "drop": null
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database: herb yields per node, and the herb mix from each herb's spawn points in the Eastern Plaguelands"
   },
   {
    "name": "Un'Goro herb loop",
@@ -1095,24 +1155,55 @@
     }
    ],
    "faction": "Both",
-   "per_hour": null,
+   "per_hour": 50,
    "reported_low": 43,
    "reported_high": 43,
    "confidence": "Medium",
    "sources": "MMO Trading Hub; Gamingcy",
-   "notes": "Spots: Frostwhisper Gorge 64.4, 65.3 and east hills 69.5, 38.9.",
+   "notes": "Spots: Frostwhisper Gorge 64.4, 65.3 and east hills 69.5, 38.9. Assumes about 3 pulls from a Rich Thorium Vein and 2 from a Small one; Wowhead only records ore per pull.",
    "items": [
     {
      "name": "Thorium Ore",
      "id": 10620,
-     "drop": null
+     "drop": 2.434
+    },
+    {
+     "name": "Dense Stone",
+     "id": 12365,
+     "drop": 1.975
     },
     {
      "name": "Arcane Crystal",
      "id": 12363,
-     "drop": null
+     "drop": 0.066
+    },
+    {
+     "name": "Star Ruby",
+     "id": 7910,
+     "drop": 0.021
+    },
+    {
+     "name": "Large Opal",
+     "id": 12799,
+     "drop": 0.024
+    },
+    {
+     "name": "Huge Emerald",
+     "id": 12364,
+     "drop": 0.027
+    },
+    {
+     "name": "Azerothian Diamond",
+     "id": 12800,
+     "drop": 0.023
+    },
+    {
+     "name": "Blue Sapphire",
+     "id": 12361,
+     "drop": 0.02
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database: what each mining pull gives, and the Rich/Small vein mix from Winterspring spawn points"
   },
   {
    "name": "Silithus mining loop",
@@ -1221,30 +1312,54 @@
    "name": "Terror Wing Path (dragonkin)",
    "approved": true,
    "zone": "Burning Steppes",
-   "level_min": 60,
+   "level_min": 52,
    "level_max": 60,
-   "type": "Skinning",
+   "type": "Mob",
    "classes": [],
-   "professions": [
-    {
-     "name": "Skinning",
-     "skill": 300
-    }
-   ],
+   "professions": [],
    "faction": "Both",
-   "per_hour": null,
+   "per_hour": 80,
    "reported_low": 33,
    "reported_high": 33,
    "confidence": "Medium",
    "sources": "MMO Trading Hub; Destructoid",
-   "notes": "",
+   "notes": "Black Dragonspawn and Black Wyrmkin. Black Dragonscale needs Skinning about 265.",
    "items": [
+    {
+     "name": "Black Dragonscale",
+     "id": 15416,
+     "drop": 0.151,
+     "skin": 265
+    },
+    {
+     "name": "Thick Leather",
+     "id": 4304,
+     "drop": 0.251,
+     "skin": 265
+    },
     {
      "name": "Rugged Leather",
      "id": 8170,
-     "drop": null
+     "drop": 0.427,
+     "skin": 265
+    },
+    {
+     "name": "Morning Glory Dew",
+     "id": 8766,
+     "drop": 0.023
+    },
+    {
+     "name": "Major Healing Potion",
+     "id": 13446,
+     "drop": 0.013
+    },
+    {
+     "name": "Star Ruby",
+     "id": 7910,
+     "drop": 0.003
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (5,719 recorded kills: Black Dragonspawn and Black Wyrmkin)"
   },
   {
    "name": "Stonelash Flayer",
@@ -1252,22 +1367,47 @@
    "zone": "Silithus",
    "level_min": 57,
    "level_max": 58,
-   "type": "Skinning",
+   "type": "Mob",
    "classes": [],
-   "professions": [
-    {
-     "name": "Skinning",
-     "skill": 285
-    }
-   ],
+   "professions": [],
    "faction": "Both",
    "per_hour": 76,
    "reported_low": 11,
    "reported_high": 11,
    "confidence": "Medium",
    "sources": "MetaBot",
-   "notes": "Reported gold counts skins only.",
-   "items": []
+   "notes": "Heavy Scorpid Scale needs Skinning 285. Silithus Venom Samples and Stingers are quest items.",
+   "items": [
+    {
+     "name": "Heavy Scorpid Scale",
+     "id": 15408,
+     "drop": 0.406,
+     "skin": 285
+    },
+    {
+     "name": "Rugged Leather",
+     "id": 8170,
+     "drop": 0.438,
+     "skin": 285
+    },
+    {
+     "name": "Thick Leather",
+     "id": 4304,
+     "drop": 0.099,
+     "skin": 285
+    },
+    {
+     "name": "Glowing Scorpid Blood",
+     "id": 19933,
+     "drop": 0.262
+    },
+    {
+     "name": "Huge Venom Sac",
+     "id": 19441,
+     "drop": 0.034
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (2,524 recorded kills)"
   },
   {
    "name": "Devilsaur patrol loop",
@@ -1275,28 +1415,35 @@
    "zone": "Un'Goro Crater",
    "level_min": 54,
    "level_max": 60,
-   "type": "Skinning",
+   "type": "Mob",
    "classes": [],
-   "professions": [
-    {
-     "name": "Skinning",
-     "skill": 1
-    }
-   ],
+   "professions": [],
    "faction": "Both",
-   "per_hour": null,
-   "reported_low": null,
-   "reported_high": null,
+   "per_hour": 12,
+   "reported_low": 24,
+   "reported_high": 40,
    "confidence": "Medium",
-   "sources": "WarcraftMaps; MMO Trading Hub; Destructoid; Gamingcy",
-   "notes": "Elites, dangerous. Few spawns.",
+   "sources": "WarcraftMaps; MMO Trading Hub; Destructoid; Gamingcy; Conquest Capped",
+   "notes": "Elite and dangerous, few spawns, and other players compete for them, so the default is only 12 kills an hour. Hunters, Warlocks and Druids do this best.",
    "items": [
     {
      "name": "Devilsaur Leather",
      "id": 15417,
-     "drop": null
+     "drop": 2.0,
+     "skin": 275
+    },
+    {
+     "name": "Un'Goro Soil",
+     "id": 11018,
+     "drop": 0.281
+    },
+    {
+     "name": "Wicked Claw",
+     "id": 8146,
+     "drop": 0.085
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (1,332 recorded kills); about 2 Devilsaur Leather per skinned kill (Conquest Capped)"
   },
   {
    "name": "Surf Gliders (south shore)",
@@ -1304,26 +1451,52 @@
    "zone": "Tanaris",
    "level_min": 47,
    "level_max": 50,
-   "type": "Skinning",
+   "type": "Mob",
    "classes": [],
-   "professions": [
-    {
-     "name": "Skinning",
-     "skill": 1
-    },
-    {
-     "name": "Mining",
-     "skill": 1
-    }
-   ],
+   "professions": [],
    "faction": "Both",
-   "per_hour": null,
+   "per_hour": 90,
    "reported_low": 42,
    "reported_high": 42,
    "confidence": "Medium",
    "sources": "Conquest Capped",
-   "notes": "Greys are about a third of the gold.",
-   "items": []
+   "notes": "Gray items are about a third of the gold here and aren't counted. Skins need Skinning about 250; Mining the nearby veins adds more.",
+   "items": [
+    {
+     "name": "Turtle Scale",
+     "id": 8167,
+     "drop": 0.525,
+     "skin": 250
+    },
+    {
+     "name": "Thick Leather",
+     "id": 4304,
+     "drop": 0.685,
+     "skin": 250
+    },
+    {
+     "name": "Rugged Leather",
+     "id": 8170,
+     "drop": 0.176,
+     "skin": 250
+    },
+    {
+     "name": "Turtle Meat",
+     "id": 3712,
+     "drop": 0.344
+    },
+    {
+     "name": "Big-mouth Clam",
+     "id": 7973,
+     "drop": 0.341
+    },
+    {
+     "name": "Raw Spotted Yellowtail",
+     "id": 4603,
+     "drop": 0.098
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (3,195 recorded kills)"
   },
   {
    "name": "Dire Maul East (class routes)",
