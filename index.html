@@ -64,6 +64,7 @@
     <button id="tabBtn-leveling" data-tab="leveling">Leveling</button>
     <button id="tabBtn-flips" data-tab="flips">Vendor flips</button>
     <button id="tabBtn-deals" data-tab="deals">Deals</button>
+    <button id="tabBtn-profs" data-tab="profs">Best professions</button>
   </nav>
 </header>
 <main>
@@ -217,6 +218,35 @@
     It needs at least 12 hours of history before an item appears here, so this list grows over the first week.
     Cheap prices can mean a good buy to use or resell, or that the price is falling, so check sells / hr.
     Discord alerts use the same idea: they fire when something hits 40% or more under usual.</footer>
+
+  <section id="tab-profs" hidden>
+  <div class="controls">
+    <div><label for="pCls">Class</label>
+      <select id="pCls"></select></div>
+    <div><label for="pLvl">Level</label>
+      <input id="pLvl" type="number" min="1" max="60" value="60"></div>
+    <div><label for="pSort">Rank by</label>
+      <select id="pSort">
+        <option value="farm">Best farm gold / hr</option>
+        <option value="craft">Crafting income / hr</option>
+        <option value="cost">Cheapest to level</option>
+      </select></div>
+    <div><label class="check"><input id="pSec" type="checkbox"> Also have Fishing, Cooking and First Aid</label></div>
+  </div>
+  <div id="pNote" class="status"></div>
+  <table>
+    <thead><tr>
+      <th class="rank">#</th><th>Professions</th><th>Best farm</th><th class="hide-sm">Best craft to sell</th>
+      <th>Cost to level</th><th class="hide-sm">Pays for itself</th>
+    </tr></thead>
+    <tbody id="pRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+  </table>
+  <footer>Tries every pair of the nine main professions at the highest skill your level can train (150 at level 10, 225 at 20, 300 at 35).
+    "Best farm" is the top farm on the Farms tab for that character, using the same live estimate or reported range, including crafting your loot when that's worth more.
+    "Best craft to sell" is the most profitable trainer or vendor recipe to craft from bought materials, counted only up to what the auction house buys
+    (half of measured sales, or 1–2 an hour until sales data exists). It's income on top of farming, limited by demand rather than your time.
+    "Cost to level" is the Leveling tab's materials estimate from 1 to your skill cap using trainer and vendor recipes; gathering professions level for free while you farm.
+    Some points may have no priced recipe, so real costs run a little higher. "Pays for itself" is how many hours of the best farm cover that cost.</footer>
   </section>
 </main>
 
@@ -446,7 +476,7 @@ const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 
 let RECIPES = null, recipesLoading = null;
 
 function showTab(tab, push = true) {
-  const TABS = ["farms", "crafting", "leveling", "flips", "deals"];
+  const TABS = ["farms", "crafting", "leveling", "flips", "deals", "profs"];
   if (!TABS.includes(tab)) tab = "farms";
   for (const t of TABS) $("tab-" + t).hidden = tab !== t;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -454,6 +484,7 @@ function showTab(tab, push = true) {
   if (tab === "crafting" || tab === "leveling") loadRecipes();
   if (tab === "flips") loadFlips();
   if (tab === "deals") loadDeals();
+  if (tab === "profs") loadProfs();
 }
 
 async function loadRecipes() {
@@ -591,15 +622,9 @@ function addToShop(shop, itemId, qty, prof, maxSkill) {
   e.qty += qty;
 }
 
-function renderLeveling() {
-  if (!RECIPES) return;
-  try { localStorage.setItem("fff-level", JSON.stringify(Object.fromEntries(LFIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
-  const prof = $("lProf").value;
-  const from = Math.max(1, Number($("lFrom").value) || 1), to = Math.min(300, Number($("lTo").value) || 300);
-  const allowBuy = $("lBuy").checked, allowDrop = $("lDrop").checked, resale = $("lResale").checked;
+// Cheapest expected path from one skill to another. Used by the Leveling and Professions tabs.
+function planLeveling(prof, from, to, allowBuy, allowDrop, resale) {
   SOURCE_MEMO = {};
-  if (to <= from) { $("lRows").innerHTML = `<tr><td colspan="6" class="empty">Target skill must be higher than current skill.</td></tr>`; $("lShop").innerHTML = ""; $("lSummary").innerHTML = ""; return; }
-
   // Cost of one craft for every usable recipe, worked out once
   const options = [];
   for (const r of RECIPES.recipes) {
@@ -648,6 +673,18 @@ function renderLeveling() {
     totalCost += st.cost; totalNet += st.o.net * st.n; totalCrafts += st.n;
     for (const [id, n] of st.o.r.mats) addToShop(shop, id, n * st.n, prof, st.o.r.skill);
   }
+  return { steps, gaps, shop, totalCost, totalNet, totalCrafts };
+}
+
+function renderLeveling() {
+  if (!RECIPES) return;
+  try { localStorage.setItem("fff-level", JSON.stringify(Object.fromEntries(LFIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
+  const prof = $("lProf").value;
+  const from = Math.max(1, Number($("lFrom").value) || 1), to = Math.min(300, Number($("lTo").value) || 300);
+  const allowBuy = $("lBuy").checked, allowDrop = $("lDrop").checked, resale = $("lResale").checked;
+  if (to <= from) { $("lRows").innerHTML = `<tr><td colspan="6" class="empty">Target skill must be higher than current skill.</td></tr>`; $("lShop").innerHTML = ""; $("lSummary").innerHTML = ""; return; }
+
+  const { steps, gaps, shop, totalCost, totalNet, totalCrafts } = planLeveling(prof, from, to, allowBuy, allowDrop, resale);
 
   const name = (CPROFS.find(p => p[0] === prof) || [, prof])[1];
   $("lSummary").innerHTML = `<div class="controls" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
@@ -806,6 +843,117 @@ function renderDeals() {
       <td class="gold">${Math.round(r.under * 100)}%<div class="zone">${money(r.saving)} each</div></td>
       <td class="hide-sm num">${r.soldHr != null ? r.soldHr.toFixed(1) : "—"}</td>
     </tr>`).join("") || `<tr><td colspan="6" class="empty">${withUsual ? "Nothing matches those filters right now." : "Collecting price history…"}</td></tr>`;
+}
+
+// ---------------- Best professions tab ----------------
+const MAIN_PROFS = ["Herbalism", "Mining", "Skinning", "Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring"];
+const GATHERING = new Set(["Herbalism", "Mining", "Skinning"]);
+const PFIELDS = ["pCls", "pLvl", "pSort", "pSec"];
+let profsReady = false, LEVEL_COST_MEMO = {};
+
+async function loadProfs() {
+  if (!profsReady) {
+    profsReady = true;
+    fill($("pCls"), CLASSES);
+    $("pCls").value = $("cls").value; $("pLvl").value = $("lvl").value;
+    try {
+      const s = JSON.parse(localStorage.getItem("fff-profs") || "{}");
+      PFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
+    } catch (e) {}
+    PFIELDS.forEach(f => $(f).addEventListener("input", renderProfs));
+    $("pRows").innerHTML = `<tr><td colspan="6" class="empty">Working out all 36 pairs…</td></tr>`;
+  }
+  await loadRecipes();
+  setTimeout(renderProfs, 0);
+}
+
+const skillCapForLevel = lvl => lvl >= 35 ? 300 : lvl >= 20 ? 225 : lvl >= 10 ? 150 : 75;
+
+// Best recipe to craft and sell (trainer or vendor recipes), counted only up to what the auction house buys
+function bestCraftIncome(profName, skill) {
+  const slug = CRAFT_SLUG[profName];
+  if (!slug || slug === "mining" || !RECIPES || !PRICES) return null;
+  let best = null;
+  for (const r of RECIPES.recipes) {
+    if (r.prof !== slug || r.skill > skill || isCooldown(r)) continue;
+    const src = r.source || [];
+    if (src.length && !src.some(x => x === 6 || x === 10 || x === 5)) continue;
+    const out = PRICES.items[String(r.out)];
+    if (!out || !out.p10) continue;
+    let cost = 0, ok = true;
+    for (const [id, n] of r.mats) { const c = unitCost(id); if (c.cost == null) { ok = false; break; } cost += c.cost * n; }
+    if (!ok) continue;
+    const profit = out.p10 * r.qty * (1 - AH_CUT) - cost;
+    if (profit <= 0) continue;
+    const ready = out.hours >= MIN_SALES_HOURS;
+    const perHour = ready ? Math.min(out.sold_hr * MARKET_SHARE, 60) : Math.min(2, Math.max(1, (out.qty || 0) * 0.05));
+    const hourly = profit * perHour / r.qty;
+    if (!best || hourly > best.hourly) best = { name: (RECIPES.items[String(r.out)] || {}).name || r.name, profit: profit / r.qty, hourly, ready };
+  }
+  return best;
+}
+
+function levelCost(profName, cap) {
+  if (GATHERING.has(profName)) return { cost: 0, gaps: 0 };
+  const key = profName + "|" + cap;
+  if (!(key in LEVEL_COST_MEMO)) {
+    const plan = planLeveling(CRAFT_SLUG[profName], 1, cap, true, false, false);
+    LEVEL_COST_MEMO[key] = { cost: plan.totalCost, gaps: plan.gaps, unknown: plan.totalCost === 0 };
+  }
+  return LEVEL_COST_MEMO[key];
+}
+
+function bestFarmFor(ch) {
+  const anyApproved = FARMS.some(f => f.approved);
+  let best = null, count = 0;
+  for (const f of FARMS) {
+    if (anyApproved && !f.approved) continue;
+    if (!canDo(f, ch)) continue;
+    count++;
+    const x = { f, r: priceFarm(f, ch) };
+    const v = sortValue(x, ch);
+    if (!best || v > best.v) best = { f, v, live: x.r.total != null };
+  }
+  return best ? { ...best, count } : { v: 0, count: 0 };
+}
+
+function renderProfs() {
+  if (!RECIPES || !PRICES || !FARMS.length) return;
+  try { localStorage.setItem("fff-profs", JSON.stringify(Object.fromEntries(PFIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
+  const cls = $("pCls").value, level = Number($("pLvl").value) || 1, sort = $("pSort").value, sec = $("pSec").checked;
+  const cap = skillCapForLevel(level);
+  const base = sec ? { Fishing: cap, Cooking: cap, "First Aid": cap } : {};
+  const none = bestFarmFor({ cls, level, profs: { ...base } });
+  const craftMemo = {};
+  const rows = [];
+  for (let i = 0; i < MAIN_PROFS.length; i++) for (let j = i + 1; j < MAIN_PROFS.length; j++) {
+    const a = MAIN_PROFS[i], b = MAIN_PROFS[j];
+    const ch = { cls, level, profs: { ...base, [a]: cap, [b]: cap } };
+    const farm = bestFarmFor(ch);
+    const crafts = [a, b].map(p => (craftMemo[p] ??= bestCraftIncome(p, cap))).filter(Boolean);
+    const craft = crafts.sort((x, y) => y.hourly - x.hourly)[0] || null;
+    const craftTotal = crafts.reduce((t, c) => t + c.hourly, 0);
+    const la = levelCost(a, cap), lb = levelCost(b, cap);
+    const cost = la.cost + lb.cost, gaps = la.gaps + lb.gaps, unknown = la.unknown || lb.unknown;
+    rows.push({ a, b, farm, craft, craftTotal, cost, gaps, unknown, payback: farm.v > 0 && !unknown ? cost / farm.v : null });
+  }
+  rows.sort((x, y) => sort === "craft" ? (y.craftTotal - x.craftTotal) || (y.farm.v - x.farm.v)
+    : sort === "cost" ? ((x.unknown - y.unknown) || (x.cost - y.cost) || (y.farm.v - x.farm.v))
+    : (y.farm.v - x.farm.v) || (y.craftTotal - x.craftTotal));
+  $("pNote").textContent = `${cls}, level ${level}: professions trainable to ${cap}. ` +
+    (none.f ? `With no professions your best farm is ${none.f.name} at about ${money(none.v)}/hr; the pairs below beat that when a profession opens a better farm or adds crafting value.` : "");
+  $("pRows").innerHTML = rows.map((r, i) => {
+    const better = r.farm.v > none.v + 1;
+    return `<tr>
+      <td class="rank">${i + 1}</td>
+      <td><div class="farm">${r.a} + ${r.b}</div></td>
+      <td>${r.farm.f ? `<div class="gold">${money(r.farm.v)}<span class="zone"> /hr${r.farm.live ? "" : " (reported)"}</span></div>
+        <div class="zone">${esc(r.farm.f.name)}${better ? "" : " · same as no professions"}</div>` : '<span class="zone">No farms</span>'}</td>
+      <td class="hide-sm">${r.craft ? `<div>${esc(r.craft.name)}</div><div class="zone">${money(r.craft.profit)} each · ~${money(r.craft.hourly)}/hr${r.craft.ready ? "" : " (until sales data)"}</div>` : '<span class="zone">—</span>'}</td>
+      <td class="num">${r.unknown ? '<span class="zone">Not enough prices</span>' : r.cost ? money(r.cost) : "Free"}${r.gaps && !r.unknown ? `<div class="zone">+${r.gaps} points unpriced</div>` : ""}</td>
+      <td class="hide-sm num">${r.payback == null ? "—" : r.cost === 0 ? "Right away" : r.payback < 1 ? "Under 1 hr" : `~${Math.round(r.payback)} hrs`}</td>
+    </tr>`;
+  }).join("");
 }
 
 load();
