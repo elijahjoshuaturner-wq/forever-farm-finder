@@ -135,7 +135,8 @@
       <input id="lFrom" type="number" min="1" max="299" value="1"></div>
     <div><label for="lTo">Target skill</label>
       <input id="lTo" type="number" min="2" max="300" value="300"></div>
-    <div><label class="check"><input id="lBuy" type="checkbox"> Include recipes you'd buy or find</label></div>
+    <div><label class="check"><input id="lBuy" type="checkbox"> Include recipes sold by vendors</label></div>
+    <div><label class="check"><input id="lDrop" type="checkbox"> Include drop and quest recipes</label></div>
     <div><label class="check"><input id="lResale" type="checkbox"> Subtract money from selling what you craft</label></div>
   </div>
   <div id="lSummary"></div>
@@ -434,7 +435,7 @@ function renderCrafting() {
   for (const r of RECIPES.recipes) {
     if (r.prof !== prof || r.skill > skill) continue;
     const src = r.source || [];
-    if (trainerOnly && !src.some(s => s === 6 || s === 10)) continue;
+    if (trainerOnly && src.length && !src.some(s => s === 6 || s === 10)) continue;
     known++;
     const mats = r.mats.map(([id, n]) => ({ id, n, name: (RECIPES.items[String(id)] || {}).name || `Item ${id}`, ...unitCost(id) }));
     if (mats.some(m => m.cost == null)) { missingMat++; continue; }
@@ -476,7 +477,7 @@ function renderCrafting() {
 
 // ---------------- Leveling tab ----------------
 $("lProf").innerHTML = CPROFS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
-const LFIELDS = ["lProf", "lFrom", "lTo", "lBuy", "lResale"];
+const LFIELDS = ["lProf", "lFrom", "lTo", "lBuy", "lDrop", "lResale"];
 try {
   const s = JSON.parse(localStorage.getItem("fff-level") || "{}");
   LFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
@@ -532,7 +533,7 @@ function renderLeveling() {
   try { localStorage.setItem("fff-level", JSON.stringify(Object.fromEntries(LFIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
   const prof = $("lProf").value;
   const from = Math.max(1, Number($("lFrom").value) || 1), to = Math.min(300, Number($("lTo").value) || 300);
-  const allowBuy = $("lBuy").checked, resale = $("lResale").checked;
+  const allowBuy = $("lBuy").checked, allowDrop = $("lDrop").checked, resale = $("lResale").checked;
   SOURCE_MEMO = {};
   if (to <= from) { $("lRows").innerHTML = `<tr><td colspan="6" class="empty">Target skill must be higher than current skill.</td></tr>`; $("lShop").innerHTML = ""; $("lSummary").innerHTML = ""; return; }
 
@@ -541,8 +542,10 @@ function renderLeveling() {
   for (const r of RECIPES.recipes) {
     if (r.prof !== prof || isCooldown(r) || !r.colors) continue;
     const src = r.source || [];
-    const trainer = src.some(s => s === 6 || s === 10);
-    if (!trainer && !allowBuy) continue;
+    // No source listed usually means a trainer recipe on Wowhead
+    const trainer = !src.length || src.some(s => s === 6 || s === 10);
+    const vendor = src.includes(5);
+    if (!trainer && !(vendor && allowBuy) && !allowDrop) continue;
     let cost = 0, ok = true;
     for (const [id, n] of r.mats) {
       const s = cheapestSource(id, prof, r.skill);
@@ -588,13 +591,13 @@ function renderLeveling() {
       <div><label>${esc(name)} ${from} → ${to}</label><div class="gold" style="font-size:22px">${money(resale ? totalNet : totalCost)}</div>
         <div class="zone">${resale ? `${money(totalCost)} in materials, minus sales` : "in materials"}</div></div>
       <div><label>Crafts</label><div style="font-size:22px;font-weight:700">${totalCrafts}</div><div class="zone">expected, across ${steps.filter(s => !s.gap).length} steps</div></div>
-      ${gaps ? `<div><label>Gaps</label><div class="slow" style="font-size:15px">${gaps} skill points with no priced recipe</div><div class="zone">try "Include recipes you'd buy or find"</div></div>` : ""}
+      ${gaps ? `<div><label>Gaps</label><div class="slow" style="font-size:15px">${gaps} skill points with no priced recipe</div><div class="zone">try including vendor or drop recipes</div></div>` : ""}
     </div>`;
 
   $("lRows").innerHTML = steps.map((st, i) => {
     if (st.gap) return `<tr><td class="rank">${i + 1}</td><td class="num">${st.from}–${st.to}</td><td colspan="4" class="slow">No recipe with known prices here. Some materials may not be on the auction house right now.</td></tr>`;
     const r = st.o.r, out = RECIPES.items[String(r.out)] || {};
-    const srcLabel = (r.source || []).map(s => SOURCE[s]).filter(Boolean)[0] || "";
+    const srcLabel = (r.source || []).length ? (r.source.map(s => SOURCE[s]).filter(Boolean)[0] || "") : "Trainer";
     const mats = r.mats.map(([id, n]) => `${n}× ${esc((RECIPES.items[String(id)] || {}).name || "Item " + id)}`).join(", ");
     return `<tr>
       <td class="rank">${i + 1}</td>
