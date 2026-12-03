@@ -129,7 +129,8 @@
     Farms are ranked by the live estimate when there is one, otherwise by the middle of the reported range.
     The kills/hr (or nodes/hr) box under each estimate is a starting guess, cut for the competition setting: popular spots and gathering routes lose 40% on Normal and 65% when Busy, ordinary camps 15% and 35%, dungeons nothing.
     Type your own pace in the box to override it (it's saved in your browser).
-    Coin and gray items you sell to vendors aren't counted, so most mob farms pay a little more than shown.</footer>
+    Coin and gray items you sell to vendors aren't counted, so most mob farms pay a little more than shown.
+    "Craft into" means turning that loot into something worth more: it only uses trainer and vendor recipes (not rare drop or reputation patterns), subtracts every other material at today's price (auction house or vendor, whichever is cheaper) and the 5% cut, and only counts as many as the auction house actually buys.</footer>
   </section>
 
   <section id="tab-crafting" hidden>
@@ -432,6 +433,10 @@ function bestCraft(itemId, ch) {
   for (const r of RECIPES_BY_MAT[itemId] || []) {
     const profName = Object.keys(CRAFT_SLUG).find(n => CRAFT_SLUG[n] === r.prof);
     if (!profName || ch.profs[profName] == null || ch.profs[profName] < r.skill) continue;
+    // Only recipes you can count on knowing: trainer or vendor (not rare drops, quests or reputation-only patterns you may not have)
+    const src = r.source || [];
+    if (src.length && !src.some(x => x === 6 || x === 10 || x === 5)) continue;
+    if (isCooldown(r)) continue;
     const out = PRICES.items[String(r.out)];
     if (!out || !out.p10) continue;
     let otherCost = 0, usesQty = 0, ok = true;
