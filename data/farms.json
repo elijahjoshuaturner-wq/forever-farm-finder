@@ -44,7 +44,8 @@
      "drop": 0.027
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (6,205 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (6,205 recorded kills)",
+   "contested": 2
   },
   {
    "name": "Glutinous Ooze",
@@ -78,7 +79,8 @@
      "id": null,
      "drop": null
     }
-   ]
+   ],
+   "contested": 1
   },
   {
    "name": "Jadefire Trickster",
@@ -133,7 +135,8 @@
      "drop": 0.012
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (4,103 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (4,103 recorded kills)",
+   "contested": 2
   },
   {
    "name": "Jadefire Satyr",
@@ -173,7 +176,8 @@
      "drop": 0.023
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (1,442 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (1,442 recorded kills)",
+   "contested": 2
   },
   {
    "name": "Tar Lurker",
@@ -218,7 +222,8 @@
      "drop": 0.016
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (7,434 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (7,434 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Warpwood Moss Flayer",
@@ -263,7 +268,8 @@
      "drop": 0.013
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (6,843 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (6,843 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Jaedenar Darkweaver",
@@ -298,7 +304,8 @@
      "drop": 0.026
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (3,171 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (3,171 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Twilight cultists (Twilight Post / camps)",
@@ -338,7 +345,8 @@
      "drop": 0.002
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (3,415 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (3,415 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Dust Stormer / Cyclone Warrior",
@@ -373,7 +381,8 @@
      "drop": 0.232
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (466 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (466 recorded kills)",
+   "contested": 2
   },
   {
    "name": "The Vice (ogres)",
@@ -418,7 +427,8 @@
      "drop": 0.002
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (4,024 recorded kills across the four ogre types)"
+   "drop_source": "Wowhead WoW Forever database (4,024 recorded kills across the four ogre types)",
+   "contested": 1
   },
   {
    "name": "Frostwhisper Gorge",
@@ -442,7 +452,8 @@
      "id": null,
      "drop": null
     }
-   ]
+   ],
+   "contested": 1
   },
   {
    "name": "Winterfall Den Watcher",
@@ -497,7 +508,8 @@
      "drop": 0.012
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (7,636 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (7,636 recorded kills)",
+   "contested": 2
   },
   {
    "name": "Dark Caster",
@@ -531,7 +543,8 @@
      "id": null,
      "drop": 0.02
     }
-   ]
+   ],
+   "contested": 1
   },
   {
    "name": "Mossflayer Shadowhunter",
@@ -576,7 +589,8 @@
      "drop": 0.01
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (964 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (964 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Shadowmage",
@@ -621,7 +635,8 @@
      "drop": 0.011
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (203 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (203 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Fungal Vale",
@@ -639,7 +654,8 @@
    "confidence": "Low",
    "sources": "Conquest Capped (WoW Forever farms at 60)",
    "notes": "Specific mobs and items not named by source. About 40g/hr; 70-100g/hr with Mining.",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Water elementals",
@@ -674,7 +690,8 @@
      "drop": 0.185
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (1,468 recorded kills: Blighted Surges, Plague Ravagers, Blighted Horrors and Plague Monstrosities)"
+   "drop_source": "Wowhead WoW Forever database (1,468 recorded kills: Blighted Surges, Plague Ravagers, Blighted Horrors and Plague Monstrosities)",
+   "contested": 2
   },
   {
    "name": "Monstrous Plaguebat",
@@ -708,7 +725,8 @@
      "id": null,
      "drop": null
     }
-   ]
+   ],
+   "contested": 1
   },
   {
    "name": "Scorpok Stingers",
@@ -772,7 +790,8 @@
      "drop": 0.011
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (4,975 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (4,975 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Redstone Crystalhide / Basilisk",
@@ -797,7 +816,8 @@
      "drop": 0.064
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (2,086 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (2,086 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Felguard Sentry",
@@ -847,7 +867,8 @@
      "drop": 0.013
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (229 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (229 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Blackrock Warlock",
@@ -881,7 +902,8 @@
      "id": null,
      "drop": null
     }
-   ]
+   ],
+   "contested": 1
   },
   {
    "name": "Stonard Grunt",
@@ -905,7 +927,8 @@
      "id": 14047,
      "drop": 0.52
     }
-   ]
+   ],
+   "contested": 1
   },
   {
    "name": "Scorching Elemental",
@@ -950,7 +973,8 @@
      "drop": 0.014
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (4,555 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (4,555 recorded kills)",
+   "contested": 2
   },
   {
    "name": "Dreamfoil / Black Lotus herb loop",
@@ -1001,7 +1025,8 @@
      "min_skill": 300
     }
    ],
-   "drop_source": "Wowhead WoW Forever database: herb yields per node, and the Dreamfoil/Golden Sansam mix from each herb's spawn points in Burning Steppes"
+   "drop_source": "Wowhead WoW Forever database: herb yields per node, and the Dreamfoil/Golden Sansam mix from each herb's spawn points in Burning Steppes",
+   "contested": 2
   },
   {
    "name": "Black Lotus / Plaguebloom herb loop",
@@ -1057,7 +1082,8 @@
      "min_skill": 300
     }
    ],
-   "drop_source": "Wowhead WoW Forever database: herb yields per node, and the herb mix from each herb's spawn points in the Eastern Plaguelands"
+   "drop_source": "Wowhead WoW Forever database: herb yields per node, and the herb mix from each herb's spawn points in the Eastern Plaguelands",
+   "contested": 2
   },
   {
    "name": "Un'Goro herb loop",
@@ -1080,7 +1106,8 @@
    "confidence": "Low",
    "sources": "MetaBot",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 2
   },
   {
    "name": "Gromsblood",
@@ -1109,7 +1136,8 @@
      "id": 8846,
      "drop": null
     }
-   ]
+   ],
+   "contested": 2
   },
   {
    "name": "Blindweed",
@@ -1138,7 +1166,8 @@
      "id": 8839,
      "drop": null
     }
-   ]
+   ],
+   "contested": 2
   },
   {
    "name": "Thorium loop",
@@ -1203,7 +1232,8 @@
      "drop": 0.02
     }
    ],
-   "drop_source": "Wowhead WoW Forever database: what each mining pull gives, and the Rich/Small vein mix from Winterspring spawn points"
+   "drop_source": "Wowhead WoW Forever database: what each mining pull gives, and the Rich/Small vein mix from Winterspring spawn points",
+   "contested": 2
   },
   {
    "name": "Silithus mining loop",
@@ -1226,7 +1256,8 @@
    "confidence": "Low",
    "sources": "MetaBot",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 2
   },
   {
    "name": "Burning Steppes mining loop",
@@ -1249,7 +1280,8 @@
    "confidence": "Low",
    "sources": "MetaBot",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 2
   },
   {
    "name": "Thorium rim loop",
@@ -1272,7 +1304,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps; MetaBot",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 2
   },
   {
    "name": "Mithril and Truesilver circuit",
@@ -1306,7 +1339,8 @@
      "id": 7911,
      "drop": null
     }
-   ]
+   ],
+   "contested": 2
   },
   {
    "name": "Terror Wing Path (dragonkin)",
@@ -1359,7 +1393,8 @@
      "drop": 0.003
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (5,719 recorded kills: Black Dragonspawn and Black Wyrmkin)"
+   "drop_source": "Wowhead WoW Forever database (5,719 recorded kills: Black Dragonspawn and Black Wyrmkin)",
+   "contested": 2
   },
   {
    "name": "Stonelash Flayer",
@@ -1407,7 +1442,8 @@
      "drop": 0.034
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (2,524 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (2,524 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Devilsaur patrol loop",
@@ -1443,7 +1479,8 @@
      "drop": 0.085
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (1,332 recorded kills); about 2 Devilsaur Leather per skinned kill (Conquest Capped)"
+   "drop_source": "Wowhead WoW Forever database (1,332 recorded kills); about 2 Devilsaur Leather per skinned kill (Conquest Capped)",
+   "contested": 2
   },
   {
    "name": "Surf Gliders (south shore)",
@@ -1496,7 +1533,8 @@
      "drop": 0.098
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (3,195 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (3,195 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Dire Maul East (class routes)",
@@ -1520,7 +1558,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "Route differs by class. Mage AoE was nerfed in Forever.",
-   "items": []
+   "items": [],
+   "contested": 0
   },
   {
    "name": "Scholomance Dark Rune rooms",
@@ -1540,7 +1579,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 0
   },
   {
    "name": "Irontree Woods elemental loop",
@@ -1560,7 +1600,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Silithus Twilight camp route",
@@ -1580,7 +1621,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "Same loot as the Twilight cultists farm.",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Burning Exiles",
@@ -1615,7 +1657,8 @@
      "drop": 0.142
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (3,826 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (3,826 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Thundering Exiles",
@@ -1645,7 +1688,8 @@
      "drop": 0.258
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (2,361 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (2,361 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Cresting Exiles",
@@ -1680,7 +1724,8 @@
      "drop": 0.166
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (3,113 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (3,113 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Owlbeasts",
@@ -1725,7 +1770,8 @@
      "drop": 0.013
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (24,020 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (24,020 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Rocs / Fire Rocs",
@@ -1760,7 +1806,8 @@
      "drop": 0.029
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (9,497 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (9,497 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Rock Elementals",
@@ -1795,7 +1842,8 @@
      "drop": 0.1
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (14,194 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (14,194 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Redstone Basilisk",
@@ -1813,7 +1861,8 @@
    "confidence": "Low",
    "sources": "MetaBot",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Kodo Graveyard area",
@@ -1831,7 +1880,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "The Cauldron area",
@@ -1849,7 +1899,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Swampwalker",
@@ -1867,7 +1918,8 @@
    "confidence": "Low",
    "sources": "MetaBot",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Lost Rigger Cove",
@@ -1885,7 +1937,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "Mageweave Cloth.",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Angerfang Encampment",
@@ -1903,7 +1956,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "Silk Cloth.",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Blackrock Outrunner",
@@ -1921,7 +1975,8 @@
    "confidence": "Low",
    "sources": "MetaBot",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Mottled raptor skinning",
@@ -1944,7 +1999,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Deviate Fish oasis run",
@@ -1967,7 +2023,8 @@
    "confidence": "Low",
    "sources": "WarcraftMaps",
    "notes": "",
-   "items": []
+   "items": [],
+   "contested": 1
   },
   {
    "name": "Dire Maul North tribute run",
@@ -1989,7 +2046,8 @@
    "notes": "Sneak through, kill only King Gordok, open the Gordok Tribute chest. About 20-25g per run. Resetting the King or a guard costs loot.",
    "items": [],
    "minutes_per_run": 12.5,
-   "runs_per_hour": 4.8
+   "runs_per_hour": 4.8,
+   "contested": 0
   },
   {
    "name": "Blackrock Depths pickpocketing",
@@ -2011,7 +2069,8 @@
    "notes": "Stealth lap using Pick Pocket: coins, potions, gems, junkboxes. 45-55g/hr; two easy boss kills add about 10g/hr. Almost no gear needed.",
    "items": [],
    "minutes_per_run": null,
-   "runs_per_hour": null
+   "runs_per_hour": null,
+   "contested": 0
   },
   {
    "name": "Blackrock Depths five-boss route (Feral)",
@@ -2038,7 +2097,8 @@
     "name": "Enchanting",
     "low": 50,
     "high": 60
-   }
+   },
+   "contested": 0
   },
   {
    "name": "Scarlet Monastery room pulls (Protection)",
@@ -2060,7 +2120,8 @@
    "notes": "Protection spec. Pull whole rooms in Armory and Cathedral; reflect damage and passive healing do the work. Weak against high-level elites.",
    "items": [],
    "minutes_per_run": null,
-   "runs_per_hour": null
+   "runs_per_hour": null,
+   "contested": 0
   },
   {
    "name": "Krol'dok Stronghold full clear",
@@ -2082,7 +2143,8 @@
    "notes": "New Forever dungeon (level 40-45), gray to you at 60. Trash drops bind-on-equip plate that sells fast. Depends on gear.",
    "items": [],
    "minutes_per_run": 60,
-   "runs_per_hour": 1.0
+   "runs_per_hour": 1.0,
+   "contested": 0
   },
   {
    "name": "Dire Maul North Gordok Mastiff pulls",
@@ -2109,7 +2171,8 @@
    "notes": "Frost spec. AoE pulls with Arcane Explosion and Blizzard. Numbers include Skinning the Mastiffs.",
    "items": [],
    "minutes_per_run": null,
-   "runs_per_hour": null
+   "runs_per_hour": null,
+   "contested": 0
   },
   {
    "name": "Maraudon last bosses (Scepter route)",
@@ -2132,7 +2195,8 @@
    "notes": "Warlock or Shadow Priest. Kill Princess Theradras, Rotgrip and Tinkerer Gizlock using the Scepter of Celebras shortcut. Mostly blues sold to vendors. Warlock uses the Voidwalker to tank.",
    "items": [],
    "minutes_per_run": 10,
-   "runs_per_hour": 5
+   "runs_per_hour": 5,
+   "contested": 0
   },
   {
    "name": "Zul'Farrak AoE pulls",
@@ -2154,7 +2218,8 @@
    "notes": "Frost spec. Medium pulls with AoE; use bombs if you lack crowd control. Best while leveling (gives XP too); expect deaths while learning pulls.",
    "items": [],
    "minutes_per_run": null,
-   "runs_per_hour": null
+   "runs_per_hour": null,
+   "contested": 0
   },
   {
    "name": "Scarlet Monastery Graveyard rares (Rogue)",
@@ -2176,7 +2241,8 @@
    "notes": "Farm Fallen Champion, Azshir the Sleepless and Ironspine; reset if none is up. Blues sell for a few gold each; up to about 10g/hr. Silk Cloth and patterns.",
    "items": [],
    "minutes_per_run": null,
-   "runs_per_hour": null
+   "runs_per_hour": null,
+   "contested": 0
   },
   {
    "name": "Scarlet Monastery Graveyard (Warlock)",
@@ -2198,7 +2264,8 @@
    "notes": "DoTs and Voidwalker; Eye of Kilrogg to check rare spawns. About 8g/hr plus rare drops.",
    "items": [],
    "minutes_per_run": null,
-   "runs_per_hour": null
+   "runs_per_hour": null,
+   "contested": 0
   },
   {
    "name": "Ruins of Lordaeron loop (Protection)",
@@ -2220,7 +2287,8 @@
    "notes": "Protection spec. New Forever dungeon (level 15-20). Spiders, banshees, wraiths, then gargoyles; reset. Guide reports 11-20 per 10-minute run (unit unclear) with 6-8 from vendor items plus 1-2 bind-on-equip blues.",
    "items": [],
    "minutes_per_run": 10,
-   "runs_per_hour": 5
+   "runs_per_hour": 5,
+   "contested": 0
   },
   {
    "name": "Steeljaw Snappers (coast)",
@@ -2255,7 +2323,8 @@
      "drop": 0.112
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (12,452 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (12,452 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Mudrock turtles (coast)",
@@ -2300,7 +2369,8 @@
      "drop": 0.037
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (1,002 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (1,002 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Longtooth Howlers",
@@ -2335,7 +2405,8 @@
      "drop": 0.039
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (1,100 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (1,100 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Gordunni ogres",
@@ -2380,7 +2451,8 @@
      "drop": 0.015
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (12,792 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (12,792 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Dunemaul Enforcers",
@@ -2425,7 +2497,8 @@
      "drop": 0.016
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (14,481 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (14,481 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Sparkleshell Snappers",
@@ -2460,7 +2533,8 @@
      "drop": 0.126
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (22,782 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (22,782 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Forest Moss Creepers",
@@ -2505,7 +2579,8 @@
      "drop": 0.064
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (16,347 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (16,347 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Mosshide Gnolls (Thelgen Rock)",
@@ -2555,7 +2630,8 @@
      "drop": 0.015
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (24,402 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (24,402 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Dire Condors",
@@ -2595,7 +2671,8 @@
      "drop": 0.052
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (43,036 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (43,036 recorded kills)",
+   "contested": 2
   },
   {
    "name": "Predatory Hyjal Stags",
@@ -2644,7 +2721,8 @@
      "skin": 290
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (3,289 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (3,289 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Frostsabers (Frostsaber Rock)",
@@ -2698,7 +2776,8 @@
      "skin": 300
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (3,725 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (3,725 recorded kills)",
+   "contested": 2
   },
   {
    "name": "Diseased bears",
@@ -2758,7 +2837,8 @@
      "skin": 280
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (5,863 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (5,863 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Firetail Scorpids",
@@ -2822,7 +2902,8 @@
      "drop": 0.02
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (148 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (148 recorded kills)",
+   "contested": 1
   },
   {
    "name": "Stone Guardians (river)",
@@ -2867,7 +2948,8 @@
      "drop": 0.104
     }
    ],
-   "drop_source": "Wowhead WoW Forever database (480 recorded kills)"
+   "drop_source": "Wowhead WoW Forever database (480 recorded kills)",
+   "contested": 2
   }
  ]
 }
