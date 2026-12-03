@@ -62,6 +62,11 @@
   .mini { font-size: 13px; margin-top: 6px; }
   .mini div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--line); padding: 2px 0; }
   .only-sm { display: none; }
+  .alt { font-size: 13px; margin-top: 4px; color: var(--text); }
+  .alt .zone { font-size: 12px; }
+  .pct { display: inline-block; min-width: 34px; color: var(--muted); font-size: 12px; }
+  tr.done td { opacity: .45; }
+  .bigcheck { width: 18px; height: 18px; }
   @media (max-width: 760px) { .hide-sm { display: none; } .only-sm { display: block; } th, td { padding: 8px; } }
 </style>
 </head>
@@ -77,6 +82,7 @@
     <button id="tabBtn-deals" data-tab="deals">Deals</button>
     <button id="tabBtn-profs" data-tab="profs">Best professions</button>
     <button id="tabBtn-more" data-tab="more">More ways</button>
+    <button id="tabBtn-raid" data-tab="raid">Raid prep</button>
   </nav>
 </header>
 <main>
@@ -298,6 +304,44 @@
   <footer>Services pay in tips, so earnings are what guides report rather than live numbers; several are Classic prices because Forever-specific figures aren't published yet.
     Cooldown lengths are Forever's (most are an hour shorter than Classic). "Per day" assumes you craft every time the cooldown is ready; for very short cooldowns it's capped at what the auction house buys.
     Selling services for gold is allowed, but advertise only in the Trade or Services chat channel.</footer>
+  </section>
+
+  <section id="tab-raid" hidden>
+  <div class="controls">
+    <div><label for="rCls">Class</label>
+      <select id="rCls"></select></div>
+    <div><label for="rSpec">Spec</label>
+      <select id="rSpec"></select></div>
+    <div><label for="rHours">Raid night length (hours)</label>
+      <input id="rHours" type="number" min="1" max="8" step="0.5" value="3"></div>
+  </div>
+  <div id="rNote" class="status"></div>
+
+  <h3 class="h3">Pre-raid gear</h3>
+  <div id="rSummary"></div>
+  <table>
+    <thead><tr><th style="width:70px">Have it</th><th>Slot</th><th>Best item, then alternatives</th><th class="hide-sm">Where it comes from</th><th>Price / crafting</th></tr></thead>
+    <tbody id="rGear"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+  </table>
+
+  <h3 class="h3">Where to run next</h3>
+  <div class="status">Dungeons that drop the most items you still need, counting the best dungeon drop for each slot you haven't ticked.</div>
+  <table><thead><tr><th>Dungeon</th><th>Upgrades for you</th></tr></thead><tbody id="rRuns"></tbody></table>
+
+  <h3 class="h3">Enchants</h3>
+  <table><thead><tr><th>Slot</th><th>Enchant</th><th>Effect</th></tr></thead><tbody id="rEnch"></tbody></table>
+
+  <h3 class="h3">Raid night consumables</h3>
+  <div id="rConsNote" class="status"></div>
+  <table>
+    <thead><tr><th>Consumable</th><th>How many</th><th>Each</th><th>Total</th></tr></thead>
+    <tbody id="rCons"></tbody>
+  </table>
+  <footer>Gear lists are Timesaver's WoW Forever pre-raid best-in-slot lists (Alliance), which score every pre-raid item by each spec's stat weights; "% of best" is how close an alternative comes.
+    Item IDs and links are from Wowhead's WoW Forever database. Lists were made before raids opened and some level 60 loot is still being datamined, so a few slots may change.
+    Crafted items show what the materials cost today if your profession (from the Farms tab) can make it, or the auction house price if someone is selling it.
+    Consumables are RankedBoost's WoW Forever raid list for your role. Amounts assume a flask lasts 2 hours, elixirs and food about an hour, weapon oils and stones 30 minutes, and one potion an hour; each is priced at the cheaper of buying it or crafting it yourself.
+    <span id="rSources"></span></footer>
   </section>
 </main>
 
@@ -527,7 +571,7 @@ const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 
 let RECIPES = null, recipesLoading = null;
 
 function showTab(tab, push = true) {
-  const TABS = ["farms", "crafting", "leveling", "flips", "deals", "profs", "more"];
+  const TABS = ["farms", "crafting", "leveling", "flips", "deals", "profs", "more", "raid"];
   if (!TABS.includes(tab)) tab = "farms";
   for (const t of TABS) $("tab-" + t).hidden = tab !== t;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -537,6 +581,7 @@ function showTab(tab, push = true) {
   if (tab === "deals") loadDeals();
   if (tab === "profs") loadProfs();
   if (tab === "more") loadMore();
+  if (tab === "raid") loadRaid();
 }
 
 async function loadRecipes() {
@@ -1113,6 +1158,159 @@ function renderMore() {
   }
   $("mNo").innerHTML = METHODS.not_allowed.map(n => `<tr><td><div class="farm">${esc(n.name)}</div></td>
       <td>${esc(n.why)} <a class="zone" href="${esc(n.url)}" target="_blank" rel="noopener">source</a></td></tr>`).join("");
+}
+
+// ---------------- Raid prep tab ----------------
+let GEAR = null, CONS = null, raidLoading = null, raidReady = false;
+const GTYPE = { C: "Crafted", D: "Dungeon", Q: "Quest", B: "Auction house (Bind on Equip)" };
+const titleCase = s => s.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+
+async function loadRaid() {
+  if (!raidReady) {
+    raidReady = true;
+    fill($("rCls"), CLASSES);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("fff-raid") || "{}"); } catch (e) {}
+    $("rCls").value = saved.rCls || $("cls").value;
+    if (saved.rHours) $("rHours").value = saved.rHours;
+    $("rCls").addEventListener("input", () => { fillSpecs(); renderRaid(); });
+    ["rSpec", "rHours"].forEach(f => $(f).addEventListener("input", renderRaid));
+    $("rGear").addEventListener("change", e => {
+      if (!e.target.dataset.slot) return;
+      const have = haveSet(); e.target.checked ? have.add(e.target.dataset.slot) : have.delete(e.target.dataset.slot);
+      try { localStorage.setItem("fff-have-" + $("rSpec").value, JSON.stringify([...have])); } catch (err) {}
+      renderRaid();
+    });
+    raidLoading = Promise.all([
+      fetch("data/gear.json").then(r => r.json()).then(d => { GEAR = d; }),
+      fetch("data/consumables.json").then(r => r.json()).then(d => { CONS = d; }),
+      loadRecipes(), loadFlips()
+    ]).then(() => { fillSpecs(saved.rSpec); renderRaid(); })
+      .catch(() => { $("rGear").innerHTML = `<tr><td colspan="5" class="empty">Couldn't load the gear lists.</td></tr>`; });
+  }
+  return raidLoading;
+}
+
+function fillSpecs(want) {
+  if (!GEAR) return;
+  const cls = $("rCls").value.toLowerCase();
+  const specs = Object.keys(GEAR.specs).filter(k => k.startsWith(cls + "/"));
+  $("rSpec").innerHTML = specs.map(k => `<option value="${k}">${titleCase(k.split("/")[1])}</option>`).join("");
+  if (want && specs.includes(want)) $("rSpec").value = want;
+}
+
+function haveSet() {
+  try { return new Set(JSON.parse(localStorage.getItem("fff-have-" + $("rSpec").value) || "[]")); } catch (e) { return new Set(); }
+}
+
+// What it costs to make an item from bought materials, and whether this character can make it
+function craftInfo(itemId, ch) {
+  const recipes = RECIPES_BY_OUT[itemId] || [];
+  let best = null;
+  for (const r of recipes) {
+    let cost = 0, ok = true;
+    for (const [id, n] of r.mats) { const c = unitCost(id).cost; if (c == null) { ok = false; break; } cost += c * n; }
+    const profName = Object.keys(CRAFT_SLUG).find(n => CRAFT_SLUG[n] === r.prof) || r.prof;
+    const can = (ch.profs[profName] || 0) >= r.skill;
+    const cand = { cost: ok ? cost / r.qty : null, can, skill: r.skill, profName, src: (r.source || []).map(x => SOURCE[x]).filter(Boolean)[0] || "Trainer" };
+    if (!best || (cand.can && !best.can) || (cand.can === best.can && (cand.cost ?? 1e15) < (best.cost ?? 1e15))) best = cand;
+  }
+  return best;
+}
+
+function nameIndex() {
+  const idx = {};
+  for (const [id, v] of Object.entries(itemNames())) if (!(v.name in idx)) idx[v.name] = Number(id);
+  return idx;
+}
+
+function renderRaid() {
+  if (!GEAR || !CONS || !RECIPES) return;
+  const spec = $("rSpec").value, hours = Math.max(1, Number($("rHours").value) || 3);
+  try { localStorage.setItem("fff-raid", JSON.stringify({ rCls: $("rCls").value, rSpec: spec, rHours: $("rHours").value })); } catch (e) {}
+  const g = GEAR.specs[spec];
+  if (!g) return;
+  const ch = character();
+  const profs = Object.entries(ch.profs).map(([n, v]) => `${n} ${v}`).join(", ");
+  $("rNote").innerHTML = `${esc($("rCls").value)} · ${esc(titleCase(spec.split("/")[1]))}. Crafting uses your professions from the Farms tab: ${profs ? esc(profs) : "none set"}.`;
+
+  const have = haveSet();
+  let done = 0, buyTotal = 0, craftTotal = 0;
+  const runs = {};
+  const rows = g.slots.map(([slot, items], i) => {
+    const key = slot + "#" + i, got = have.has(key);
+    if (got) done++;
+    const lines = items.map(([id, name, q, type, pct, source, drop, prof], j) => {
+      const p = id && PRICES ? PRICES.items[String(id)] : null;
+      const ah = p && p.p10 ? p.p10 : null;
+      const craft = type === "C" && id ? craftInfo(id, ch) : null;
+      let where = type === "D" ? `${esc(source)}${drop ? ` · ${drop}% drop` : ""}` : type === "Q" ? esc(source) : type === "C" ? `Crafted · ${esc(prof)}` : "Bind on Equip";
+      let price = "";
+      if (craft && craft.can) price = `<span class="you">✓ you can craft it</span>${craft.cost != null ? ` · ~${money(craft.cost)} in materials` : ""}`;
+      else if (ah) price = `Buy: ${money(ah)} <span class="zone">(${p.qty} listed)</span>`;
+      else if (type === "C") price = `<span class="zone">Ask a ${esc(prof)} crafter${craft && craft.cost != null ? ` · ~${money(craft.cost)} in materials` : ""}${craft ? ` (needs ${craft.skill})` : ""}</span>`;
+      if (craft && craft.can && ah) price += ` <span class="zone">· sells for ${money(ah)}</span>`;
+      if (j === 0 && !got) {
+        if (type === "C" || type === "B") { if (craft && craft.can && craft.cost != null) craftTotal += craft.cost; else if (ah) buyTotal += ah; }
+      }
+      const link = id ? `<a href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener" style="color:${QCOLOR[q] || "inherit"};text-decoration:none">${esc(name)}</a>` : esc(name);
+      return { j, type, link, pct, where, price, source, drop, name };
+    });
+    if (!got) {
+      const d = lines.find(l => l.type === "D");
+      if (d) { const dungeon = d.source.split(":")[0].trim(); (runs[dungeon] = runs[dungeon] || []).push({ slot, name: d.name, boss: (d.source.split(":")[1] || "").trim(), drop: d.drop, best: d.j === 0 }); }
+    }
+    const [b, ...alts] = lines;
+    return `<tr class="${got ? "done" : ""}">
+      <td><input class="bigcheck" type="checkbox" data-slot="${esc(key)}" ${got ? "checked" : ""} aria-label="I have this slot"></td>
+      <td class="num">${esc(slot)}</td>
+      <td><div class="farm">${b.link} <span class="tag">${GTYPE[b.type] || b.type}</span></div>
+        <div class="only-sm zone">${b.where}</div>
+        ${alts.map(a => `<div class="alt"><span class="pct">${a.pct}%</span>${a.link} <span class="zone">· ${GTYPE[a.type] || a.type}: ${a.where}</span>${a.price ? ` <span class="zone">· </span>${a.price}` : ""}</div>`).join("")}</td>
+      <td class="hide-sm">${b.where}</td>
+      <td>${b.price || '<span class="zone">—</span>'}</td>
+    </tr>`;
+  });
+  $("rGear").innerHTML = rows.join("");
+  $("rSummary").innerHTML = `<div class="status">${done} of ${g.slots.length} slots ticked.${buyTotal || craftTotal ? ` Remaining best-in-slot pieces to buy or craft: ${buyTotal ? money(buyTotal) + " to buy" : ""}${buyTotal && craftTotal ? " + " : ""}${craftTotal ? money(craftTotal) + " in materials to craft yourself" : ""}.` : ""}</div>`;
+
+  const runList = Object.entries(runs).sort((a, b) => b[1].length - a[1].length || b[1].filter(x => x.best).length - a[1].filter(x => x.best).length);
+  $("rRuns").innerHTML = runList.slice(0, 8).map(([d, list]) => `<tr><td class="farm">${esc(d)}<div class="zone">${list.length} item${list.length > 1 ? "s" : ""}</div></td>
+      <td class="items">${list.map(x => `<div>${esc(x.slot)}: ${esc(x.name)} <span class="zone">${x.boss ? "· " + esc(x.boss) : ""}${x.drop ? ` · ${x.drop}%` : ""}${x.best ? "" : " · alternative"}</span></div>`).join("")}</td></tr>`).join("")
+    || `<tr><td colspan="2" class="empty">No dungeon drops left on your list.</td></tr>`;
+
+  $("rEnch").innerHTML = (g.enchants || []).map(([slot, name, eff, req]) => `<tr><td>${esc(slot)}</td><td>${esc(name)}${req ? ` <span class="zone">(${esc(req)})</span>` : ""}</td><td>${esc(eff)}</td></tr>`).join("")
+    || `<tr><td colspan="3" class="empty">No enchants listed for this spec.</td></tr>`;
+
+  // Consumables
+  const [role, school] = CONS.specs[spec] || ["str"];
+  const r = CONS.roles[role];
+  const idx = nameIndex();
+  let total = 0, missing = 0;
+  const consRows = r.items.filter(it => it[3] !== "rage" || CONS.rage_classes.includes($("rCls").value))
+    .map(([kind, name, note]) => {
+      if (name === "@school") { if (!school) return ""; name = school; note = ""; }
+      const qty = Math.max(1, Math.ceil(CONS.per_hour[kind] * hours));
+      const id = idx[name];
+      const p = id && PRICES ? PRICES.items[String(id)] : null;
+      const ah = p && p.p10 ? p.p10 : null;
+      const vendor = id && RECIPES.items[String(id)] ? RECIPES.items[String(id)].vendor_buy : null;
+      const craft = id ? craftInfo(id, ch) : null;
+      const opts = [];
+      if (ah) opts.push({ c: ah, how: "auction house" });
+      if (vendor) opts.push({ c: vendor, how: "vendor" });
+      if (craft && craft.can && craft.cost != null) opts.push({ c: craft.cost, how: `craft it (${craft.profName})` });
+      const bestOpt = opts.sort((a, b) => a.c - b.c)[0];
+      if (bestOpt) total += bestOpt.c * qty; else missing++;
+      const link = id ? `<a href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener" style="color:inherit">${esc(name)}</a>` : esc(name);
+      return `<tr><td><div class="farm">${link}</div><div class="zone">${titleCase(kind)}${note ? " · " + esc(note) : ""}${craft && craft.can ? ' · <span class="you">you can craft it</span>' : ""}</div></td>
+        <td class="num">${qty}</td>
+        <td class="num">${bestOpt ? money(bestOpt.c) + `<div class="zone">${bestOpt.how}</div>` : '<span class="zone">no price</span>'}</td>
+        <td class="gold">${bestOpt ? money(bestOpt.c * qty) : "—"}</td></tr>`;
+    });
+  $("rCons").innerHTML = consRows.join("");
+  $("rConsNote").innerHTML = `${esc(r.label)} list for a ${hours}-hour raid night: about <b class="gold">${money(total)}</b>${missing ? ` (plus ${missing} item${missing > 1 ? "s" : ""} with no price right now)` : ""}. ` + CONS.rules.map(esc).join(" ");
+  $("rSources").innerHTML = `Sources: <a href="https://timesaver.gg/tools/wow-forever/bis" target="_blank" rel="noopener">Timesaver BiS lists</a>, <a href="${esc(CONS.source.url)}" target="_blank" rel="noopener">${esc(CONS.source.title)}</a>.`;
 }
 
 load();
