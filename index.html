@@ -18,7 +18,7 @@
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
   label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 4px; }
-  select, input[type=number] { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  select, input[type=number], input[type=text] { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
     border-radius: 6px; padding: 8px; font-size: 15px; }
   .check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); text-transform: none; letter-spacing: 0; margin-top: 22px; }
   .status { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
@@ -57,11 +57,12 @@
 <body>
 <header>
   <h1>Forever Farm Finder</h1>
-  <div class="sub">Gold farms and crafting profits for your character, priced from the US Normal Alliance auction house every hour.</div>
+  <div class="sub">Gold farms, crafting profits and vendor flips for your character, priced from the US Normal Alliance auction house every hour.</div>
   <nav class="tabs">
     <button id="tabBtn-farms" class="active" data-tab="farms">Farms</button>
     <button id="tabBtn-crafting" data-tab="crafting">Crafting</button>
     <button id="tabBtn-leveling" data-tab="leveling">Leveling</button>
+    <button id="tabBtn-flips" data-tab="flips">Vendor flips</button>
   </nav>
 </header>
 <main>
@@ -157,6 +158,37 @@
     Materials you can make yourself in this profession are costed at what it takes to make them if that's cheaper.
     Trainer skill caps still apply: Journeyman (to 150) needs level 10, Expert (to 225) level 20, Artisan (to 300) level 35.
     Leveling uses a lot of materials at once, so prices can rise as you buy.</footer>
+
+  <section id="tab-flips" hidden>
+  <div class="controls">
+    <div><label for="fSearch">Search</label>
+      <input id="fSearch" type="text" placeholder="Item or vendor name"></div>
+    <div><label for="fMin">Min profit each (gold)</label>
+      <input id="fMin" type="number" min="0" step="0.1" value="0.5"></div>
+    <div><label for="fMax">Max vendor price (gold)</label>
+      <input id="fMax" type="number" min="0" step="1" value="100"></div>
+    <div><label for="fSort">Sort by</label>
+      <select id="fSort">
+        <option value="hour">Gold per hour (needs sales data)</option>
+        <option value="each">Profit per item</option>
+        <option value="pct">Profit %</option>
+      </select></div>
+    <div><label class="check"><input id="fSelling" type="checkbox"> Only items that are selling</label></div>
+  </div>
+  <div id="fNote" class="status"></div>
+  <table>
+    <thead><tr>
+      <th class="rank">#</th><th>Item</th><th class="hide-sm">Vendor price</th><th class="hide-sm">Auction house</th>
+      <th>Profit each</th><th class="hide-sm">Sells / hr</th><th>Est. gold / hr</th>
+    </tr></thead>
+    <tbody id="fRows"><tr><td colspan="7" class="empty">Loading vendor items…</td></tr></tbody>
+  </table>
+  <footer>Buy from the NPC vendor, list on the auction house. Profit each = auction house typical low price (10th percentile of listings)
+    after the 5% auction house cut, minus the vendor price. The listing deposit is refunded when an item sells, so it isn't counted.
+    Sells / hr is estimated from listings that disappear between hourly snapshots. Est. gold / hr assumes you can take half of those sales.
+    Big profits on items with only 1–2 listings are often an overpriced auction that never sells, so check sells / hr before buying a stack.
+    Some vendors are Horde-only, need reputation, or only restock a few at a time; the vendor name links to Wowhead so you can check.
+    Vendor list from Wowhead's WoW Forever database.</footer>
   </section>
 </main>
 
@@ -386,11 +418,13 @@ const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 
 let RECIPES = null, recipesLoading = null;
 
 function showTab(tab, push = true) {
-  if (!["farms", "crafting", "leveling"].includes(tab)) tab = "farms";
-  for (const t of ["farms", "crafting", "leveling"]) $("tab-" + t).hidden = tab !== t;
+  const TABS = ["farms", "crafting", "leveling", "flips"];
+  if (!TABS.includes(tab)) tab = "farms";
+  for (const t of TABS) $("tab-" + t).hidden = tab !== t;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   if (push && location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
   if (tab === "crafting" || tab === "leveling") loadRecipes();
+  if (tab === "flips") loadFlips();
 }
 
 async function loadRecipes() {
@@ -616,6 +650,75 @@ function renderLeveling() {
       <td class="zone">${e.how === "vendor" ? "Vendor" : e.how === "AH" ? "Auction house" : "?"}</td>
       <td class="num">${e.cost != null ? money(e.cost * Math.ceil(e.qty)) : "—"}</td>
     </tr>`).join("");
+}
+
+// ---------------- Vendor flips tab ----------------
+const FFIELDS = ["fSearch", "fMin", "fMax", "fSort", "fSelling"];
+const QCOLOR = { 0: "#9d9d9d", 1: "#ece4d4", 2: "#1eff00", 3: "#3d8bff", 4: "#b866ff", 5: "#ff8000" };
+let VENDOR = null, vendorLoading = null;
+
+async function loadFlips() {
+  if (VENDOR || vendorLoading) return vendorLoading;
+  try {
+    const s = JSON.parse(localStorage.getItem("fff-flips") || "{}");
+    FFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
+  } catch (e) {}
+  FFIELDS.forEach(f => $(f).addEventListener("input", renderFlips));
+  vendorLoading = fetch("data/vendor_items.json").then(r => r.json()).then(d => { VENDOR = d.items; renderFlips(); })
+    .catch(() => { $("fRows").innerHTML = `<tr><td colspan="7" class="empty">Couldn't load the vendor item list.</td></tr>`; });
+  return vendorLoading;
+}
+
+function renderFlips() {
+  if (!VENDOR) return;
+  try { localStorage.setItem("fff-flips", JSON.stringify(Object.fromEntries(FFIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
+  const q = $("fSearch").value.trim().toLowerCase();
+  const minProfit = (Number($("fMin").value) || 0) * 10000;
+  const maxBuy = $("fMax").value === "" ? Infinity : Number($("fMax").value) * 10000;
+  const sort = $("fSort").value, sellingOnly = $("fSelling").checked;
+  const items = (PRICES && PRICES.items) || {};
+  let haveSales = false;
+  const rows = [];
+  for (const [id, name, quality, buy, vendors] of VENDOR) {
+    const p = items[String(id)];
+    if (!p || !p.p10 || buy > maxBuy) continue;
+    if (q && !name.toLowerCase().includes(q) && !String(vendors).toLowerCase().includes(q)) continue;
+    const profit = p.p10 * (1 - AH_CUT) - buy;
+    if (profit < minProfit) continue;
+    const salesReady = p.hours >= MIN_SALES_HOURS;
+    if (salesReady) haveSales = true;
+    const soldHr = salesReady ? p.sold_hr : null;
+    if (sellingOnly && !(soldHr > 0)) continue;
+    const hourly = soldHr != null ? profit * soldHr * MARKET_SHARE : null;
+    rows.push({ id, name, quality, buy, vendors, ah: p.p10, listed: p.qty || 0, profit, pct: buy > 0 ? profit / buy : Infinity, soldHr, hourly });
+  }
+  const key = sort === "each" ? "profit" : sort === "pct" ? "pct" : "hourly";
+  rows.sort((a, b) => {
+    if (key === "hourly") {
+      const av = a.hourly ?? -1, bv = b.hourly ?? -1;
+      if (av !== bv) return bv - av;
+      return b.profit - a.profit;   // no sales data yet: fall back to profit per item
+    }
+    return b[key] - a[key];
+  });
+  $("fNote").textContent = haveSales
+    ? `${rows.length} items you can buy from a vendor and sell for more on the auction house right now.`
+    : `${rows.length} items show a profit right now. Sales data for vendor items is still being collected, so gold per hour will fill in over the next few hours; until then they're sorted by profit per item.`;
+  const wh = id => `https://www.wowhead.com/forever/item=${id}`;
+  $("fRows").innerHTML = rows.slice(0, 200).map((r, i) => {
+    const thin = r.listed <= 2 && r.pct > 5;
+    return `<tr>
+      <td class="rank">${i + 1}</td>
+      <td><a class="farm" style="color:${QCOLOR[r.quality] || "inherit"};text-decoration:none" href="${wh(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+        <div class="zone">${r.vendors ? "Sold by " + esc(r.vendors) : "Vendor not listed"}</div>
+        ${thin ? `<div class="slow">Only ${r.listed} listed: price may be an overpriced auction</div>` : ""}</td>
+      <td class="hide-sm num">${money(r.buy)}</td>
+      <td class="hide-sm num">${money(r.ah)}<div class="zone">${r.listed} listed</div></td>
+      <td class="gold">${money(r.profit)}<div class="zone">${r.pct === Infinity ? "" : Math.round(r.pct * 100) + "%"}</div></td>
+      <td class="hide-sm num">${r.soldHr != null ? r.soldHr.toFixed(1) : "—"}</td>
+      <td class="gold">${r.hourly != null ? money(r.hourly) : "—"}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7" class="empty">No vendor items match those filters right now.</td></tr>`;
 }
 
 load();
