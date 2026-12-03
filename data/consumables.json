@@ -1,0 +1,79 @@
+{
+  "about": "WoW Forever raid consumables by role, from RankedBoost's WoW Forever consumables guide (checked Nov 10, 2026). Durations other than flasks and weapon buffs follow the original game.",
+  "source": {"title": "RankedBoost: Best WoW Forever consumables", "url": "https://rankedboost.com/world-of-warcraft/forever/buffs/consumables/"},
+  "rules": [
+    "One flask at a time; it lasts 2 hours, stays on through death, and stacks with elixirs, food and weapon buffs.",
+    "Several elixirs at once, but only one per stat.",
+    "One food buff at a time.",
+    "One weapon oil or stone per weapon, lasting 30 minutes.",
+    "All potions share one 2-minute cooldown; Healthstones and Demonic or Dark Runes have their own."
+  ],
+  "per_hour": {"flask": 0.5, "elixir": 1, "food": 1, "potion": 1, "weapon": 2},
+  "roles": {
+    "tank": {"label": "Tank", "items": [
+      ["flask", "Flask of the Titans", "Flask of Chromatic Resistance on fights that are mostly magic damage"],
+      ["elixir", "Elixir of the Phalanx", ""],
+      ["elixir", "Major Troll's Blood Elixir", ""],
+      ["elixir", "Elixir of Brute Force", ""],
+      ["potion", "Greater Stoneshield Potion", ""],
+      ["potion", "Greater Fire Protection Potion", "only on fire-damage bosses"],
+      ["food", "Savory Turtle Stew", ""]
+    ]},
+    "str": {"label": "Strength melee", "items": [
+      ["flask", "Flask of the Titans", ""],
+      ["elixir", "Elixir of the Grizzly", ""],
+      ["elixir", "Distilled Firewater", ""],
+      ["potion", "Major Frenzy Potion", ""],
+      ["potion", "Mighty Rage Potion", "rage users only", "rage"],
+      ["food", "Smoked Desert Dumplings", ""],
+      ["weapon", "Elemental Sharpening Stone", ""]
+    ]},
+    "agi": {"label": "Agility melee", "items": [
+      ["flask", "Flask of the Titans", ""],
+      ["elixir", "Elixir of the Mongoose", "Rogues and Feral Druids can use Elixir of Ferocity instead, but not together with Mongoose"],
+      ["elixir", "Distilled Firewater", ""],
+      ["potion", "Major Frenzy Potion", ""],
+      ["food", "Swiftstrike Steak", ""],
+      ["weapon", "Elemental Sharpening Stone", ""]
+    ]},
+    "hunter": {"label": "Hunter", "items": [
+      ["flask", "Flask of the Titans", ""],
+      ["elixir", "Elixir of the Mongoose", ""],
+      ["potion", "Major Frenzy Potion", ""],
+      ["potion", "Major Mana Potion", ""],
+      ["food", "Swiftstrike Steak", ""]
+    ]},
+    "caster": {"label": "Caster DPS", "items": [
+      ["flask", "Flask of Supreme Power", ""],
+      ["elixir", "Greater Arcane Elixir", ""],
+      ["elixir", "@school", "the school elixir for your spec"],
+      ["elixir", "Elixir of the Owl", ""],
+      ["potion", "Major Spellblasting Potion", ""],
+      ["potion", "Major Mana Potion", ""],
+      ["food", "Lobster Stew", ""],
+      ["weapon", "Brilliant Wizard Oil", ""]
+    ]},
+    "healer": {"label": "Healer", "items": [
+      ["flask", "Flask of Distilled Wisdom", ""],
+      ["elixir", "Greater Cleric's Elixir", ""],
+      ["elixir", "Greater Mageblood Elixir", ""],
+      ["elixir", "Elixir of the Owl", ""],
+      ["potion", "Major Mender's Potion", ""],
+      ["potion", "Major Mana Potion", ""],
+      ["food", "Sage's Tea", ""],
+      ["weapon", "Brilliant Mana Oil", ""]
+    ]}
+  },
+  "specs": {
+    "warrior/arms": ["str"], "warrior/fury": ["str"], "warrior/protection": ["tank"],
+    "paladin/holy": ["healer"], "paladin/protection": ["tank"], "paladin/retribution": ["str"],
+    "hunter/beast-mastery": ["hunter"], "hunter/marksmanship": ["hunter"], "hunter/survival": ["hunter"],
+    "rogue/assassination": ["agi"], "rogue/combat": ["agi"], "rogue/subtlety": ["agi"],
+    "priest/discipline": ["healer"], "priest/holy": ["healer"], "priest/shadow": ["caster", "Elixir of Shadow Power"],
+    "shaman/elemental": ["caster", "Elixir of Nature Power"], "shaman/enhancement": ["str"], "shaman/restoration": ["healer"],
+    "mage/arcane": ["caster", ""], "mage/fire": ["caster", "Elixir of Fire Power"], "mage/frost": ["caster", "Elixir of Frost Power"],
+    "warlock/affliction": ["caster", "Elixir of Shadow Power"], "warlock/demonology": ["caster", "Elixir of Shadow Power"], "warlock/destruction": ["caster", "Elixir of Shadow Power"],
+    "druid/balance": ["caster", "Elixir of Nature Power"], "druid/feral": ["agi"], "druid/restoration": ["healer"]
+  },
+  "rage_classes": ["Warrior", "Druid"]
+}
