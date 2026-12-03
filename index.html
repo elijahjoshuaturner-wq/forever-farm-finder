@@ -51,7 +51,18 @@
   .loss { color: var(--low); font-weight: 700; white-space: nowrap; }
   .src { font-size: 11px; color: var(--muted); }
   .craft { color: #7fb8e0; font-size: 12px; }
-  @media (max-width: 760px) { .hide-sm { display: none; } th, td { padding: 8px; } }
+  .h3 { color: var(--gold); font-size: 16px; margin: 24px 0 6px; }
+  .how { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+  .how li { margin-bottom: 3px; }
+  .fnote { color: #7fb8e0; font-size: 13px; margin-top: 6px; }
+  .srcs a { color: var(--muted); font-size: 12px; margin-right: 10px; }
+  .you { color: var(--good); font-size: 12px; }
+  .pc { display: flex; gap: 8px; margin-top: 8px; }
+  .pc input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 14px; }
+  .mini { font-size: 13px; margin-top: 6px; }
+  .mini div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--line); padding: 2px 0; }
+  .only-sm { display: none; }
+  @media (max-width: 760px) { .hide-sm { display: none; } .only-sm { display: block; } th, td { padding: 8px; } }
 </style>
 </head>
 <body>
@@ -65,6 +76,7 @@
     <button id="tabBtn-flips" data-tab="flips">Vendor flips</button>
     <button id="tabBtn-deals" data-tab="deals">Deals</button>
     <button id="tabBtn-profs" data-tab="profs">Best professions</button>
+    <button id="tabBtn-more" data-tab="more">More ways</button>
   </nav>
 </header>
 <main>
@@ -253,6 +265,39 @@
     (half of measured sales, or 1–2 an hour until sales data exists). It's income on top of farming, limited by demand rather than your time.
     "Cost to level" is the Leveling tab's materials estimate from 1 to your skill cap using trainer and vendor recipes; gathering professions level for free while you farm.
     Some points may have no priced recipe, so real costs run a little higher. "Pays for itself" is how many hours of the best farm cover that cost.</footer>
+  </section>
+
+  <section id="tab-more" hidden>
+  <div class="controls">
+    <div><label for="mType">Show</label>
+      <select id="mType">
+        <option value="">Everything</option>
+        <option value="Service">Services for other players</option>
+        <option value="Profession">Profession extras</option>
+        <option value="Market">Selling to players</option>
+        <option value="Weekly">Weekly</option>
+      </select></div>
+    <div><label class="check"><input id="mMine" type="checkbox"> Only what my character can do (class, level and professions from the Farms tab)</label></div>
+  </div>
+
+  <h3 class="h3">Profession cooldowns</h3>
+  <div class="status">Crafts you can only make once per cooldown. Profit uses live prices: what the result sells for after the 5% cut, minus materials.</div>
+  <table>
+    <thead><tr><th>Craft</th><th class="hide-sm">Needs</th><th>Cooldown</th><th>Profit each</th><th>Per day</th></tr></thead>
+    <tbody id="mCd"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+  </table>
+
+  <h3 class="h3">Services and other methods</h3>
+  <table>
+    <thead><tr><th>Method</th><th class="hide-sm">What it pays</th><th>How to do it</th></tr></thead>
+    <tbody id="mRows"><tr><td colspan="3" class="empty">Loading…</td></tr></tbody>
+  </table>
+
+  <h3 class="h3">Not allowed or not worth it on Forever</h3>
+  <table><tbody id="mNo"></tbody></table>
+  <footer>Services pay in tips, so earnings are what guides report rather than live numbers; several are Classic prices because Forever-specific figures aren't published yet.
+    Cooldown lengths are Forever's (most are an hour shorter than Classic). "Per day" assumes you craft every time the cooldown is ready; for very short cooldowns it's capped at what the auction house buys.
+    Selling services for gold is allowed, but advertise only in the Trade or Services chat channel.</footer>
   </section>
 </main>
 
@@ -482,7 +527,7 @@ const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 
 let RECIPES = null, recipesLoading = null;
 
 function showTab(tab, push = true) {
-  const TABS = ["farms", "crafting", "leveling", "flips", "deals", "profs"];
+  const TABS = ["farms", "crafting", "leveling", "flips", "deals", "profs", "more"];
   if (!TABS.includes(tab)) tab = "farms";
   for (const t of TABS) $("tab-" + t).hidden = tab !== t;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -491,6 +536,7 @@ function showTab(tab, push = true) {
   if (tab === "flips") loadFlips();
   if (tab === "deals") loadDeals();
   if (tab === "profs") loadProfs();
+  if (tab === "more") loadMore();
 }
 
 async function loadRecipes() {
@@ -960,6 +1006,113 @@ function renderProfs() {
       <td class="hide-sm num">${r.payback == null ? "—" : r.cost === 0 ? "Right away" : r.payback < 1 ? "Under 1 hr" : `~${Math.round(r.payback)} hrs`}</td>
     </tr>`;
   }).join("");
+}
+
+// ---------------- More ways tab ----------------
+let METHODS = null, methodsLoading = null, moreReady = false;
+
+async function loadMore() {
+  if (!moreReady) {
+    moreReady = true;
+    try {
+      const s = JSON.parse(localStorage.getItem("fff-more") || "{}");
+      if (s.mType !== undefined) $("mType").value = s.mType;
+      if (s.mMine !== undefined) $("mMine").checked = s.mMine;
+    } catch (e) {}
+    ["mType", "mMine"].forEach(f => $(f).addEventListener("input", renderMore));
+  }
+  methodsLoading = methodsLoading || fetch("data/methods.json", { cache: "no-store" }).then(r => r.json()).then(d => { METHODS = d; });
+  await Promise.all([methodsLoading, loadRecipes(), loadFlips()]);
+  renderMore();
+}
+
+function methodFits(m, ch) {
+  if (ch.level < (m.min_level || 1)) return false;
+  if (m.classes.length && !m.classes.includes(ch.cls)) return false;
+  return (m.professions || []).every(p => (ch.profs[p.name] || 0) >= p.skill);
+}
+
+function renderCooldowns(ch) {
+  const hours = METHODS.cooldowns.hours;
+  const rows = [];
+  for (const r of RECIPES.recipes) {
+    const cd = hours[r.name];
+    if (!cd) continue;
+    const out = PRICES && PRICES.items[String(r.out)];
+    let cost = 0, ok = true;
+    for (const [id, n] of r.mats) { const c = unitCost(id).cost; if (c == null) { ok = false; break; } cost += c * n; }
+    const profit = ok && out && out.p10 ? out.p10 * r.qty * (1 - AH_CUT) - cost : null;
+    // Short cooldowns are limited by how many the auction house buys, not the timer
+    let perDay = null;
+    if (profit != null) {
+      let crafts = 24 / cd;
+      if (cd < 23) {
+        const sells = out.hours >= MIN_SALES_HOURS ? out.sold_hr * MARKET_SHARE * 24 / r.qty : 24;
+        crafts = Math.min(crafts, sells);
+      }
+      perDay = profit * crafts;
+    }
+    const profName = Object.keys(CRAFT_SLUG).find(n => CRAFT_SLUG[n] === r.prof) || r.prof;
+    const has = (ch.profs[profName] || 0) >= r.skill;
+    if ($("mMine").checked && !has) continue;
+    rows.push({ r, cd, profit, perDay, profName, has, outName: (RECIPES.items[String(r.out)] || {}).name || r.name });
+  }
+  rows.sort((a, b) => (b.perDay ?? -1e12) - (a.perDay ?? -1e12));
+  const cdText = h => h >= 24 ? `${h} hrs (~${(h / 24).toFixed(1)} days)` : h >= 1 ? `${h} hr${h === 1 ? "" : "s"}` : `${Math.round(h * 60)} min`;
+  $("mCd").innerHTML = rows.map(x => `<tr>
+      <td><div class="farm">${esc(x.r.name)}</div><div class="zone">Makes ${x.r.qty > 1 ? x.r.qty + "× " : ""}${esc(x.outName)}</div></td>
+      <td class="hide-sm">${esc(x.profName)} ${x.r.skill}${x.has ? ' <span class="you">✓ you</span>' : ""}</td>
+      <td class="num">${cdText(x.cd)}</td>
+      <td class="${x.profit == null ? "" : x.profit >= 0 ? "gold" : "loss"}">${x.profit == null ? '<span class="zone">no price</span>' : (x.profit < 0 ? "−" : "") + money(Math.abs(x.profit))}</td>
+      <td class="${x.perDay != null && x.perDay > 0 ? "gold" : "zone"}">${x.perDay != null && x.perDay > 0 ? money(x.perDay) : "—"}</td>
+    </tr>`).join("") || `<tr><td colspan="5" class="empty">${$("mMine").checked ? "Your character doesn't have a profession with cooldown crafts." : "No cooldown crafts found."}</td></tr>`;
+}
+
+function priceCheckHtml(q) {
+  q = q.trim().toLowerCase();
+  if (q.length < 3) return `<div class="zone">Type at least 3 letters of an item name.</div>`;
+  const names = itemNames();
+  const hits = Object.entries(names).filter(([, v]) => v.name.toLowerCase().includes(q)).slice(0, 40)
+    .map(([id, v]) => ({ id, ...v, p: PRICES && PRICES.items[id] }))
+    .sort((a, b) => ((b.p && b.p.p10) || 0) - ((a.p && a.p.p10) || 0)).slice(0, 8);
+  if (!hits.length) return `<div class="zone">No item by that name in the site's list (it covers farm loot, crafting items and vendor items).</div>`;
+  return hits.map(h => `<div><span style="color:${QCOLOR[h.quality] || "inherit"}">${esc(h.name)}</span>
+      <span class="num">${h.p && h.p.p10 ? money(h.p.p10) + ` <span class="zone">${h.p.qty} listed${h.p.usual ? ", usually " + money(h.p.usual) : ""}</span>` : '<span class="zone">not on the AH (may be soulbound)</span>'}</span></div>`).join("");
+}
+
+function renderMore() {
+  if (!METHODS || !RECIPES) return;
+  try { localStorage.setItem("fff-more", JSON.stringify({ mType: $("mType").value, mMine: $("mMine").checked })); } catch (e) {}
+  const ch = character(), type = $("mType").value, mine = $("mMine").checked;
+  renderCooldowns(ch);
+  const list = METHODS.methods.filter(m => (!type || m.type === type) && (!mine || methodFits(m, ch)));
+  $("mRows").innerHTML = list.map(m => {
+    const who = [m.classes.length ? m.classes.join(", ") : "Any class", m.min_level > 1 ? `level ${m.min_level}+` : "",
+      ...(m.professions || []).map(p => p.skill > 1 ? `${p.name} ${p.skill}` : p.name)].filter(Boolean).join(" · ");
+    const fits = methodFits(m, ch);
+    let extra = "";
+    if (m.price_check) extra += `<div class="pc"><input id="pc-${m.id}" type="text" placeholder="Price check an item, e.g. Dark Rune"></div><div class="mini" id="pcr-${m.id}"></div>`;
+    if (m.items) {
+      const rows = m.items.map(([id, name]) => ({ name, p: PRICES && PRICES.items[String(id)] }))
+        .filter(x => x.p && x.p.p10).sort((a, b) => b.p.p10 - a.p.p10);
+      extra += `<div class="mini">${rows.map(x => `<div><span>${esc(x.name)}</span><span class="num">${money(x.p.p10)} <span class="zone">${x.p.qty} listed</span></span></div>`).join("") || '<div class="zone">No crates listed right now.</div>'}</div>`;
+    }
+    return `<tr>
+      <td style="min-width:200px"><div class="farm">${esc(m.name)}</div><div class="zone">${esc(m.type)} · ${esc(who)}</div>${fits ? '<div class="you">✓ your character can do this</div>' : ""}</td>
+      <td class="hide-sm" style="max-width:260px">${esc(m.earn)}</td>
+      <td><div class="zone only-sm">${esc(m.earn)}</div>
+        <ul class="how">${m.how.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+        ${m.forever ? `<div class="fnote">Forever: ${esc(m.forever)}</div>` : ""}
+        ${extra}
+        <div class="srcs">${(m.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join("")}</div></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="3" class="empty">Nothing here for this character yet. Untick "Only what my character can do" to see everything.</td></tr>`;
+  for (const m of list) if (m.price_check) {
+    const inp = $("pc-" + m.id), out = $("pcr-" + m.id);
+    inp.addEventListener("input", () => { out.innerHTML = priceCheckHtml(inp.value); });
+  }
+  $("mNo").innerHTML = METHODS.not_allowed.map(n => `<tr><td><div class="farm">${esc(n.name)}</div></td>
+      <td>${esc(n.why)} <a class="zone" href="${esc(n.url)}" target="_blank" rel="noopener">source</a></td></tr>`).join("");
 }
 
 load();
