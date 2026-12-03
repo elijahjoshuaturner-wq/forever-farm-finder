@@ -63,6 +63,7 @@
     <button id="tabBtn-crafting" data-tab="crafting">Crafting</button>
     <button id="tabBtn-leveling" data-tab="leveling">Leveling</button>
     <button id="tabBtn-flips" data-tab="flips">Vendor flips</button>
+    <button id="tabBtn-deals" data-tab="deals">Deals</button>
   </nav>
 </header>
 <main>
@@ -189,6 +190,33 @@
     Big profits on items with only 1–2 listings are often an overpriced auction that never sells, so check sells / hr before buying a stack.
     "Seen on" can include monsters that also drop the item, not just vendors. Some vendors are Horde-only, need reputation, or only restock a few at a time; click the item to open it on Wowhead and check where to buy it.
     Vendor list from Wowhead's WoW Forever database.</footer>
+
+  <section id="tab-deals" hidden>
+  <div class="controls">
+    <div><label for="dSearch">Search</label>
+      <input id="dSearch" type="text" placeholder="Item name"></div>
+    <div><label for="dPct">At least % under usual</label>
+      <input id="dPct" type="number" min="0" max="95" step="5" value="25"></div>
+    <div><label for="dMin">Usual price at least (gold)</label>
+      <input id="dMin" type="number" min="0" step="0.5" value="1"></div>
+    <div><label for="dSort">Sort by</label>
+      <select id="dSort">
+        <option value="pct">Most under usual</option>
+        <option value="gold">Biggest gold saving each</option>
+      </select></div>
+  </div>
+  <div id="dNote" class="status"></div>
+  <table>
+    <thead><tr>
+      <th class="rank">#</th><th>Item</th><th>Now</th><th>Usual</th><th>Under usual</th><th class="hide-sm">Sells / hr</th>
+    </tr></thead>
+    <tbody id="dRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+  </table>
+  <footer>Farm loot, crafting materials, crafted items and vendor items that are listed for less than usual right now.
+    "Usual" is the median of the last 7 days of daily prices (each day's price is the median of that day's hourly typical-low prices).
+    It needs at least 12 hours of history before an item appears here, so this list grows over the first week.
+    Cheap prices can mean a good buy to use or resell, or that the price is falling, so check sells / hr.
+    Discord alerts use the same idea: they fire when something hits 40% or more under usual.</footer>
   </section>
 </main>
 
@@ -418,13 +446,14 @@ const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 
 let RECIPES = null, recipesLoading = null;
 
 function showTab(tab, push = true) {
-  const TABS = ["farms", "crafting", "leveling", "flips"];
+  const TABS = ["farms", "crafting", "leveling", "flips", "deals"];
   if (!TABS.includes(tab)) tab = "farms";
   for (const t of TABS) $("tab-" + t).hidden = tab !== t;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   if (push && location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
   if (tab === "crafting" || tab === "leveling") loadRecipes();
   if (tab === "flips") loadFlips();
+  if (tab === "deals") loadDeals();
 }
 
 async function loadRecipes() {
@@ -690,7 +719,7 @@ function renderFlips() {
     const soldHr = salesReady ? p.sold_hr : null;
     if (sellingOnly && !(soldHr > 0)) continue;
     const hourly = soldHr != null ? profit * soldHr * MARKET_SHARE : null;
-    rows.push({ id, name, quality, buy, vendors, ah: p.p10, listed: p.qty || 0, profit, pct: buy > 0 ? profit / buy : Infinity, soldHr, hourly });
+    rows.push({ id, name, quality, buy, vendors, ah: p.p10, usual: p.usual, listed: p.qty || 0, profit, pct: buy > 0 ? profit / buy : Infinity, soldHr, hourly });
   }
   const key = sort === "each" ? "profit" : sort === "pct" ? "pct" : "hourly";
   rows.sort((a, b) => {
@@ -713,12 +742,70 @@ function renderFlips() {
         <div class="zone">${r.vendors ? "Seen on: " + esc(r.vendors) : "Vendor name not listed: click the item"}</div>
         ${thin ? `<div class="slow">Only ${r.listed} listed: price may be an overpriced auction</div>` : ""}</td>
       <td class="hide-sm num">${money(r.buy)}</td>
-      <td class="hide-sm num">${money(r.ah)}<div class="zone">${r.listed} listed</div></td>
+      <td class="hide-sm num">${money(r.ah)}<div class="zone">${r.listed} listed${r.usual ? ` · usually ${money(r.usual)}` : ""}</div></td>
       <td class="gold">${money(r.profit)}<div class="zone">${r.pct === Infinity ? "" : Math.round(r.pct * 100) + "%"}</div></td>
       <td class="hide-sm num">${r.soldHr != null ? r.soldHr.toFixed(1) : "—"}</td>
       <td class="gold">${r.hourly != null ? money(r.hourly) : "—"}</td>
     </tr>`;
   }).join("") || `<tr><td colspan="7" class="empty">No vendor items match those filters right now.</td></tr>`;
+}
+
+// ---------------- Deals tab ----------------
+const DFIELDS = ["dSearch", "dPct", "dMin", "dSort"];
+let dealsReady = false;
+
+async function loadDeals() {
+  if (!dealsReady) {
+    dealsReady = true;
+    try {
+      const s = JSON.parse(localStorage.getItem("fff-deals") || "{}");
+      DFIELDS.forEach(f => { if (s[f] !== undefined) $(f).value = s[f]; });
+    } catch (e) {}
+    DFIELDS.forEach(f => $(f).addEventListener("input", renderDeals));
+  }
+  await Promise.all([loadRecipes(), loadFlips()]);
+  renderDeals();
+}
+
+function itemNames() {
+  const names = {};
+  for (const f of FARMS || []) for (const it of f.items || []) if (it.id) names[it.id] = { name: it.name };
+  if (RECIPES) for (const [id, it] of Object.entries(RECIPES.items)) if (it.name) names[id] = { name: it.name, quality: it.quality };
+  if (VENDOR) for (const [id, name, quality] of VENDOR) names[id] = { name, quality };
+  return names;
+}
+
+function renderDeals() {
+  if (!PRICES) return;
+  try { localStorage.setItem("fff-deals", JSON.stringify(Object.fromEntries(DFIELDS.map(f => [f, $(f).value])))); } catch (e) {}
+  const q = $("dSearch").value.trim().toLowerCase();
+  const minPct = (Number($("dPct").value) || 0) / 100, minUsual = (Number($("dMin").value) || 0) * 10000, sort = $("dSort").value;
+  const names = itemNames();
+  let withUsual = 0;
+  const rows = [];
+  for (const [id, p] of Object.entries(PRICES.items)) {
+    const info = names[id];
+    if (!info || !p.usual) continue;
+    withUsual++;
+    if (!p.p10 || p.usual < minUsual) continue;
+    const under = 1 - p.p10 / p.usual;
+    if (under < minPct) continue;
+    if (q && !info.name.toLowerCase().includes(q)) continue;
+    rows.push({ id, ...info, now: p.p10, usual: p.usual, days: p.usual_days, listed: p.qty || 0, under, saving: p.usual - p.p10,
+      soldHr: p.hours >= MIN_SALES_HOURS ? p.sold_hr : null });
+  }
+  rows.sort((a, b) => sort === "gold" ? b.saving - a.saving : b.under - a.under);
+  $("dNote").textContent = withUsual
+    ? `${rows.length} items under their usual price right now (${withUsual} items have enough price history so far).`
+    : "Price history is still being collected. Items show up here after about 12 hours of prices.";
+  $("dRows").innerHTML = rows.slice(0, 200).map((r, i) => `<tr>
+      <td class="rank">${i + 1}</td>
+      <td><a class="farm" style="color:${QCOLOR[r.quality] || "inherit"};text-decoration:none" href="https://www.wowhead.com/forever/item=${r.id}" target="_blank" rel="noopener">${esc(r.name)}</a></td>
+      <td class="num">${money(r.now)}<div class="zone">${r.listed} listed</div></td>
+      <td class="num">${money(r.usual)}<div class="zone">${r.days} day${r.days === 1 ? "" : "s"} of data</div></td>
+      <td class="gold">${Math.round(r.under * 100)}%<div class="zone">${money(r.saving)} each</div></td>
+      <td class="hide-sm num">${r.soldHr != null ? r.soldHr.toFixed(1) : "—"}</td>
+    </tr>`).join("") || `<tr><td colspan="6" class="empty">${withUsual ? "Nothing matches those filters right now." : "Collecting price history…"}</td></tr>`;
 }
 
 load();
