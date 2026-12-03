@@ -315,8 +315,16 @@ def send_alerts(state, items, now_iso):
             vendor = json.load(f)["items"]
     except (OSError, ValueError, KeyError):
         vendor = []
+    try:
+        with open(os.path.join(ROOT, "data", "vendor_stock.json")) as f:
+            stock = json.load(f)["items"]
+    except (OSError, ValueError, KeyError):
+        stock = {}
     min_profit = cfg.get("flip_min_profit_gold", 5) * 10000
     for item_id, name, _q, buy, _v in vendor:
+        st = stock.get(str(item_id))
+        if st and not st.get("alliance", True):
+            continue   # only Horde vendors sell it
         e = items.get(str(item_id))
         if not e or not e.get("p10") or e.get("qty", 0) < cfg.get("flip_min_listed", 3):
             continue
@@ -324,8 +332,10 @@ def send_alerts(state, items, now_iso):
             continue
         profit = e["p10"] * (1 - AH_CUT) - buy
         if profit >= min_profit and fresh(f"flip:{item_id}"):
+            limit = f", vendor stocks {st['stock']} at a time" if st and st.get("stock", -1) > 0 else ""
+            dmf = ", Darkmoon Faire only" if st and st.get("dmf") else ""
             lines.append((1, f"flip:{item_id}", f"Vendor flip: **{name}** costs {gold(buy)} from a vendor and sells for about "
-                                                f"{gold(e['p10'])} (about {gold(profit)} profit each, ~{e['sold_hr']} sold/hr)"))
+                                                f"{gold(e['p10'])} (about {gold(profit)} profit each, ~{e['sold_hr']} sold/hr{limit}{dmf})"))
 
     # 3. Items selling well under their usual price
     ratio = cfg.get("deal_max_ratio", 0.6)
