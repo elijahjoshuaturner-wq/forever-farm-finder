@@ -1,0 +1,254 @@
+{
+  "about": "Curated non-farming gold methods for WoW Forever (US, Alliance). Earnings are what the linked sources report; services pay in tips, so treat them as rough.",
+  "methods": [
+    {
+      "id": "portals",
+      "name": "Sell Mage portals",
+      "type": "Service",
+      "classes": ["Mage"],
+      "min_level": 40,
+      "professions": [],
+      "earn": "Tips of about 1–2g per portal is the norm; generous players give 5g+. Less per hour than a good farm, but it's easy money while you wait.",
+      "how": [
+        "Portals to Stormwind and Ironforge come at level 40, Darnassus at 50. Each costs 1g 50s to learn and a Rune of Portals (20s) per cast.",
+        "The Legacy talent Reagent Economy removes the reagent cost.",
+        "Set up where people gather and want to leave: world-buff spots, Booty Bay, Dire Maul, the Darkmoon Faire.",
+        "Advertise only in the Trade or Services chat channel. Turn the party into a raid so more people can join, and trade quickly so people don't leave before tipping."
+      ],
+      "forever": "Forever has no summoning stones, so getting around is slower and travel help is worth more than in other Classic versions.",
+      "sources": [
+        {"title": "Warcraft Tavern: WoW Forever Mage portals", "url": "https://www.warcrafttavern.com/forever/guides/mage-portals/"},
+        {"title": "Bitts Guides: player services for gold (Classic prices)", "url": "https://bittsguides.com/player-services-for-gold/"}
+      ]
+    },
+    {
+      "id": "summons",
+      "name": "Sell Warlock summons",
+      "type": "Service",
+      "classes": ["Warlock"],
+      "min_level": 20,
+      "professions": [],
+      "earn": "About 5g per summon in Classic, collected when the customer arrives. One batch of 80 Soul Shards grossed about 400g, or 133–240g each after splitting with two helpers.",
+      "how": [
+        "Ritual of Summoning needs two other players in the group to click, so team up with friends and split the gold.",
+        "Farm Soul Shards before busy raid nights; Soul Pouches save bag space.",
+        "Sell summons to raid and dungeon entrances (Molten Core, Onyxia, Blackrock, Dire Maul) when groups are forming.",
+        "Pair with a Mage friend: summon people to a city where the Mage portals them on, and charge more for the combo."
+      ],
+      "forever": "Forever has no meeting/summoning stones at dungeons and raids, so players have to travel there. That makes summons more in demand than in Classic.",
+      "sources": [
+        {"title": "Warcraft Tavern: no summoning stones in WoW Forever", "url": "https://www.warcrafttavern.com/forever/news/no-group-finder-or-summoning-stones-in-wow-forever/"},
+        {"title": "Bitts Guides: player services for gold (Classic prices)", "url": "https://bittsguides.com/player-services-for-gold/"}
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "Tank or heal dungeons for a fee",
+      "type": "Service",
+      "classes": ["Warrior", "Paladin", "Druid", "Priest", "Shaman"],
+      "min_level": 55,
+      "professions": [],
+      "earn": "No fixed rate. A Classic example was 50g per run, or reserving the first valuable drop (like a Dark Rune in Scholomance) instead of gold. Expect about one run per hour.",
+      "how": [
+        "Tanks and healers are scarce at peak times that don't clash with raid nights, which is when you can charge.",
+        "Offer either a flat fee or 'I reserve item X'. Check that item's auction house price first (use the price check below).",
+        "You still keep your share of coin and vendor trash.",
+        "Advertise in the Trade or Services channel. Asking for gold up front can draw complaints, so state your terms clearly before inviting."
+      ],
+      "forever": "Leveling boosts mostly don't work: dungeon enemies give no XP to anyone if a party member is more than 12 levels above them. Sell gear and loot runs instead of XP runs.",
+      "sources": [
+        {"title": "Warcraft Tavern: dungeon kill XP rule (12 levels)", "url": "https://www.warcrafttavern.com/forever/news/dungeon-kill-experience-changed-again-in-wow-forever/"},
+        {"title": "Bitts Guides: player services for gold (Classic prices)", "url": "https://bittsguides.com/player-services-for-gold/"}
+      ]
+    },
+    {
+      "id": "reserve",
+      "name": "Sell loot runs with an item reserve",
+      "type": "Service",
+      "classes": [],
+      "min_level": 58,
+      "professions": [],
+      "earn": "Depends on the item. The buyer pays you to run the dungeon and gets first claim on one drop. Price it below what the item costs on the auction house, and remember it may take several runs to drop.",
+      "how": [
+        "Pick a dungeon you can clear quickly with friends (Stratholme, Scholomance, Blackrock Depths, Dire Maul).",
+        "Use the price check below to see what the reserved item sells for right now.",
+        "Agree the terms before the run: fee per run, or a fee only if it drops.",
+        "Forever allows 5 new dungeon instances per hour per character, so plan runs around that."
+      ],
+      "forever": "GDKP (gold-bid loot) raids are banned in the US and EU, but a fee for a dungeon run with an agreed reserve is a normal service for gold.",
+      "price_check": true,
+      "sources": [
+        {"title": "Icy Veins: GDKP not allowed in WoW Forever", "url": "https://www.icy-veins.com/wow-forever/news/blizzard-just-confirmed-gdkp-runs-wont-be-allowed-in-wow-forever/"},
+        {"title": "Blizzard: in-game advertising rules", "url": "https://us.support.blizzard.com/en/article/2646"}
+      ]
+    },
+    {
+      "id": "tribute-access",
+      "name": "Sell Dire Maul tribute access",
+      "type": "Service",
+      "classes": ["Hunter"],
+      "min_level": 60,
+      "professions": [],
+      "earn": "About 5g per customer in Classic, so roughly 25g per group of five. Best case about 125g/hr, but demand drops off after the first hour.",
+      "how": [
+        "Do the solo tribute run (see the Farms tab), but before opening the tribute, invite paying customers who want the Dire Maul buffs or loot.",
+        "Best before popular raid times when people collect world buffs.",
+        "Only five people fit in the instance at once, so rotate groups quickly.",
+        "Alliance players find Dire Maul out of the way, so expect fewer customers than Horde."
+      ],
+      "forever": "The solo tribute run itself makes about 55–90g/hr on Forever (see the Farms tab).",
+      "sources": [
+        {"title": "Conquest Capped: WoW Forever tribute run", "url": "https://conquestcapped.com/guides/wow-forever/hunter-tribute-run/"},
+        {"title": "Bitts Guides: player services for gold (Classic prices)", "url": "https://bittsguides.com/player-services-for-gold/"}
+      ]
+    },
+    {
+      "id": "enchant-tips",
+      "name": "Enchant gear for tips",
+      "type": "Service",
+      "classes": [],
+      "min_level": 1,
+      "professions": [{"name": "Enchanting", "skill": 1}],
+      "earn": "Customers bring the materials and tip you. Rare formulas pay the most at level 60.",
+      "how": [
+        "Advertise the enchants you know in the Trade channel, especially rare ones (weapon enchants like Crusader, big stat enchants).",
+        "Ask customers to bring materials; quote materials plus tip if you supply them.",
+        "Best around raid nights when people gear up."
+      ],
+      "forever": "",
+      "sources": [
+        {"title": "Conquest Capped: WoW Forever gold making", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/"}
+      ]
+    },
+    {
+      "id": "salvager",
+      "name": "Disenchant greens with the Arcane Salvager",
+      "type": "Profession",
+      "classes": [],
+      "min_level": 1,
+      "professions": [{"name": "Enchanting", "skill": 1}],
+      "earn": "Turns buying cheap greens into a profit; no gold-per-hour figure published yet.",
+      "how": [
+        "Craft the Arcane Salvager (from its Blueprint). Placed by a campfire, it gives nearby players extra materials for 15 minutes — at least one more from about a quarter of items.",
+        "Buy around 200 cheap greens, set up next to a mailbox, and disenchant them all while it's active.",
+        "Sell the dust, essences and shards on the auction house."
+      ],
+      "forever": "The Arcane Salvager is new in Forever.",
+      "sources": [
+        {"title": "Conquest Capped: WoW Forever gold making", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/"}
+      ]
+    },
+    {
+      "id": "camp-tent",
+      "name": "Sell Leatherworking Camp Tent rested XP",
+      "type": "Profession",
+      "classes": [],
+      "min_level": 35,
+      "professions": [{"name": "Leatherworking", "skill": 225}],
+      "earn": "No published price yet; players leveling will tip for a rested-XP top-up.",
+      "how": [
+        "Artisan Leatherworkers can craft the Camp Tent, which tops up rested XP for nearby players.",
+        "Set it up in busy leveling hubs and offer it for tips in Trade chat."
+      ],
+      "forever": "The Camp Tent is new in Forever.",
+      "sources": [
+        {"title": "Conquest Capped: WoW Forever gold making", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/"}
+      ]
+    },
+    {
+      "id": "well-fed",
+      "name": "Sell XP food to levelers",
+      "type": "Profession",
+      "classes": [],
+      "min_level": 1,
+      "professions": [{"name": "Cooking", "skill": 1}],
+      "earn": "Steady small sales for as long as people level.",
+      "how": [
+        "In Forever, Well Fed food gives 5% more experience from kills, so levelers want it.",
+        "Cook food for popular leveling ranges and sell it on the auction house (the Crafting tab shows which recipes profit)."
+      ],
+      "forever": "The 5% XP bonus from Well Fed is new in Forever.",
+      "sources": [
+        {"title": "Conquest Capped: WoW Forever gold making", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/"}
+      ]
+    },
+    {
+      "id": "quest-items",
+      "name": "Sell quest items to players behind you",
+      "type": "Market",
+      "classes": [],
+      "min_level": 1,
+      "professions": [],
+      "earn": "Small but easy: you loot them anyway while leveling.",
+      "how": [
+        "Players leveling behind you buy items their quests need, like turtle meat or condor meat.",
+        "Keep them instead of vendoring and list a few at a time on the auction house."
+      ],
+      "forever": "",
+      "sources": [
+        {"title": "Conquest Capped: WoW Forever gold making", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/"}
+      ]
+    },
+    {
+      "id": "crates",
+      "name": "Sell Waylaid Crates",
+      "type": "Market",
+      "classes": [],
+      "min_level": 10,
+      "professions": [],
+      "earn": "Empty crates drop from any mob from level 10 and aren't soulbound, so you can sell them. Live prices are below.",
+      "how": [
+        "Sell the empty crates you don't plan to fill on the auction house.",
+        "Or fill them and turn them in for Merchant's Favor if you want the recipes and rewards it buys.",
+        "Filled bundles can also be sold to players who want Favor."
+      ],
+      "forever": "Waylaid Crates and Merchant's Favor are new in Forever.",
+      "items": [
+        [248702, "Apprentice Fabrics"], [248703, "Apprentice Ingots"], [248704, "Apprentice Parts"], [248684, "Apprentice Textiles"],
+        [248682, "Apprentice Herbs"], [248683, "Apprentice Ore"], [248685, "Apprentice Curiosities"],
+        [248705, "Journeyman Fabrics"], [248707, "Journeyman Parts"], [248706, "Journeyman Ingots"], [248688, "Journeyman Textiles"],
+        [248686, "Journeyman Herbs"], [248687, "Journeyman Ore"], [248689, "Journeyman Curiosities"],
+        [248708, "Expert Fabrics"], [248710, "Expert Parts"], [248709, "Expert Ingots"], [248693, "Expert Textiles"],
+        [248690, "Earthly Expert Herbs"], [248691, "Flowering Expert Herbs"], [248692, "Expert Ore"], [248694, "Expert Curiosities"],
+        [248711, "Artisan Fabrics"], [248713, "Artisan Parts"], [248712, "Artisan Ingots"], [248698, "Artisan Textiles"],
+        [248695, "Earthly Artisan Herbs"], [248696, "Flowering Artisan Herbs"], [248697, "Artisan Ore"], [248699, "Artisan Curiosities"]
+      ],
+      "sources": [
+        {"title": "Conquest Capped: Merchant's Favor and Waylaid Crates", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-merchants-favor/"}
+      ]
+    },
+    {
+      "id": "weekly",
+      "name": "Do Pix Xizzix's weekly quest",
+      "type": "Weekly",
+      "classes": [],
+      "min_level": 60,
+      "professions": [],
+      "earn": "10–100g per week.",
+      "how": ["Pick it up from Pix Xizzix in Booty Bay once you're level 60, every week."],
+      "forever": "",
+      "sources": [
+        {"title": "Conquest Capped: WoW Forever gold making", "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/"}
+      ]
+    }
+  ],
+  "cooldowns": {
+    "about": "Forever cooldown lengths in hours, by recipe name.",
+    "hours": {
+      "Mooncloth": 95, "Transmute: Arcanite": 47, "Transmute: Legionite": 47,
+      "Transmute: Undeath to Water": 23, "Transmute: Earth to Water": 23, "Transmute: Life to Earth": 23, "Transmute: Fire to Earth": 23,
+      "Transmute: Air to Fire": 23, "Transmute: Water to Air": 23, "Transmute: Earth to Life": 23, "Transmute: Water to Undeath": 23,
+      "Transmute: Iron to Gold": 1, "Transmute: Mithril to Truesilver": 1, "Transmute: Elemental Fire": 0.1667
+    },
+    "sources": [
+      {"title": "Kami Labs: WoW Forever profession cooldowns", "url": "https://kami-labs.fr/en/wow-forever/temps-de-recharge-metiers-wow-forever/"}
+    ]
+  },
+  "not_allowed": [
+    {"name": "GDKP raids (bidding gold on loot)", "why": "Banned on WoW Forever in the US and EU.", "url": "https://www.icy-veins.com/wow-forever/news/blizzard-just-confirmed-gdkp-runs-wont-be-allowed-in-wow-forever/"},
+    {"name": "Gambling and deathrolls", "why": "Not allowed.", "url": "https://www.destructoid.com/what-gets-you-banned-in-wow-forever-and-how-to-appeal/"},
+    {"name": "Selling gold, items or services for real money", "why": "Against the rules everywhere; Blizzard says it will punish gold buyers hard in Forever.", "url": "https://us.support.blizzard.com/en/article/2646"},
+    {"name": "Advertising outside the Trade or Services channel, or from an alt that isn't taking part", "why": "Services for gold are allowed, but only advertised in Trade/Services by the character doing the work.", "url": "https://us.support.blizzard.com/en/article/2646"},
+    {"name": "XP boosting with a high-level carry", "why": "Not banned, but it doesn't work: enemies give no XP if anyone in the group is more than 12 levels above them.", "url": "https://www.warcrafttavern.com/forever/news/dungeon-kill-experience-changed-again-in-wow-forever/"}
+  ]
+}
