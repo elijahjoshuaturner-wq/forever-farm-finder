@@ -187,7 +187,7 @@
     after the 5% auction house cut, minus the vendor price. The listing deposit is refunded when an item sells, so it isn't counted.
     Sells / hr is estimated from listings that disappear between hourly snapshots. Est. gold / hr assumes you can take half of those sales.
     Big profits on items with only 1–2 listings are often an overpriced auction that never sells, so check sells / hr before buying a stack.
-    Some vendors are Horde-only, need reputation, or only restock a few at a time; the vendor name links to Wowhead so you can check.
+    "Seen on" can include monsters that also drop the item, not just vendors. Some vendors are Horde-only, need reputation, or only restock a few at a time; click the item to open it on Wowhead and check where to buy it.
     Vendor list from Wowhead's WoW Forever database.</footer>
   </section>
 </main>
@@ -710,7 +710,7 @@ function renderFlips() {
     return `<tr>
       <td class="rank">${i + 1}</td>
       <td><a class="farm" style="color:${QCOLOR[r.quality] || "inherit"};text-decoration:none" href="${wh(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a>
-        <div class="zone">${r.vendors ? "Sold by " + esc(r.vendors) : "Vendor not listed"}</div>
+        <div class="zone">${r.vendors ? "Seen on: " + esc(r.vendors) : "Vendor name not listed: click the item"}</div>
         ${thin ? `<div class="slow">Only ${r.listed} listed: price may be an overpriced auction</div>` : ""}</td>
       <td class="hide-sm num">${money(r.buy)}</td>
       <td class="hide-sm num">${money(r.ah)}<div class="zone">${r.listed} listed</div></td>
