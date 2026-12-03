@@ -1,0 +1,752 @@
+{
+ "about": "Boss order and route notes per dungeon. Original dungeons follow the Classic layout, which Forever kept; Forever changed loot (every boss drops a guaranteed blue) and some tuning. New Forever dungeons list bosses from Wowhead's Forever database; their order is filled in as guides publish it.",
+ "dungeons": {
+  "1581": {
+   "wings": [
+    {
+     "name": "The Deadmines",
+     "levels": "17-26",
+     "faction_note": "Entrance in Moonbrook, Westfall.",
+     "order": [
+      "Rhahk'Zor",
+      "Miner Johnson",
+      "Sneed's Shredder",
+      "Sneed",
+      "Gilnid",
+      "Mr. Smite",
+      "Captain Greenskin",
+      "Edwin VanCleef",
+      "Cookie"
+     ],
+     "notes": [
+      "Clear the goblin and Defias packs in order; the Defias Evokers and Wizards are the casters to kill or control first.",
+      "Mr. Smite stuns the group briefly at 66% and 33% health while he swaps weapons; use the break to heal.",
+      "Edwin VanCleef calls Defias helpers at low health, so save cooldowns for the end."
+     ]
+    }
+   ]
+  },
+  "2437": {
+   "wings": [
+    {
+     "name": "Ragefire Chasm",
+     "levels": "13-18",
+     "faction_note": "Inside Orgrimmar, so Alliance players can't easily reach it.",
+     "order": [
+      "Oggleflint",
+      "Taragaman the Hungerer",
+      "Jergosh the Invoker",
+      "Bazzalan"
+     ],
+     "notes": [
+      "Short dungeon: clear the troggs, then the Searing Blade cultists, whose casters you should interrupt."
+     ]
+    }
+   ]
+  },
+  "718": {
+   "wings": [
+    {
+     "name": "Wailing Caverns",
+     "levels": "17-24",
+     "faction_note": "In the northern Barrens.",
+     "order": [
+      "Lady Anacondra",
+      "Lord Cobrahn",
+      "Kresh",
+      "Lord Pythas",
+      "Skum",
+      "Lord Serpentis",
+      "Verdan the Everliving",
+      "Mutanus the Devourer"
+     ],
+     "notes": [
+      "The four Fanglords (Anacondra, Cobrahn, Pythas, Serpentis) cast Sleep and heal themselves: interrupt Healing Touch and wake sleeping players.",
+      "Kill all four Fanglords, then escort the Disciple of Naralex at the entrance to summon Mutanus."
+     ]
+    }
+   ]
+  },
+  "209": {
+   "wings": [
+    {
+     "name": "Shadowfang Keep",
+     "levels": "22-30",
+     "faction_note": "Silverpine Forest.",
+     "order": [
+      "Rethilgore",
+      "Razorclaw the Butcher",
+      "Baron Silverlaine",
+      "Commander Springvale",
+      "Odo the Blindwatcher",
+      "Fenrus the Devourer",
+      "Wolf Master Nandos",
+      "Archmage Arugal"
+     ],
+     "notes": [
+      "Worgen packs hit hard; pull one group at a time.",
+      "Archmage Arugal teleports around the room and casts Void Bolt: interrupt it, and stay spread out."
+     ]
+    }
+   ]
+  },
+  "719": {
+   "wings": [
+    {
+     "name": "Blackfathom Deeps",
+     "levels": "22-31",
+     "faction_note": "Ashenvale coast.",
+     "order": [
+      "Ghamoo-ra",
+      "Lady Sarevess",
+      "Gelihast",
+      "Lorgus Jett",
+      "Baron Aquanis",
+      "Twilight Lord Kelris",
+      "Old Serra'kis",
+      "Aku'mai"
+     ],
+     "notes": [
+      "Light the four Fires of Aku'mai after Kelris to open the last room; each one spawns waves of adds, so light them one at a time.",
+      "Lots of swimming: a water breathing potion or Warlock's Unending Breath helps."
+     ]
+    }
+   ]
+  },
+  "717": {
+   "wings": [
+    {
+     "name": "The Stockade",
+     "levels": "22-30",
+     "faction_note": "In Stormwind City.",
+     "order": [
+      "Targorr the Dread",
+      "Kam Deepfury",
+      "Hamhock",
+      "Bazil Thredd",
+      "Dextren Ward",
+      "Bruegal Ironknuckle"
+     ],
+     "notes": [
+      "Short corridor dungeon: clear each cell block in turn. Bruegal Ironknuckle is a rare and doesn't always spawn."
+     ]
+    }
+   ]
+  },
+  "721": {
+   "wings": [
+    {
+     "name": "Gnomeregan",
+     "levels": "26-33",
+     "faction_note": "Dun Morogh; back entrance by the train.",
+     "order": [
+      "Grubbis",
+      "Viscous Fallout",
+      "Electrocutioner 6000",
+      "Crowd Pummeler 9-60",
+      "Dark Iron Ambassador",
+      "Mekgineer Thermaplugg"
+     ],
+     "notes": [
+      "Lots of mechanical enemies that can't be crowd-controlled except with a Hunter's Freezing Trap.",
+      "During Mekgineer Thermaplugg, bombs come out of the wall vents: press the button above each vent to stop them."
+     ]
+    }
+   ]
+  },
+  "491": {
+   "wings": [
+    {
+     "name": "Razorfen Kraul",
+     "levels": "30-40",
+     "faction_note": "Southern Barrens.",
+     "order": [
+      "Roogug",
+      "Aggem Thorncurse",
+      "Death Speaker Jargba",
+      "Overlord Ramtusk",
+      "Agathelos the Raging",
+      "Charlga Razorflank"
+     ],
+     "notes": [
+      "Quilboar casters (Geomancers, Death's Head Acolytes) are the priority kills and interrupts.",
+      "Charlga Razorflank heals herself and her guards: interrupt her heals."
+     ]
+    }
+   ]
+  },
+  "796": {
+   "wings": [
+    {
+     "name": "Graveyard",
+     "levels": "28-35",
+     "order": [
+      "Interrogator Vishas",
+      "Bloodmage Thalnos",
+      "Azshir the Sleepless",
+      "Ironspine",
+      "Fallen Champion"
+     ],
+     "notes": [
+      "Azshir, Ironspine and the Fallen Champion are rares that don't always spawn."
+     ]
+    },
+    {
+     "name": "Library",
+     "levels": "30-38",
+     "order": [
+      "Houndmaster Loksey",
+      "Arcanist Doan"
+     ],
+     "notes": [
+      "Arcanist Doan casts a shield, then a big Arcane Explosion: run away from him when he shields, and dispel Polymorph on players."
+     ]
+    },
+    {
+     "name": "Armory",
+     "levels": "32-40",
+     "order": [
+      "Herod"
+     ],
+     "notes": [
+      "Herod whirlwinds: melee should step out while he spins. When he dies, a wave of trainees floods in, so stay grouped for AoE."
+     ]
+    },
+    {
+     "name": "Cathedral",
+     "levels": "35-42",
+     "order": [
+      "High Inquisitor Fairbanks",
+      "Scarlet Commander Mograine",
+      "High Inquisitor Whitemane"
+     ],
+     "notes": [
+      "Mograine first, then Whitemane comes in, sleeps the group and resurrects him: interrupt her heals and kill both together."
+     ]
+    }
+   ]
+  },
+  "722": {
+   "wings": [
+    {
+     "name": "Razorfen Downs",
+     "levels": "37-46",
+     "faction_note": "Southern Barrens near Thousand Needles.",
+     "order": [
+      "Tuten'kash",
+      "Mordresh Fire Eye",
+      "Glutton",
+      "Amnennar the Coldbringer"
+     ],
+     "notes": [
+      "Ring the gong to start the Tuten'kash event: waves of scarabs and spiders, then the boss.",
+      "Lots of undead: Priests can Shackle and Paladins can Turn Undead."
+     ]
+    }
+   ]
+  },
+  "1337": {
+   "wings": [
+    {
+     "name": "Uldaman",
+     "levels": "41-51",
+     "faction_note": "Badlands; back entrance after the first part.",
+     "order": [
+      "Revelosh",
+      "Ironaya",
+      "Obsidian Sentinel",
+      "Ancient Stone Keeper",
+      "Galgann Firehammer",
+      "Grimlok",
+      "Archaedas"
+     ],
+     "notes": [
+      "Ironaya knocks players back: tank her against a wall.",
+      "Archaedas wakes stone guardians during the fight; tanks pick up the adds while DPS stays on the boss."
+     ]
+    }
+   ]
+  },
+  "2100": {
+   "wings": [
+    {
+     "name": "Orange (Wicked Grotto)",
+     "levels": "40-49",
+     "order": [
+      "Noxxion",
+      "Razorlash"
+     ],
+     "notes": []
+    },
+    {
+     "name": "Purple (Foulspore Cavern)",
+     "levels": "40-49",
+     "order": [
+      "Lord Vyletongue"
+     ],
+     "notes": []
+    },
+    {
+     "name": "Inner Maraudon",
+     "levels": "45-52",
+     "order": [
+      "Tinkerer Gizlock",
+      "Celebras the Cursed",
+      "Landslide",
+      "Rotgrip",
+      "Princess Theradras"
+     ],
+     "notes": [
+      "Use the Scepter of Celebras to port straight into Inner Maraudon on repeat runs.",
+      "Princess Theradras knocks back and summons adds: tank her near a wall."
+     ]
+    }
+   ]
+  },
+  "2557": {
+   "wings": [
+    {
+     "name": "Dire Maul East",
+     "levels": "55-60",
+     "order": [
+      "Pusillin",
+      "Zevrim Thornhoof",
+      "Hydrospawn",
+      "Lethtendris",
+      "Alzzin the Wildshaper"
+     ],
+     "notes": [
+      "Chase Pusillin through the wing to get the Crescent Key.",
+      "Lethtendris summons an imp (Pimgib) and casts shadow spells: interrupt her."
+     ]
+    },
+    {
+     "name": "Dire Maul West",
+     "levels": "57-60",
+     "order": [
+      "Tendris Warpwood",
+      "Illyanna Ravenoak",
+      "Magister Kalendris",
+      "Immol'thar",
+      "Prince Tortheldrin"
+     ],
+     "notes": [
+      "Destroy the five pylons (each guarded by elementals) to lower Immol'thar's force field.",
+      "Immol'thar summons Eyes and does an Infected Bite: tanks swap if the stacks get high."
+     ]
+    },
+    {
+     "name": "Dire Maul North",
+     "levels": "58-60",
+     "order": [
+      "Guard Mol'dar",
+      "Stomper Kreeg",
+      "Guard Fengus",
+      "Guard Slip'kik",
+      "Captain Kromcrush",
+      "Cho'Rush the Observer",
+      "King Gordok"
+     ],
+     "notes": [
+      "Leave the guards alive and kill only King Gordok for the tribute run: more guards alive means a bigger tribute chest.",
+      "Cho'Rush and King Gordok are fought together."
+     ]
+    }
+   ]
+  },
+  "1176": {
+   "wings": [
+    {
+     "name": "Zul'Farrak",
+     "levels": "44-54",
+     "faction_note": "Tanaris.",
+     "order": [
+      "Antu'sul",
+      "Theka the Martyr",
+      "Witch Doctor Zum'rah",
+      "Nekrum Gutchewer",
+      "Shadowpriest Sezz'ziz",
+      "Gahz'rilla",
+      "Chief Ukorz Sandscalp",
+      "Hydromancer Velratha"
+     ],
+     "notes": [
+      "The pyramid stairs event (free the prisoners) brings waves of trolls, then Nekrum and Sezz'ziz: hold the top of the stairs.",
+      "Gahz'rilla needs the Mallet of Zul'Farrak to summon at the gong pool."
+     ]
+    }
+   ]
+  },
+  "2017": {
+   "wings": [
+    {
+     "name": "Stratholme Live (main gate)",
+     "levels": "58-60",
+     "order": [
+      "Magistrate Barthilas",
+      "The Unforgiven",
+      "Timmy the Cruel",
+      "Malor the Zealous",
+      "Cannon Master Willey",
+      "Archivist Galford",
+      "Balnazzar"
+     ],
+     "notes": [
+      "Balnazzar starts as Grand Crusader Dathrohan and transforms; he mind controls a player, so CC or dispel them."
+     ]
+    },
+    {
+     "name": "Stratholme Undead (service gate)",
+     "levels": "58-60",
+     "order": [
+      "Nerub'enkan",
+      "Baroness Anastari",
+      "Maleki the Pallid",
+      "Ramstein the Gorger",
+      "Baron Rivendare"
+     ],
+     "notes": [
+      "Kill the three ziggurat bosses (Anastari, Nerub'enkan, Maleki) to open the slaughterhouse.",
+      "Baroness Anastari possesses a player: kill her fast or dispel.",
+      "Ramstein knocks back hard: tank him with your back to a wall."
+     ]
+    }
+   ]
+  },
+  "1477": {
+   "wings": [
+    {
+     "name": "Sunken Temple (Temple of Atal'Hakkar)",
+     "levels": "50-56",
+     "faction_note": "Swamp of Sorrows.",
+     "order": [
+      "Atal'alarion",
+      "Dreamscythe",
+      "Weaver",
+      "Avatar of Hakkar",
+      "Jammal'an the Prophet",
+      "Ogom the Wretched",
+      "Morphaz",
+      "Hazzas",
+      "Shade of Eranikus"
+     ],
+     "notes": [
+      "Kill the six troll minibosses on the balconies to open Jammal'an's room.",
+      "Jammal'an hexes players into frogs and makes them attack the group: dispel or keep them away from the healer."
+     ]
+    }
+   ]
+  },
+  "1584": {
+   "wings": [
+    {
+     "name": "Blackrock Depths",
+     "levels": "52-60",
+     "faction_note": "Blackrock Mountain; long dungeon, often split into several runs.",
+     "order": [
+      "Lord Roccor",
+      "High Interrogator Gerstahn",
+      "Houndmaster Grebmar",
+      "Ring of Law",
+      "Pyromancer Loregrain",
+      "Lord Incendius",
+      "Warder Stilgiss",
+      "Fineous Darkvire",
+      "Bael'Gar",
+      "General Angerforge",
+      "Golem Lord Argelmach",
+      "Hurley Blackbreath",
+      "Phalanx",
+      "Plugger Spazzring",
+      "Ribbly Screwspigot",
+      "Ambassador Flamelash",
+      "Magmus",
+      "Emperor Dagran Thaurissan"
+     ],
+     "notes": [
+      "General Angerforge calls a wave of adds at 30% health; save cooldowns or AoE for them.",
+      "Emperor Dagran Thaurissan: Princess Moira heals him, so CC or interrupt her (or kill her if you don't need her quest)."
+     ]
+    }
+   ]
+  },
+  "2057": {
+   "wings": [
+    {
+     "name": "Scholomance",
+     "levels": "58-60",
+     "faction_note": "Western Plaguelands; Skeleton Key required.",
+     "order": [
+      "Kirtonos the Herald",
+      "Jandice Barov",
+      "Rattlegore",
+      "Marduk Blackpool",
+      "Vectus",
+      "Ras Frostwhisper",
+      "Instructor Malicia",
+      "Doctor Theolen Krastinov",
+      "Lorekeeper Polkelt",
+      "The Ravenian",
+      "Lord Alexei Barov",
+      "Lady Illucia Barov",
+      "Darkmaster Gandling"
+     ],
+     "notes": [
+      "Kirtonos is summoned with the Blood of Innocents; he disarms and silences, so dispel and swap weapons back.",
+      "Jandice Barov splits into many images: AoE them down and keep attacking the real one.",
+      "Kill the six bosses in the side rooms to summon Darkmaster Gandling, who teleports players into locked rooms."
+     ]
+    }
+   ]
+  },
+  "1583": {
+   "wings": [
+    {
+     "name": "Lower Blackrock Spire",
+     "levels": "55-60",
+     "order": [
+      "Highlord Omokk",
+      "Shadow Hunter Vosh'gajin",
+      "War Master Voone",
+      "Mother Smolderweb",
+      "Urok Doomhowl",
+      "Quartermaster Zigris",
+      "Halycon",
+      "Gizrul the Slavener",
+      "Overlord Wyrmthalak"
+     ],
+     "notes": [
+      "Ogre and orc packs with casters: CC the shamans and mages first.",
+      "Overlord Wyrmthalak calls two adds at low health."
+     ]
+    },
+    {
+     "name": "Upper Blackrock Spire",
+     "levels": "58-60",
+     "order": [
+      "Pyroguard Emberseer",
+      "Solakar Flamewreath",
+      "Jed Runewatcher",
+      "Goraluk Anvilcrack",
+      "Warchief Rend Blackhand",
+      "Gyth",
+      "The Beast",
+      "General Drakkisath"
+     ],
+     "notes": [
+      "Pyroguard Emberseer: kill the Blackhand Incarcerators to free him.",
+      "Rend Blackhand comes after the arena waves; Gyth breathes poison and fire.",
+      "General Drakkisath has two Chromatic Elite Guards: off-tank or CC them."
+     ]
+    }
+   ]
+  },
+  "16919": {
+   "wings": [
+    {
+     "name": "The Hall of Thanes",
+     "levels": "13-18",
+     "faction_note": "New in Forever: beneath Ironforge.",
+     "order": [],
+     "notes": [
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Faldrim Anvilmar",
+      "Infurnus",
+      "Plunder",
+      "Durgen Dirgehammer"
+     ]
+    }
+   ]
+  },
+  "16611": {
+   "wings": [
+    {
+     "name": "Ruins of Lordaeron",
+     "levels": "15-20",
+     "faction_note": "New in Forever: above the Undercity.",
+     "order": [],
+     "notes": [
+      "Boss list from Wowhead/guides; fight order not confirmed yet.",
+      "Alliance has to travel through Horde territory in Tirisfal Glades to reach it."
+     ],
+     "bosses_listed": [
+      "Witherfang",
+      "The Abandoned",
+      "The Butcher",
+      "Lordaeron Captain",
+      "Viktor the Vile",
+      "Bjork",
+      "Rath'mael"
+     ]
+    }
+   ]
+  },
+  "16732": {
+   "wings": [
+    {
+     "name": "Excavation Site: Wetlands",
+     "levels": "24-29",
+     "faction_note": "New in Forever: Wetlands, above Whelgar's Excavation near Thelgen Rock.",
+     "order": [],
+     "notes": [
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Saltspine",
+      "Shadetooth",
+      "Highland Horror",
+      "Relic Guardian"
+     ]
+    }
+   ]
+  },
+  "16544": {
+   "wings": [
+    {
+     "name": "City of Dalaran",
+     "levels": "28-33",
+     "faction_note": "New in Forever: Alterac Mountains. Needs an attunement quest chain.",
+     "order": [],
+     "notes": [
+      "Alliance attunement starts with \"An Alarming Request\" from Emissary Jacques in Southshore.",
+      "You go in through the sewers, then pick which routes and encounters to do.",
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Arcane Anomaly",
+      "Fel Ancient",
+      "Mana Devourer",
+      "Mana Elemental",
+      "Unstable Sentinel",
+      "Lyn the Ignored",
+      "Atrexis the Grave Knight",
+      "Mana Wraith",
+      "Shade of the Archmage"
+     ]
+    }
+   ]
+  },
+  "16842": {
+   "wings": [
+    {
+     "name": "Krol'dok Stronghold",
+     "levels": "40-45",
+     "faction_note": "New in Forever: in the Riverglades.",
+     "order": [],
+     "notes": [
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Slavecrusher Grox",
+      "Twilight Commander Zarmok",
+      "Handler Ashka",
+      "Nar'gurk",
+      "Overseer Mugg"
+     ]
+    }
+   ]
+  },
+  "16550": {
+   "wings": [
+    {
+     "name": "The Drowned City",
+     "levels": "35-40",
+     "faction_note": "New in Forever: underwater off the Stranglethorn coast, west of Grom'gol.",
+     "order": [],
+     "notes": [
+      "The November 9 hotfix made the Deathless encounter easier (less health, weaker Fireball and Charge, fewer Shield Slams).",
+      "Bring a water breathing option for the dive to the entrance.",
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Zul'Alai",
+      "Var'Taka",
+      "Captain Dreadrise",
+      "Deathless Guardians",
+      "Primeval Elemental",
+      "Min'loth the Serpent"
+     ]
+    }
+   ]
+  },
+  "16620": {
+   "wings": [
+    {
+     "name": "Alcaz Prison",
+     "levels": "48-53",
+     "faction_note": "New in Forever: Alcaz Island, northeast of Dustwallow Marsh.",
+     "order": [],
+     "notes": [
+      "Since the November 9 hotfix, Zarla Ober also drops loot, so don't skip her.",
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Overseer Wrex",
+      "Tidemistress Ca'zass",
+      "Katerina the Cleaner",
+      "The Questioner",
+      "Blazeroar",
+      "Zarla Ober"
+     ]
+    }
+   ]
+  },
+  "16554": {
+   "wings": [
+    {
+     "name": "Blackmaw Hold",
+     "levels": "55-60",
+     "faction_note": "New in Forever: behind a long-sealed gate in Azshara.",
+     "order": [],
+     "notes": [
+      "Large dungeon with several routes; you don't have to kill every boss in one run.",
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Withermaw",
+      "Impaan the Imprisoner",
+      "Elder Shaman Bloodmane",
+      "Bonesnout the Unbroken",
+      "Varrox Bleakhoof",
+      "Blackmaw Behemoth",
+      "Unbound Spirit"
+     ]
+    }
+   ]
+  },
+  "16667": {
+   "wings": [
+    {
+     "name": "The Shaper's Terrace",
+     "levels": "58-60",
+     "faction_note": "New in Forever: northern hills of Un'Goro Crater.",
+     "order": [],
+     "notes": [
+      "Gather power crystals in Un'Goro before going in; you use them at consoles inside.",
+      "Cinder only appears after you use the Archival Panel.",
+      "Vitrix, Snowtalon and Cinder drop higher-level skinning materials since the November 9 hotfix, so bring a skinner.",
+      "Boss list from Wowhead/guides; fight order not confirmed yet."
+     ],
+     "bosses_listed": [
+      "Titanosaur",
+      "Ravasaur Hunters",
+      "Thunderhoof",
+      "Venomridge",
+      "Direhorn Matriarch",
+      "Cinder",
+      "King Op",
+      "Snowtalon",
+      "Bolt",
+      "Vitrix",
+      "Nanaya"
+     ]
+    }
+   ]
+  }
+ },
+ "general_notes": [
+  "Since the November 9 hotfix, enemies in every Forever dungeon give 50% more experience."
+ ]
+}
