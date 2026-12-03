@@ -82,7 +82,7 @@ def summarize(listings):
 
 
 def tracked_item_ids():
-    """Items whose sell speed we track: farm loot, plus every crafted item and crafting material."""
+    """Items whose sell speed we track: farm loot, crafted items and materials, and vendor-sold items."""
     ids = set()
     try:
         with open(FARMS_FILE) as f:
@@ -93,6 +93,11 @@ def tracked_item_ids():
     try:
         with open(RECIPES_FILE) as f:
             ids |= set(json.load(f)["items"].keys())
+    except (OSError, ValueError, KeyError):
+        pass
+    try:
+        with open(os.path.join(ROOT, "data", "vendor_items.json")) as f:
+            ids |= {str(row[0]) for row in json.load(f)["items"]}
     except (OSError, ValueError, KeyError):
         pass
     return ids
