@@ -109,6 +109,11 @@ def tracked_item_ids():
             ids |= {str(row[0]) for row in json.load(f)["items"]}
     except (OSError, ValueError, KeyError):
         pass
+    try:   # items priced on the More ways tab, like Waylaid Crates
+        with open(os.path.join(ROOT, "data", "methods.json")) as f:
+            ids |= {str(i[0]) for m in json.load(f)["methods"] for i in m.get("items", [])}
+    except (OSError, ValueError, KeyError):
+        pass
     return ids
 
 
