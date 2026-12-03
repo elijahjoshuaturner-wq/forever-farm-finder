@@ -604,7 +604,7 @@
   },
   {
    "name": "Fungal Vale",
-   "approved": false,
+   "approved": true,
    "zone": "Eastern Plaguelands",
    "level_min": 60,
    "level_max": 60,
@@ -613,16 +613,16 @@
    "professions": [],
    "faction": "Both",
    "per_hour": 100,
-   "reported_low": 28,
-   "reported_high": 28,
+   "reported_low": 40,
+   "reported_high": 40,
    "confidence": "Low",
-   "sources": "MMO Trading Hub",
-   "notes": "Specific mobs and items not named by source.",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "Specific mobs and items not named by source. About 40g/hr; 70-100g/hr with Mining.",
    "items": []
   },
   {
    "name": "Water elementals",
-   "approved": false,
+   "approved": true,
    "zone": "Eastern Plaguelands",
    "level_min": 60,
    "level_max": 60,
@@ -634,8 +634,8 @@
    "reported_low": 25,
    "reported_high": 60,
    "confidence": "Low",
-   "sources": "Conquest Capped",
-   "notes": "No item breakdown from source.",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "Spots: Infectis Scar (51, 50), Pestilent Scar (71, 34), Lake Mereldar (62, 80). Essence of Water.",
    "items": []
   },
   {
@@ -674,21 +674,67 @@
   },
   {
    "name": "Scorpok Stingers",
-   "approved": false,
+   "approved": true,
    "zone": "Blasted Lands",
-   "level_min": 60,
-   "level_max": 60,
+   "level_min": 50,
+   "level_max": 51,
    "type": "Mob",
    "classes": [],
    "professions": [],
    "faction": "Both",
-   "per_hour": null,
+   "per_hour": 100,
    "reported_low": 43,
    "reported_high": 65,
    "confidence": "Low",
    "sources": "Conquest Capped",
-   "notes": "No item breakdown from source.",
-   "items": []
+   "notes": "Pays even without Skinning; Skinning adds Scorpid Scales.",
+   "items": [
+    {
+     "name": "Mystery Meat",
+     "id": 12037,
+     "drop": 0.467
+    },
+    {
+     "name": "Thick Leather",
+     "id": 4304,
+     "drop": 0.462,
+     "skin": 260
+    },
+    {
+     "name": "Scorpok Pincer",
+     "id": 8393,
+     "drop": 0.407
+    },
+    {
+     "name": "Scorpid Scale",
+     "id": 8154,
+     "drop": 0.398,
+     "skin": 260
+    },
+    {
+     "name": "Rugged Leather",
+     "id": 8170,
+     "drop": 0.099,
+     "skin": 260
+    },
+    {
+     "name": "Glowing Scorpid Blood",
+     "id": 19933,
+     "drop": 0.093
+    },
+    {
+     "name": "Thick Hide",
+     "id": 8169,
+     "drop": 0.028,
+     "skin": 260
+    },
+    {
+     "name": "Huge Venom Sac",
+     "id": 19441,
+     "drop": 0.011
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (4,975 recorded kills)"
   },
   {
    "name": "Redstone Crystalhide / Basilisk",
@@ -717,7 +763,7 @@
   },
   {
    "name": "Felguard Sentry",
-   "approved": false,
+   "approved": true,
    "zone": "Blasted Lands",
    "level_min": 54,
    "level_max": 55,
@@ -725,24 +771,45 @@
    "classes": [],
    "professions": [],
    "faction": "Both",
-   "per_hour": null,
-   "reported_low": null,
-   "reported_high": null,
+   "per_hour": 60,
+   "reported_low": 20,
+   "reported_high": 33,
    "confidence": "Low",
-   "sources": "Destructoid",
-   "notes": "",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "Not elite; the easiest Felcloth and Runecloth spot. Drop rates are from only 229 recorded kills.",
    "items": [
-    {
-     "name": "Felcloth",
-     "id": 14256,
-     "drop": null
-    },
     {
      "name": "Runecloth",
      "id": 14047,
-     "drop": null
+     "drop": 0.24
+    },
+    {
+     "name": "Demonic Rune",
+     "id": 12662,
+     "drop": 0.183
+    },
+    {
+     "name": "Felcloth",
+     "id": 14256,
+     "drop": 0.074
+    },
+    {
+     "name": "Dried King Bolete",
+     "id": 8948,
+     "drop": 0.052
+    },
+    {
+     "name": "Major Healing Potion",
+     "id": 13446,
+     "drop": 0.017
+    },
+    {
+     "name": "Superior Mana Potion",
+     "id": 13443,
+     "drop": 0.013
     }
-   ]
+   ],
+   "drop_source": "Wowhead WoW Forever database (229 recorded kills)"
   },
   {
    "name": "Blackrock Warlock",
@@ -1981,6 +2048,653 @@
    "items": [],
    "minutes_per_run": 10,
    "runs_per_hour": 5
+  },
+  {
+   "name": "Steeljaw Snappers (coast)",
+   "approved": true,
+   "zone": "Tanaris",
+   "level_min": 42,
+   "level_max": 45,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 100,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms, levels 30-45)",
+   "notes": "Turtles along the Tanaris coast. Turtle Meat and clams sell steadily; Speckled Shell Fragments vendor.",
+   "items": [
+    {
+     "name": "Turtle Meat",
+     "id": 3712,
+     "drop": 0.391
+    },
+    {
+     "name": "Big-mouth Clam",
+     "id": 7973,
+     "drop": 0.346
+    },
+    {
+     "name": "Raw Spotted Yellowtail",
+     "id": 4603,
+     "drop": 0.112
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (12,452 recorded kills)"
+  },
+  {
+   "name": "Mudrock turtles (coast)",
+   "approved": true,
+   "zone": "Dustwallow Marsh",
+   "level_min": 39,
+   "level_max": 43,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 100,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms, levels 30-45)",
+   "notes": "Mudrock Borers and Burrowers along the Dustwallow coast.",
+   "items": [
+    {
+     "name": "Turtle Meat",
+     "id": 3712,
+     "drop": 0.398
+    },
+    {
+     "name": "Forked Mudrock Tongue",
+     "id": 5883,
+     "drop": 0.256
+    },
+    {
+     "name": "Big-mouth Clam",
+     "id": 7973,
+     "drop": 0.154
+    },
+    {
+     "name": "Raw Rockscale Cod",
+     "id": 6362,
+     "drop": 0.057
+    },
+    {
+     "name": "Raw Spotted Yellowtail",
+     "id": 4603,
+     "drop": 0.037
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (1,002 recorded kills)"
+  },
+  {
+   "name": "Longtooth Howlers",
+   "approved": true,
+   "zone": "Feralas",
+   "level_min": 40,
+   "level_max": 44,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 100,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms, levels 30-45)",
+   "notes": "Wolf meat is the main value; Wicked Claw is a bonus.",
+   "items": [
+    {
+     "name": "Red Wolf Meat",
+     "id": 12203,
+     "drop": 0.511
+    },
+    {
+     "name": "Tender Wolf Meat",
+     "id": 12208,
+     "drop": 0.448
+    },
+    {
+     "name": "Wicked Claw",
+     "id": 8146,
+     "drop": 0.039
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (1,100 recorded kills)"
+  },
+  {
+   "name": "Gordunni ogres",
+   "approved": true,
+   "zone": "Feralas",
+   "level_min": 40,
+   "level_max": 44,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 100,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms, levels 30-45)",
+   "notes": "Densest Mageweave source for this level range, plus some Silk.",
+   "items": [
+    {
+     "name": "Mageweave Cloth",
+     "id": 4338,
+     "drop": 0.254
+    },
+    {
+     "name": "Silk Cloth",
+     "id": 4306,
+     "drop": 0.102
+    },
+    {
+     "name": "Cured Ham Steak",
+     "id": 4599,
+     "drop": 0.053
+    },
+    {
+     "name": "Moonberry Juice",
+     "id": 1645,
+     "drop": 0.025
+    },
+    {
+     "name": "Superior Healing Potion",
+     "id": 3928,
+     "drop": 0.015
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (12,792 recorded kills)"
+  },
+  {
+   "name": "Dunemaul Enforcers",
+   "approved": true,
+   "zone": "Tanaris",
+   "level_min": 46,
+   "level_max": 47,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 100,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms, levels 30-45)",
+   "notes": "Mageweave Cloth that sells quickly.",
+   "items": [
+    {
+     "name": "Mageweave Cloth",
+     "id": 4338,
+     "drop": 0.349
+    },
+    {
+     "name": "Cured Ham Steak",
+     "id": 4599,
+     "drop": 0.049
+    },
+    {
+     "name": "Brilliantly Polished Bangle",
+     "id": 278186,
+     "drop": 0.036
+    },
+    {
+     "name": "Moonberry Juice",
+     "id": 1645,
+     "drop": 0.024
+    },
+    {
+     "name": "Superior Healing Potion",
+     "id": 3928,
+     "drop": 0.016
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (14,481 recorded kills)"
+  },
+  {
+   "name": "Sparkleshell Snappers",
+   "approved": true,
+   "zone": "Thousand Needles",
+   "level_min": 34,
+   "level_max": 35,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 100,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms, levels 30-45)",
+   "notes": "Turtle farm for levels 34-35: Turtle Meat and Hardened Tortoise Shells.",
+   "items": [
+    {
+     "name": "Hardened Tortoise Shell",
+     "id": 5795,
+     "drop": 0.363
+    },
+    {
+     "name": "Turtle Meat",
+     "id": 3712,
+     "drop": 0.336
+    },
+    {
+     "name": "Raw Rockscale Cod",
+     "id": 6362,
+     "drop": 0.126
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (22,782 recorded kills)"
+  },
+  {
+   "name": "Forest Moss Creepers",
+   "approved": true,
+   "zone": "Hillsbrad Foothills",
+   "level_min": 20,
+   "level_max": 21,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 120,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "sources": "Icy Veins (WoW Forever farms under level 30)",
+   "notes": "Around 53.6, 66.4 and 50.2, 75.0. Easy kills; Spider Palps vendor for 3s+; Spider's Silk sells on the auction house.",
+   "items": [
+    {
+     "name": "Crisp Spider Meat",
+     "id": 1081,
+     "drop": 0.453
+    },
+    {
+     "name": "Gooey Spider Leg",
+     "id": 2251,
+     "drop": 0.395
+    },
+    {
+     "name": "Creeper Ichor",
+     "id": 3477,
+     "drop": 0.106
+    },
+    {
+     "name": "Spider's Silk",
+     "id": 3182,
+     "drop": 0.067
+    },
+    {
+     "name": "Large Venom Sac",
+     "id": 1288,
+     "drop": 0.064
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (16,347 recorded kills)"
+  },
+  {
+   "name": "Mosshide Gnolls (Thelgen Rock)",
+   "approved": true,
+   "zone": "Wetlands",
+   "level_min": 20,
+   "level_max": 21,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 120,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "sources": "Icy Veins (WoW Forever farms under level 30)",
+   "notes": "Near Thelgen Rock (57.5, 73.5). Pull several at once for Wool Cloth.",
+   "items": [
+    {
+     "name": "Wool Cloth",
+     "id": 2592,
+     "drop": 0.251
+    },
+    {
+     "name": "Mutton Chop",
+     "id": 3770,
+     "drop": 0.052
+    },
+    {
+     "name": "Linen Cloth",
+     "id": 2589,
+     "drop": 0.051
+    },
+    {
+     "name": "Silk Cloth",
+     "id": 4306,
+     "drop": 0.051
+    },
+    {
+     "name": "Melon Juice",
+     "id": 1205,
+     "drop": 0.025
+    },
+    {
+     "name": "Healing Potion",
+     "id": 929,
+     "drop": 0.015
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (24,402 recorded kills)"
+  },
+  {
+   "name": "Dire Condors",
+   "approved": true,
+   "zone": "Redridge Mountains",
+   "level_min": 18,
+   "level_max": 19,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 80,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "sources": "Icy Veins (WoW Forever farms under level 30)",
+   "notes": "Around 41.5, 34.5. Only 5-6 spawn and players compete for them (quest target), so kill nearby whelps and tarantulas between spawns.",
+   "items": [
+    {
+     "name": "Small Egg",
+     "id": 6889,
+     "drop": 0.613
+    },
+    {
+     "name": "Tough Condor Meat",
+     "id": 1080,
+     "drop": 0.347
+    },
+    {
+     "name": "Light Feather",
+     "id": 17056,
+     "drop": 0.295
+    },
+    {
+     "name": "Recipe: Breakfast Omelette",
+     "id": 250188,
+     "drop": 0.052
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (43,036 recorded kills)"
+  },
+  {
+   "name": "Predatory Hyjal Stags",
+   "approved": true,
+   "zone": "Mount Hyjal",
+   "level_min": 57,
+   "level_max": 58,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 80,
+   "reported_low": 30,
+   "reported_high": 60,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "New Forever zone. Fel Leather from skinning is the main value; Fel Hide is rarer.",
+   "items": [
+    {
+     "name": "Stag Meat",
+     "id": 5471,
+     "drop": 0.587
+    },
+    {
+     "name": "Rugged Leather",
+     "id": 8170,
+     "drop": 0.469,
+     "skin": 290
+    },
+    {
+     "name": "Fel Leather",
+     "id": 248825,
+     "drop": 0.46,
+     "skin": 290
+    },
+    {
+     "name": "Rugged Hide",
+     "id": 8171,
+     "drop": 0.026,
+     "skin": 290
+    },
+    {
+     "name": "Fel Hide",
+     "id": 248824,
+     "drop": 0.024,
+     "skin": 290
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (3,289 recorded kills)"
+  },
+  {
+   "name": "Frostsabers (Frostsaber Rock)",
+   "approved": true,
+   "zone": "Winterspring",
+   "level_min": 58,
+   "level_max": 60,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 80,
+   "reported_low": 27,
+   "reported_high": 40,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "Cats around Frostsaber Rock. Frostsaber Leather needs Skinning; players report 50-60g/hr.",
+   "items": [
+    {
+     "name": "Rugged Leather",
+     "id": 8170,
+     "drop": 0.509,
+     "skin": 300
+    },
+    {
+     "name": "Tiger Meat",
+     "id": 12202,
+     "drop": 0.455
+    },
+    {
+     "name": "Frostsaber Leather",
+     "id": 15422,
+     "drop": 0.355,
+     "skin": 300
+    },
+    {
+     "name": "Thick Leather",
+     "id": 4304,
+     "drop": 0.059,
+     "skin": 300
+    },
+    {
+     "name": "Wicked Claw",
+     "id": 8146,
+     "drop": 0.057
+    },
+    {
+     "name": "Rugged Hide",
+     "id": 8171,
+     "drop": 0.053,
+     "skin": 300
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (3,725 recorded kills)"
+  },
+  {
+   "name": "Diseased bears",
+   "approved": true,
+   "zone": "Western Plaguelands",
+   "level_min": 51,
+   "level_max": 56,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 80,
+   "reported_low": 24,
+   "reported_high": 37,
+   "confidence": "Medium",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "Diseased Grizzlies and Black Bears. Warbear Leather from skinning is the value.",
+   "items": [
+    {
+     "name": "Rugged Leather",
+     "id": 8170,
+     "drop": 0.55,
+     "skin": 280
+    },
+    {
+     "name": "Thick Leather",
+     "id": 4304,
+     "drop": 0.207,
+     "skin": 280
+    },
+    {
+     "name": "Thick Black Claw",
+     "id": 20611,
+     "drop": 0.167
+    },
+    {
+     "name": "Warbear Leather",
+     "id": 15419,
+     "drop": 0.15,
+     "skin": 280
+    },
+    {
+     "name": "Wicked Claw",
+     "id": 8146,
+     "drop": 0.067
+    },
+    {
+     "name": "Rugged Hide",
+     "id": 8171,
+     "drop": 0.054,
+     "skin": 280
+    },
+    {
+     "name": "Thick Hide",
+     "id": 8169,
+     "drop": 0.017,
+     "skin": 280
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (5,863 recorded kills)"
+  },
+  {
+   "name": "Firetail Scorpids",
+   "approved": true,
+   "zone": "Burning Steppes",
+   "level_min": 56,
+   "level_max": 57,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 80,
+   "reported_low": 27,
+   "reported_high": 41,
+   "confidence": "Low",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "Heavy Scorpid Scale needs Skinning 285. Drop rates are from only 148 recorded kills.",
+   "items": [
+    {
+     "name": "Mystery Meat",
+     "id": 12037,
+     "drop": 0.486
+    },
+    {
+     "name": "Heavy Scorpid Scale",
+     "id": 15408,
+     "drop": 0.434,
+     "skin": 285
+    },
+    {
+     "name": "Rugged Leather",
+     "id": 8170,
+     "drop": 0.374,
+     "skin": 285
+    },
+    {
+     "name": "Glowing Scorpid Blood",
+     "id": 19933,
+     "drop": 0.216
+    },
+    {
+     "name": "Thick Leather",
+     "id": 4304,
+     "drop": 0.101,
+     "skin": 285
+    },
+    {
+     "name": "Thick Hide",
+     "id": 8169,
+     "drop": 0.071,
+     "skin": 285
+    },
+    {
+     "name": "Huge Venom Sac",
+     "id": 19441,
+     "drop": 0.047
+    },
+    {
+     "name": "Heavy Scorpid Scale",
+     "id": 15408,
+     "drop": 0.02
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (148 recorded kills)"
+  },
+  {
+   "name": "Stone Guardians (river)",
+   "approved": true,
+   "zone": "Un'Goro Crater",
+   "level_min": 60,
+   "level_max": 61,
+   "type": "Mob",
+   "classes": [],
+   "professions": [],
+   "faction": "Both",
+   "per_hour": 30,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "sources": "Conquest Capped (WoW Forever farms at 60)",
+   "notes": "Seven Stone Guardians along the river. Guardian Stones and Essence of Earth; few spawns, so the hourly rate is low.",
+   "items": [
+    {
+     "name": "Guardian Stone",
+     "id": 12809,
+     "drop": 0.317
+    },
+    {
+     "name": "Solid Stone",
+     "id": 7912,
+     "drop": 0.29
+    },
+    {
+     "name": "Deeprock Salt",
+     "id": 8150,
+     "drop": 0.15
+    },
+    {
+     "name": "Un'Goro Soil",
+     "id": 11018,
+     "drop": 0.119
+    },
+    {
+     "name": "Essence of Earth",
+     "id": 7076,
+     "drop": 0.104
+    }
+   ],
+   "drop_source": "Wowhead WoW Forever database (480 recorded kills)"
   }
  ]
 }
