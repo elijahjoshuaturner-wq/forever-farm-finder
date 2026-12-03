@@ -450,6 +450,7 @@ function priceFarm(farm, ch) {
   for (const it of farm.items) {
     const herb = ch.profs.Herbalism || 0;
     if (it.min_skill && herb < it.min_skill) continue;
+    if (it.skin && (ch.profs.Skinning || 0) < it.skin) continue;   // skins only count if you can skin these mobs
     const p = PRICES && it.id ? PRICES.items[String(it.id)] : null;
     const unit = p && p.p10 ? p.p10 : null;
     const perHour = it.drop != null && farm.per_hour ? it.drop * farm.per_hour : null;
