@@ -1,0 +1,11 @@
+{
+  "about": "Settings for Discord alerts. Prices are in gold. An alert for the same item won't repeat within cooldown_hours.",
+  "cooldown_hours": 12,
+  "max_per_message": 10,
+  "flip_min_profit_gold": 5,
+  "flip_min_listed": 3,
+  "flip_min_sold_hr": 0.3,
+  "deal_max_ratio": 0.6,
+  "deal_min_usual_gold": 2,
+  "watch": []
+}
