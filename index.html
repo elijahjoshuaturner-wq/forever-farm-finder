@@ -1261,6 +1261,7 @@ function renderRaid() {
       if (d) { const dungeon = d.source.split(":")[0].trim(); (runs[dungeon] = runs[dungeon] || []).push({ slot, name: d.name, boss: (d.source.split(":")[1] || "").trim(), drop: d.drop, best: d.j === 0 }); }
     }
     const [b, ...alts] = lines;
+    if (!b) return `<tr><td></td><td class="num">${esc(slot)}</td><td colspan="3" class="zone">No pick listed for this slot yet.</td></tr>`;
     return `<tr class="${got ? "done" : ""}">
       <td><input class="bigcheck" type="checkbox" data-slot="${esc(key)}" ${got ? "checked" : ""} aria-label="I have this slot"></td>
       <td class="num">${esc(slot)}</td>
