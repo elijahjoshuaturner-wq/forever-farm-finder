@@ -1,12 +1,16 @@
 name: Update prices
 
+# GitHub's own schedule fires rarely on small repos, so each run stays alive for
+# about 5.5 hours, checking for a new Blizzard snapshot every 10 minutes, and then
+# starts the next run itself. The schedule below is only a backup to restart the chain.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # every 15 min; only saves when Blizzard has a new hourly snapshot
-  workflow_dispatch:        # adds a "Run workflow" button for manual runs
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-prices
@@ -15,6 +19,7 @@ concurrency:
 jobs:
   prices:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -33,21 +38,34 @@ jobs:
           key: sales-state-${{ github.run_id }}
           restore-keys: sales-state-
 
-      - name: Fetch prices
+      - name: Fetch prices every 10 minutes
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
-        run: python scripts/fetch_prices.py
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            python scripts/fetch_prices.py || echo "fetch failed, will retry"
+            git add data/prices.json
+            if ! git diff --staged --quiet; then
+              git commit -m "Update prices"
+              git pull --rebase || git rebase --abort
+              git push || echo "push failed, will retry next round"
+            fi
+            sleep 600
+          done
 
       - name: Save sales state
+        if: always()
         uses: actions/cache/save@v4
         with:
           path: state
           key: sales-state-${{ github.run_id }}
 
-      - name: Save prices to the repository
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices.json
-          git diff --staged --quiet || (git commit -m "Update prices" && git pull --rebase && git push)
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-prices.yml --repo ${{ github.repository }} --ref main
