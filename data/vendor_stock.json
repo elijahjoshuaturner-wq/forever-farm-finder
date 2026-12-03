@@ -1,0 +1,10 @@
+{
+  "about": "From Wowhead's WoW Forever 'Sold by' data. stock = how many the vendor carries at a time (-1 = unlimited); alliance = an Alliance player can buy from at least one vendor; dmf = only sold at the Darkmoon Faire. Items not listed here haven't been checked yet and are treated as unlimited.",
+  "checked": 40,
+  "items": {
+    "785": {"stock": 4, "alliance": true, "dmf": false, "vendors": ["Antonio Perelli", "Bernard Gump"]},
+    "1477": {"stock": 3, "alliance": true, "dmf": false, "vendors": ["Super-Seller 680", "Professor Thaddeus Paleo"]},
+    "1712": {"stock": 2, "alliance": true, "dmf": false, "vendors": ["Adair Gilroy", "Deneb Walker"]},
+    "12810": {"stock": 1, "alliance": true, "dmf": true, "vendors": ["Lhara"]}
+  }
+}
