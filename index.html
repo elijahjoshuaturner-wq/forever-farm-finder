@@ -818,7 +818,7 @@ function renderLeveling() {
 // ---------------- Vendor flips tab ----------------
 const FFIELDS = ["fSearch", "fMin", "fMax", "fSort", "fSelling"];
 const QCOLOR = { 0: "#9d9d9d", 1: "#ece4d4", 2: "#1eff00", 3: "#3d8bff", 4: "#b866ff", 5: "#ff8000" };
-let VENDOR = null, vendorLoading = null;
+let VENDOR = null, vendorLoading = null, STOCK = {};
 
 async function loadFlips() {
   if (VENDOR || vendorLoading) return vendorLoading;
@@ -827,7 +827,10 @@ async function loadFlips() {
     FFIELDS.forEach(f => { if (s[f] !== undefined) { if ($(f).type === "checkbox") $(f).checked = s[f]; else $(f).value = s[f]; } });
   } catch (e) {}
   FFIELDS.forEach(f => $(f).addEventListener("input", renderFlips));
-  vendorLoading = fetch("data/vendor_items.json").then(r => r.json()).then(d => { VENDOR = d.items; renderFlips(); })
+  vendorLoading = Promise.all([
+    fetch("data/vendor_items.json").then(r => r.json()).then(d => { VENDOR = d.items; }),
+    fetch("data/vendor_stock.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(d => { STOCK = d.items || {}; }).catch(() => { STOCK = {}; })
+  ]).then(renderFlips)
     .catch(() => { $("fRows").innerHTML = `<tr><td colspan="7" class="empty">Couldn't load the vendor item list.</td></tr>`; });
   return vendorLoading;
 }
@@ -840,11 +843,15 @@ function renderFlips() {
   const maxBuy = $("fMax").value === "" ? Infinity : Number($("fMax").value) * 10000;
   const sort = $("fSort").value, sellingOnly = $("fSelling").checked;
   const items = (PRICES && PRICES.items) || {};
-  let haveSales = false;
+  let haveSales = false, hordeOnly = 0;
   const rows = [];
-  for (const [id, name, quality, buy, vendors] of VENDOR) {
+  for (const [id, name, quality, buy, vendors0] of VENDOR) {
     const p = items[String(id)];
     if (!p || !p.p10 || buy > maxBuy) continue;
+    // Lhara (Darkmoon Faire) only stocks one of each item at a time
+    const st = STOCK[String(id)] || (/\bLhara\b/.test(vendors0 || "") ? { stock: 1, alliance: true, dmf: true, vendors: ["Lhara"] } : null);
+    if (st && !st.alliance) { hordeOnly++; continue; }
+    const vendors = st && st.vendors && st.vendors.length ? st.vendors.join(", ") : vendors0;
     if (q && !name.toLowerCase().includes(q) && !String(vendors).toLowerCase().includes(q)) continue;
     const profit = p.p10 * (1 - AH_CUT) - buy;
     if (profit < minProfit) continue;
@@ -852,8 +859,11 @@ function renderFlips() {
     if (salesReady) haveSales = true;
     const soldHr = salesReady ? p.sold_hr : null;
     if (sellingOnly && !(soldHr > 0)) continue;
-    const hourly = soldHr != null ? profit * soldHr * MARKET_SHARE : null;
-    rows.push({ id, name, quality, buy, vendors, ah: p.p10, usual: p.usual, listed: p.qty || 0, profit, pct: buy > 0 ? profit / buy : Infinity, soldHr, hourly });
+    const limit = st && st.stock > 0 ? st.stock : null;
+    const canSell = soldHr != null ? soldHr * MARKET_SHARE : null;
+    const perHour = canSell == null ? null : limit != null ? Math.min(canSell, limit) : canSell;
+    const hourly = perHour != null ? profit * perHour : null;
+    rows.push({ id, name, quality, buy, vendors, limit, dmf: st && st.dmf, checked: !!st, ah: p.p10, usual: p.usual, listed: p.qty || 0, profit, pct: buy > 0 ? profit / buy : Infinity, soldHr, hourly });
   }
   const key = sort === "each" ? "profit" : sort === "pct" ? "pct" : "hourly";
   rows.sort((a, b) => {
@@ -864,8 +874,9 @@ function renderFlips() {
     }
     return b[key] - a[key];
   });
+  const hidden = hordeOnly ? ` (${hordeOnly} more are only sold by Horde vendors and are hidden.)` : "";
   $("fNote").textContent = haveSales
-    ? `${rows.length} items you can buy from a vendor and sell for more on the auction house right now.`
+    ? `${rows.length} items you can buy from a vendor and sell for more on the auction house right now.${hidden}`
     : `${rows.length} items show a profit right now. Sales data for vendor items is still being collected, so gold per hour will fill in over the next few hours; until then they're sorted by profit per item.`;
   const wh = id => `https://www.wowhead.com/forever/item=${id}`;
   $("fRows").innerHTML = rows.slice(0, 200).map((r, i) => {
@@ -873,7 +884,8 @@ function renderFlips() {
     return `<tr>
       <td class="rank">${i + 1}</td>
       <td><a class="farm" style="color:${QCOLOR[r.quality] || "inherit"};text-decoration:none" href="${wh(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a>
-        <div class="zone">${r.vendors ? "Seen on: " + esc(r.vendors) : "Vendor name not listed: click the item"}</div>
+        <div class="zone">${r.vendors ? (r.checked ? "Sold by: " : "Seen on: ") + esc(r.vendors) : "Vendor name not listed: click the item"}</div>
+        ${r.limit ? `<div class="slow">Limited stock: ${r.limit} at a time${r.dmf ? " · Darkmoon Faire only, while the Faire is in town" : ""}</div>` : r.dmf ? `<div class="slow">Darkmoon Faire only, while the Faire is in town</div>` : ""}
         ${thin ? `<div class="slow">Only ${r.listed} listed: price may be an overpriced auction</div>` : ""}</td>
       <td class="hide-sm num">${money(r.buy)}</td>
       <td class="hide-sm num">${money(r.ah)}<div class="zone">${r.listed} listed${r.usual ? ` · usually ${money(r.usual)}` : ""}</div></td>
