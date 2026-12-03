@@ -70,6 +70,13 @@
   .pct { display: inline-block; min-width: 34px; color: var(--muted); font-size: 12px; }
   tr.done td { opacity: .45; }
   .bigcheck { width: 18px; height: 18px; }
+  .boss { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 10px 0; background: var(--panel); }
+  .boss h4 { margin: 0 0 4px; font-size: 16px; }
+  .boss .ab { margin: 6px 0 0; font-size: 14px; }
+  .boss .ab b { font-weight: 600; }
+  .job { color: var(--good); font-size: 13px; margin-left: 4px; }
+  .wing { margin-top: 18px; }
+  .chips span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 3px 4px 0 0; font-size: 13px; }
   @media (max-width: 760px) { .hide-sm { display: none; } .only-sm { display: block; } th, td { padding: 8px; } }
 </style>
 </head>
@@ -86,6 +93,7 @@
     <button id="tabBtn-profs" data-tab="profs">Best professions</button>
     <button id="tabBtn-more" data-tab="more">More ways</button>
     <button id="tabBtn-raid" data-tab="raid">Raid prep</button>
+    <button id="tabBtn-dungeons" data-tab="dungeons">Dungeons</button>
   </nav>
 </header>
 <main>
@@ -356,6 +364,23 @@
     Consumables are RankedBoost's WoW Forever raid list for your role. Amounts assume a flask lasts 2 hours, elixirs and food about an hour, weapon oils and stones 30 minutes, and one potion an hour; each is priced at the cheaper of buying it or crafting it yourself.
     <span id="rSources"></span></footer>
   </section>
+
+  <section id="tab-dungeons" hidden>
+  <div class="controls">
+    <div><label for="gDungeon">Dungeon</label>
+      <select id="gDungeon"></select></div>
+    <div><label for="gCls">Class</label>
+      <select id="gCls"></select></div>
+    <div><label for="gSpec">Spec</label>
+      <select id="gSpec"></select></div>
+  </div>
+  <div id="gHead" class="status"></div>
+  <div id="gJob"></div>
+  <div id="gBody"><div class="empty">Loading dungeons…</div></div>
+  <footer>Bosses, abilities, cast times, dispel types and enemy types come from Wowhead's WoW Forever database. "Your job" lines are worked out from your class's interrupts, dispels and crowd control,
+    so double-check anything Forever changed for your class. Original dungeons follow their Classic layout and boss order; for the new Forever dungeons the bosses are listed but the order and written tips are still being filled in as guides publish them.
+    Abilities with a cast time can usually be interrupted, but some boss casts are immune.</footer>
+  </section>
 </main>
 
 <script>
@@ -617,7 +642,7 @@ const SOURCE = { 6: "Trainer", 10: "Known by default", 5: "Recipe from vendor", 
 let RECIPES = null, recipesLoading = null;
 
 function showTab(tab, push = true) {
-  const TABS = ["farms", "crafting", "leveling", "flips", "deals", "profs", "more", "raid"];
+  const TABS = ["farms", "crafting", "leveling", "flips", "deals", "profs", "more", "raid", "dungeons"];
   if (!TABS.includes(tab)) tab = "farms";
   for (const t of TABS) $("tab-" + t).hidden = tab !== t;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -628,6 +653,7 @@ function showTab(tab, push = true) {
   if (tab === "profs") loadProfs();
   if (tab === "more") loadMore();
   if (tab === "raid") loadRaid();
+  if (tab === "dungeons") loadDungeons();
 }
 
 async function loadRecipes() {
@@ -1371,6 +1397,144 @@ function renderRaid() {
   $("rCons").innerHTML = consRows.join("");
   $("rConsNote").innerHTML = `${esc(r.label)} list for a ${hours}-hour raid night: about <b class="gold">${money(total)}</b>${missing ? ` (plus ${missing} item${missing > 1 ? "s" : ""} with no price right now)` : ""}. ` + CONS.rules.map(esc).join(" ");
   $("rSources").innerHTML = `Sources: <a href="https://timesaver.gg/tools/wow-forever/bis" target="_blank" rel="noopener">Timesaver BiS lists</a>, <a href="${esc(CONS.source.url)}" target="_blank" rel="noopener">${esc(CONS.source.title)}</a>.`;
+}
+
+// ---------------- Dungeons tab ----------------
+let DUNGEONS = null, ROUTES = null, GENERAL = [], dungeonsReady = false;
+const CTYPE = { 1: "Beast", 2: "Dragonkin", 3: "Demon", 4: "Elemental", 5: "Giant", 6: "Undead", 7: "Humanoid", 8: "Critter", 9: "Mechanical", 10: "Other" };
+const TANK_SPECS = new Set(["warrior/protection", "paladin/protection"]);
+const HEAL_SPECS = new Set(["priest/discipline", "priest/holy", "paladin/holy", "druid/restoration", "shaman/restoration"]);
+// What each class can do about mechanics (Classic baseline abilities)
+const CLASS_KIT = {
+  Warrior: { interrupt: "Pummel or Shield Bash", fear: "Berserker Rage", cc: {} },
+  Rogue: { interrupt: "Kick", cc: { Humanoid: "Sap", Beast: "Sap", Demon: "Sap", Dragonkin: "Sap" } },
+  Mage: { interrupt: "Counterspell", dispel: { Curse: "Remove Lesser Curse" }, cc: { Humanoid: "Polymorph", Beast: "Polymorph" } },
+  Shaman: { interrupt: "Earth Shock", dispel: { Poison: "Cure Poison", Disease: "Cure Disease" }, purge: "Purge", fear: "Tremor Totem", cc: {} },
+  Priest: { dispel: { Magic: "Dispel Magic", Disease: "Cure Disease" }, purge: "Dispel Magic", cc: { Undead: "Shackle Undead" } },
+  Paladin: { dispel: { Magic: "Cleanse", Poison: "Cleanse", Disease: "Cleanse" }, cc: { Undead: "Turn Undead" } },
+  Druid: { dispel: { Curse: "Remove Curse", Poison: "Abolish Poison" }, cc: { Beast: "Hibernate", Dragonkin: "Hibernate" } },
+  Warlock: { interrupt: "your Felhunter's Spell Lock", purge: "your Felhunter's Devour Magic", cc: { Demon: "Banish", Elemental: "Banish", Humanoid: "Fear or your Succubus's Seduction" } },
+  Hunter: { tranq: "Tranquilizing Shot", cc: { Any: "Freezing Trap" } }
+};
+
+async function loadDungeons() {
+  if (!dungeonsReady) {
+    dungeonsReady = true;
+    fill($("gCls"), CLASSES);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("fff-dungeons") || "{}"); } catch (e) {}
+    try {
+      const [d, r, g] = await Promise.all([
+        fetch("data/dungeons.json").then(x => x.json()),
+        fetch("data/dungeon_routes.json").then(x => x.json()),
+        GEAR ? Promise.resolve(GEAR) : fetch("data/gear.json").then(x => x.json())
+      ]);
+      DUNGEONS = d; ROUTES = r.dungeons; GENERAL = r.general_notes || []; if (!GEAR) GEAR = g;
+    } catch (e) { console.error(e); $("gBody").innerHTML = `<div class="empty">Couldn't load the dungeon data.</div>`; return; }
+    const lv = x => ((ROUTES[x.id] || { wings: [] }).wings.map(w => w.levels).filter(Boolean)[0]) || "";
+    DUNGEONS.dungeons.forEach(x => { x.levels = lv(x); });
+    $("gDungeon").innerHTML = DUNGEONS.dungeons.map(x => `<option value="${x.id}">${esc(x.name)}${x.levels ? " (" + esc(x.levels) + ")" : ""}${x.isNew ? " · new" : ""}</option>`).join("");
+    $("gCls").value = saved.gCls || $("cls").value;
+    gFillSpecs(saved.gSpec);
+    if (saved.gDungeon) $("gDungeon").value = saved.gDungeon;
+    $("gCls").addEventListener("input", () => { gFillSpecs(); renderDungeon(); });
+    ["gSpec", "gDungeon"].forEach(f => $(f).addEventListener("input", renderDungeon));
+  }
+  renderDungeon();
+}
+
+function gFillSpecs(want) {
+  const cls = $("gCls").value.toLowerCase();
+  const specs = Object.keys(GEAR.specs).filter(k => k.startsWith(cls + "/"));
+  $("gSpec").innerHTML = specs.map(k => `<option value="${k}">${titleCase(k.split("/")[1])}</option>`).join("");
+  if (want && specs.includes(want)) $("gSpec").value = want;
+}
+
+function roleOf(spec) {
+  if (TANK_SPECS.has(spec)) return "tank";
+  if (HEAL_SPECS.has(spec)) return "healer";
+  if (spec === "druid/feral") return "tank or melee";
+  return /rogue|warrior|retribution|enhancement|feral/.test(spec) ? "melee" : "ranged";
+}
+
+// Turn one boss ability into plain advice for this class and role
+function abilityAdvice(a, cls, role) {
+  const kit = CLASS_KIT[cls] || { cc: {} };
+  const out = [];
+  const t = (a.desc || "").toLowerCase(), n = a.name.toLowerCase();
+  if (a.cast > 0 && kit.interrupt && !/summon|teleport/.test(n)) out.push(`Interrupt it with ${kit.interrupt}.`);
+  if (a.dispel) {
+    if (kit.dispel && kit.dispel[a.dispel]) out.push(`If it lands on a player, remove it with ${kit.dispel[a.dispel]} (${a.dispel}).`);
+    if (a.dispel === "Magic" && kit.purge && /increase|shield|haste|enrage|protect|absorb|reflect/.test(t)) out.push(`If it's a buff on the boss, strip it with ${kit.purge}.`);
+  }
+  if (/\bfear|flee|horrif|terrif/.test(t + " " + n) && kit.fear) out.push(`Counter the fear with ${kit.fear}.`);
+  if (/frenzy|enrage/.test(t + " " + n) && kit.tranq) out.push(`Remove the enrage with ${kit.tranq}.`);
+  if (/knock(s|ed)? (back|away)|knockback|knocks/.test(t)) out.push(role === "tank" ? "Tank with your back to a wall so the knockback doesn't send you into more enemies." : "Stand so a knockback can't push you into more enemies.");
+  if (/nearby enemies|all enemies within|enemies in front|in a cone|cleave/.test(t)) {
+    if (role === "tank") out.push("Face the boss away from the group.");
+    else if (role === "melee") out.push("Step out of melee range when it's cast, or stand behind the boss.");
+  }
+  if (/summon/.test(t + " " + n)) out.push(role === "tank" ? "Pick up the summoned adds." : role === "healer" ? "Expect extra damage while the adds are up." : "Kill or control the adds quickly.");
+  return out;
+}
+
+function renderDungeon() {
+  if (!DUNGEONS) return;
+  const id = $("gDungeon").value, cls = $("gCls").value, spec = $("gSpec").value;
+  try { localStorage.setItem("fff-dungeons", JSON.stringify({ gDungeon: id, gCls: cls, gSpec: spec })); } catch (e) {}
+  const d = DUNGEONS.dungeons.find(x => String(x.id) === id);
+  if (!d) return;
+  const role = roleOf(spec), kit = CLASS_KIT[cls] || { cc: {} };
+  const route = (ROUTES[id] || { wings: [] }).wings;
+  $("gHead").innerHTML = `${esc(d.name)}${d.levels ? " · levels " + esc(d.levels) : ""} · ${d.bosses.length} bosses · you're playing ${esc(titleCase(spec.split("/")[1]))} ${esc(cls)} (${role})`
+    + (route[0] && route[0].faction_note ? `<div class="zone">${esc(route[0].faction_note)}</div>` : "");
+
+  // Your job summary: crowd control by enemy type, interrupts and dispels
+  const types = d.trash || {};
+  const ccLines = Object.entries(types).filter(([t]) => t !== "Critter").map(([t, info]) => {
+    const how = kit.cc[t] || kit.cc.Any;
+    return how ? `<span>${esc(how)}: ${info.n} ${esc(t.toLowerCase())} enemies${info.ex.length ? ` (e.g. ${info.ex.slice(0, 2).map(esc).join(", ")})` : ""}</span>` : "";
+  }).filter(Boolean);
+  const bossAbilities = d.bosses.flatMap(b => b.abilities || []);
+  const interrupts = kit.interrupt ? bossAbilities.filter(a => a.cast > 0).length : 0;
+  const dispels = kit.dispel ? bossAbilities.filter(a => a.dispel && kit.dispel[a.dispel]).length : 0;
+  const jobs = [];
+  GENERAL.forEach(g => jobs.push(esc(g)));
+  if (role === "tank") jobs.push("You set the pace: mark crowd-control targets before each pull and pull casters around corners so they come to you.");
+  if (role === "healer") jobs.push("Stay out of line of sight of casters you aren't healing against, and keep mana for the bosses below.");
+  const typeList = Object.entries(types).sort((x, y) => y[1].n - x[1].n).map(([t, i]) => `${i.n} ${t.toLowerCase()}`);
+  if (typeList.length) jobs.push(`Elite enemies here: ${esc(typeList.join(", "))}.`);
+  if (ccLines.length) jobs.push(`Crowd control you can use here: <div class="chips">${ccLines.join("")}</div>`);
+  if (interrupts) jobs.push(`${interrupts} boss abilit${interrupts === 1 ? "y has" : "ies have"} a cast you can interrupt with ${esc(kit.interrupt)}.`);
+  if (dispels) jobs.push(`${dispels} boss effect${dispels === 1 ? "" : "s"} you can remove (${Object.keys(kit.dispel).join(", ")}).`);
+  $("gJob").innerHTML = jobs.length ? `<h3 class="h3">Your job in this dungeon</h3><ul class="how">${jobs.map(j => `<li>${j}</li>`).join("")}</ul>` : "";
+
+  // Bosses in route order, grouped by wing
+  const byName = Object.fromEntries(d.bosses.map(b => [b.name, b]));
+  const used = new Set();
+  const bossHtml = b => {
+    used.add(b.name);
+    const abil = (b.abilities || []).filter(a => !/despawn|dazed|^\[dnt\]|visual|dummy|trigger|credit/i.test(a.name));
+    return `<div class="boss"><h4>${esc(b.name)} <span class="zone">${esc(CTYPE[b.type] || "")}</span></h4>
+      ${abil.length ? abil.map(a => {
+        const adv = abilityAdvice(a, cls, role);
+        return `<div class="ab"><b>${esc(a.name)}</b> <span class="zone">${a.cast > 0 ? a.cast + "s cast" : a.channel ? "channeled" : "instant"}${a.dispel ? " · " + esc(a.dispel) : ""}${a.school ? " · " + esc(a.school) : ""}</span>
+          ${a.desc ? `<div class="zone">${esc(a.desc)}</div>` : ""}${adv.map(x => `<div class="job">→ ${esc(x)}</div>`).join("")}</div>`;
+      }).join("") : `<div class="zone">Ability details for this boss aren't loaded yet.</div>`}</div>`;
+  };
+  let html = "";
+  for (const w of route) {
+    const confirmed = (w.order || []).length > 0;
+    const ordered = (confirmed ? w.order : (w.bosses_listed || [])).map(n => byName[n]).filter(Boolean);
+    if (!ordered.length && !(w.notes || []).length) continue;
+    html += `<div class="wing"><h3 class="h3">${esc(w.name)}${w.levels ? ` <span class="zone">levels ${esc(w.levels)}</span>` : ""}</h3>
+      ${ordered.length ? `<div class="zone">${confirmed ? "Route: " + ordered.map(b => esc(b.name)).join(" → ") : "Bosses: " + ordered.map(b => esc(b.name)).join(", ")}</div>` : ""}
+      ${(w.notes || []).length ? `<ul class="how">${w.notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${ordered.map(bossHtml).join("")}</div>`;
+  }
+  const rest = d.bosses.filter(b => !used.has(b.name));
+  if (rest.length) html += `<div class="wing"><h3 class="h3">Other bosses and rares</h3>${rest.map(bossHtml).join("")}</div>`;
+  $("gBody").innerHTML = html;
 }
 
 load();
