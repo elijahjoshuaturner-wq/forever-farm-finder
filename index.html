@@ -1267,7 +1267,7 @@ function renderRaid() {
       <td class="num">${esc(slot)}</td>
       <td><div class="farm">${b.link} <span class="tag">${GTYPE[b.type] || b.type}</span></div>
         <div class="only-sm zone">${b.where}</div>
-        ${alts.map(a => `<div class="alt"><span class="pct">${a.pct}%</span>${a.link} <span class="zone">· ${GTYPE[a.type] || a.type}: ${a.where}</span>${a.price ? ` <span class="zone">· </span>${a.price}` : ""}</div>`).join("")}</td>
+        ${alts.map(a => `<div class="alt"><span class="pct">${a.pct}%</span>${a.link} <span class="zone">· ${a.type === "D" ? "Dungeon: " : ""}${a.where}</span>${a.price ? ` <span class="zone">· </span>${a.price}` : ""}</div>`).join("")}</td>
       <td class="hide-sm">${b.where}</td>
       <td>${b.price || '<span class="zone">—</span>'}</td>
     </tr>`;
