@@ -243,7 +243,7 @@
   <footer>Farm loot, crafting materials, crafted items and vendor items that are listed for less than usual right now.
     "Usual" is the median of the last 7 days of daily prices (each day's price is the median of that day's hourly typical-low prices).
     It needs at least 12 hours of history before an item appears here, so this list grows over the first week.
-    Cheap prices can mean a good buy to use or resell, or that the price is falling, so check sells / hr.
+    Items with fewer than 3 listings are left out, since one overpriced auction can make the usual price meaningless. Cheap prices can mean a good buy to use or resell, or that the price is falling, so check sells / hr.
     Discord alerts use the same idea: they fire when something hits 40% or more under usual.</footer>
 
   </section>
@@ -963,6 +963,7 @@ function renderDeals() {
     if (!info || !p.usual) continue;
     withUsual++;
     if (!p.p10 || p.usual < minUsual) continue;
+    if ((p.qty || 0) < 3) continue;   // one or two listings make "usual" meaningless
     const under = 1 - p.p10 / p.usual;
     if (under < minPct) continue;
     if (q && !info.name.toLowerCase().includes(q)) continue;
