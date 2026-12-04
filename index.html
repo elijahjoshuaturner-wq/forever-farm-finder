@@ -118,6 +118,7 @@
         <option value="normal" selected>Normal</option>
         <option value="busy">Busy (prime time)</option>
       </select></div>
+    <div><label class="check"><input id="noComp" type="checkbox"> Only farms with no competition (dungeons)</label></div>
     <div><label class="check"><input id="showAll" type="checkbox"> Show farms not approved yet</label></div>
   </div>
 
@@ -398,7 +399,7 @@ const $ = id => document.getElementById(id);
 function fill(sel, options) { sel.innerHTML = options.map(o => `<option>${o}</option>`).join(""); }
 fill($("cls"), CLASSES); fill($("p1"), PROFS); fill($("p2"), PROFS);
 
-const FIELDS = ["cls","lvl","p1","s1","p2","s2","comp","showAll"];
+const FIELDS = ["cls","lvl","p1","s1","p2","s2","comp","noComp","showAll"];
 function saveInputs() {
   try { localStorage.setItem("fff", JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, $(f).type === "checkbox" ? $(f).checked : $(f).value])))); } catch (e) {}
 }
@@ -556,11 +557,12 @@ function render() {
   const list = FARMS
     .filter(f => !anyApproved || showAll || f.approved)
     .filter(f => canDo(f, ch))
+    .filter(f => !$("noComp").checked || f.contested === 0)
     .map(f => ({ f, r: priceFarm(f, ch) }))
     // Rank by the best number we have: the live estimate if there is one, otherwise the middle of the reported range
     .sort((a, b) => sortValue(b, ch) - sortValue(a, ch));
 
-  if (!list.length) { $("rows").innerHTML = `<tr><td colspan="7" class="empty">No farms match this character yet.</td></tr>`; return; }
+  if (!list.length) { $("rows").innerHTML = `<tr><td colspan="7" class="empty">${$("noComp").checked ? "No dungeon farms match this character yet. Untick “Only farms with no competition” to see the rest." : "No farms match this character yet."}</td></tr>`; return; }
 
   $("rows").innerHTML = list.map(({ f, r }, i) => {
     const rr = reportedRange(f, ch);
@@ -577,6 +579,7 @@ function render() {
       <td class="rank">${i + 1}</td>
       <td><div class="farm">${esc(f.name)}${f.type === "Dungeon" ? ' <span class="tag">Dungeon</span>' : ""}</div><div class="zone">${esc(f.zone)}${req ? " · " + esc(req) : ""}</div>
         ${runInfo ? `<div class="zone">${runInfo}</div>` : ""}
+        ${f.contested === 0 ? `<div class="zone">No competition: your own instance</div>` : ""}
         ${f.contested === 2 ? `<div class="slow">Popular spot: other players cut your kills or nodes per hour</div>` : ""}
         ${f.notes ? `<div class="notes">${esc(f.notes)}</div>` : ""}</td>
       <td class="hide-sm num">${f.level_min === f.level_max ? f.level_min : f.level_min + "–" + f.level_max}</td>
