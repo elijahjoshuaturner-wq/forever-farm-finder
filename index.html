@@ -495,7 +495,7 @@ const COMPETITION = { quiet: [1, 1, 1], normal: [1, 0.85, 0.6], busy: [1, 0.65, 
 const compFactor = farm => (COMPETITION[($("comp") || {}).value] || COMPETITION.normal)[farm.contested ?? 1];
 const farmPace = farm => Number(PACE[farm.name]) > 0 ? Number(PACE[farm.name])
   : farm.per_hour ? Math.max(1, Math.round(farm.per_hour * compFactor(farm))) : farm.per_hour;
-const paceUnit = farm => farm.type === "Herbalism" || farm.type === "Mining" ? "nodes/hr" : "kills/hr";
+const paceUnit = farm => farm.pace_unit || (farm.type === "Herbalism" || farm.type === "Mining" ? "nodes/hr" : "kills/hr");
 
 function priceFarm(farm, ch) {
   const lines = [];
