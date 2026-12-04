@@ -2950,6 +2950,275 @@
    ],
    "drop_source": "Wowhead WoW Forever database (480 recorded kills)",
    "contested": 2
+  },
+  {
+   "approved": true,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": null,
+   "reported_low": 45,
+   "reported_high": 50,
+   "confidence": "Medium",
+   "items": [],
+   "contested": 0,
+   "name": "Maraudon four bosses with Landslide (Feral)",
+   "zone": "Desolace (Maraudon)",
+   "level_min": 60,
+   "level_max": 60,
+   "classes": [
+    "Druid"
+   ],
+   "sources": "Conquest Capped (Forever solo dungeon farming guide)",
+   "minutes_per_run": 16,
+   "runs_per_hour": 3.75,
+   "notes": "Feral spec. Use the Scepter of Celebras, then tank Landslide, Princess Theradras, Rotgrip and Tinkerer Gizlock in Bear Form. A Balance Druid can finish instead; Theradras is immune to Nature, so use Starfire on her. Vendor the blues (item level 54). Don't reset while standing in the water."
+  },
+  {
+   "approved": true,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": null,
+   "reported_low": 20,
+   "reported_high": 45,
+   "confidence": "Low",
+   "items": [],
+   "contested": 0,
+   "name": "Maraudon last bosses (Protection Paladin)",
+   "zone": "Desolace (Maraudon)",
+   "level_min": 60,
+   "level_max": 60,
+   "classes": [
+    "Paladin"
+   ],
+   "sources": "Conquest Capped (Forever solo dungeon farming guide)",
+   "minutes_per_run": 12,
+   "runs_per_hour": 5,
+   "notes": "Protection spec. Same Scepter of Celebras route as the Priest and Warlock farm: Princess Theradras, Rotgrip and Tinkerer Gizlock. Wide range because it depends a lot on your gear."
+  },
+  {
+   "approved": true,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": null,
+   "reported_low": 40,
+   "reported_high": 100,
+   "confidence": "Low",
+   "items": [],
+   "contested": 0,
+   "name": "Shaper's Terrace crystal loop (Mage)",
+   "zone": "Un'Goro Crater (Shaper's Terrace)",
+   "level_min": 58,
+   "level_max": 60,
+   "classes": [
+    "Mage"
+   ],
+   "sources": "U4N (Forever mage farm comparison)",
+   "minutes_per_run": 24,
+   "runs_per_hour": 2.5,
+   "notes": "Frost AoE: pick a spot by the crystal, drop Blizzard where the pack will walk and pull one nearby group at a time. One 24-minute run gave about 40g; about 100g/hr is that one run stretched to an hour, not a tested average. Skinning adds leather. The AoE cap makes mobs die at different times, so looting takes longer."
+  },
+  {
+   "approved": true,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": 20,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "items": [
+    {
+     "name": "Righteous Orb",
+     "id": 12811,
+     "drop": 0.08
+    },
+    {
+     "name": "Runecloth",
+     "id": 14047,
+     "drop": 0.8
+    },
+    {
+     "name": "Essence of Undeath",
+     "id": 12808,
+     "drop": 0.02
+    }
+   ],
+   "contested": 0,
+   "name": "Stratholme live side Righteous Orb run (group)",
+   "zone": "Eastern Plaguelands (Stratholme)",
+   "level_min": 58,
+   "level_max": 60,
+   "classes": [],
+   "sources": "RankedBoost (Forever dungeon farming list); Conquest Capped (Righteous Orb price)",
+   "pace_unit": "kills/hr (your share)",
+   "notes": "Any class, group of 5. Clear the Crimson humanoids and Archivist Galford (about 20% Righteous Orb). Crimson mobs drop orbs about 7 to 11% of the time. The pace is your share of the kills after splitting loot five ways, so change it if your group rolls differently."
+  },
+  {
+   "approved": true,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [
+    {
+     "name": "Herbalism",
+     "skill": 245
+    }
+   ],
+   "per_hour": 3.3,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "items": [
+    {
+     "name": "Ghost Mushroom",
+     "id": 8845,
+     "drop": 5,
+     "min_skill": 245
+    },
+    {
+     "name": "Blindweed",
+     "id": 8839,
+     "drop": 2,
+     "min_skill": 235
+    },
+    {
+     "name": "Solid Stone",
+     "id": 7912,
+     "drop": 0.5
+    }
+   ],
+   "contested": 0,
+   "name": "Maraudon Princess herb and ore run",
+   "zone": "Desolace (Maraudon)",
+   "level_min": 51,
+   "level_max": 60,
+   "classes": [
+    "Hunter",
+    "Warlock",
+    "Mage",
+    "Priest",
+    "Druid"
+   ],
+   "sources": "RankedBoost (Forever dungeon farming list)",
+   "pace_unit": "runs/hr",
+   "notes": "Solo. Kill only Princess Theradras and pick every Ghost Mushroom and Blindweed on the way (15 and 6 spawn points). Assumes about 5 Ghost Mushroom and 2 Blindweed per run, since not every node is up. Mithril veins (9 spawn points) need Mining 175 and aren't counted. A November 6 fix stopped Zaetar's Spirit failing to spawn."
+  },
+  {
+   "approved": true,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": null,
+   "reported_low": 2,
+   "reported_high": 3.5,
+   "confidence": "Low",
+   "items": [],
+   "contested": 0,
+   "name": "Razorfen Kraul Aggem Thorncurse (Rogue)",
+   "zone": "The Barrens (Razorfen Kraul)",
+   "level_min": 30,
+   "level_max": 40,
+   "classes": [
+    "Rogue"
+   ],
+   "sources": "RankedBoost (Forever dungeon farming list)",
+   "minutes_per_run": 12,
+   "runs_per_hour": 5,
+   "notes": "Stealth to Aggem Thorncurse, kill him and reset. He always drops Thornspike (about 65s at a vendor), plus some Silk Cloth. Works in Forever; 5 resets an hour."
+  },
+  {
+   "approved": true,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": null,
+   "reported_low": 1.5,
+   "reported_high": 2.5,
+   "confidence": "Low",
+   "items": [],
+   "contested": 0,
+   "name": "Gnomeregan Viscous Fallout (Rogue)",
+   "zone": "Dun Morogh (Gnomeregan)",
+   "level_min": 30,
+   "level_max": 40,
+   "classes": [
+    "Rogue"
+   ],
+   "sources": "RankedBoost (Forever dungeon farming list)",
+   "minutes_per_run": 12,
+   "runs_per_hour": 5,
+   "notes": "Stealth to Viscous Fallout, kill and reset. Vendor his blues (Acidic Walkers, Toxic Revenger, Hydrocane). Poisons don't work on him."
+  },
+  {
+   "approved": false,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": 296,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "items": [
+    {
+     "name": "Felcloth",
+     "id": 14256,
+     "drop": 0.05
+    },
+    {
+     "name": "Runecloth",
+     "id": 14047,
+     "drop": 0.33
+    },
+    {
+     "name": "Demonic Rune",
+     "id": 12662,
+     "drop": 0.08
+    }
+   ],
+   "contested": 0,
+   "name": "Dire Maul East satyr and imp farm (Warlock)",
+   "zone": "Feralas (Dire Maul)",
+   "level_min": 55,
+   "level_max": 60,
+   "classes": [
+    "Warlock"
+   ],
+   "sources": "RankedBoost (Forever dungeon farming list)",
+   "notes": "Not confirmed for Forever yet. Kill the Wildspawn satyrs and imps and Hydrospawn; about 74 kills a run, 4 runs an hour. Demonic Rune is bound, so it only sells to a vendor."
+  },
+  {
+   "approved": false,
+   "faction": "Both",
+   "type": "Dungeon",
+   "professions": [],
+   "per_hour": 263,
+   "reported_low": null,
+   "reported_high": null,
+   "confidence": "Low",
+   "items": [
+    {
+     "name": "Runecloth",
+     "id": 14047,
+     "drop": 0.6
+    },
+    {
+     "name": "Essence of Undeath",
+     "id": 12808,
+     "drop": 0.02
+    }
+   ],
+   "contested": 0,
+   "name": "Stratholme skeleton pulls (Paladin)",
+   "zone": "Eastern Plaguelands (Stratholme)",
+   "level_min": 55,
+   "level_max": 60,
+   "classes": [
+    "Paladin"
+   ],
+   "sources": "RankedBoost (Forever dungeon farming list)",
+   "notes": "Changed in Forever: Consecration now only hits the first 4 enemies and does less damage, so big pulls are much slower. About 101 kills a run."
   }
  ]
 }
